@@ -34,9 +34,9 @@ jobs:
       - name: Generate App Icon
         run: |
           mkdir -p assets
-          if [ -f "31965.png" ]; then cp "31965.png" assets/icon.png; fi
-          if [ -f "icon.png" ]; then cp "icon.png" assets/icon.png; fi
-          if [ -f "assets/icon.png" ]; then
+          IMG=$(ls *.png *.jpg *.jpeg *.webp 2>/dev/null | head -n 1)
+          if [ -n "$IMG" ]; then
+            cp "$IMG" assets/icon.png
             npm install -D @capacitor/assets
             npx @capacitor/assets generate --android --iconBackgroundColor '#1a0b2e'
           fi
