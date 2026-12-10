@@ -1,6 +1,6 @@
 {
-  "appId": "com.randomchat.app",
-  "appName": "دردشة عشوائية",
+  "appId": "com.sodfa.chat",
+  "appName": "صدفة",
   "webDir": "www",
   "server": {
     "androidScheme": "https"
