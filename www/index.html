@@ -21,7 +21,7 @@
     .app{display:flex;flex-direction:column;height:100dvh;width:100%;max-width:740px;margin:0 auto;background:var(--card)}
     .top{display:flex;align-items:center;justify-content:space-between;padding:12px 14px;border-bottom:1px solid var(--border);background:var(--card);flex-shrink:0;gap:8px}
     .brand{display:flex;align-items:center;gap:8px;font-weight:900;font-size:18px;min-width:0}
-    .logo-ic{width:30px;height:30px;border-radius:10px;background:linear-gradient(135deg,var(--primary),var(--primary2));color:#fff;display:inline-flex;align-items:center;justify-content:center;font-size:15px;flex-shrink:0}
+    .logo-ic{width:32px;height:32px;border-radius:10px;background:linear-gradient(135deg,var(--primary),var(--primary2));color:#fff;display:inline-flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0}
     .online-pill{font-size:11px;font-weight:700;color:var(--ok);background:rgba(16,185,129,.12);padding:4px 9px;border-radius:999px;display:inline-flex;align-items:center;gap:5px;white-space:nowrap}
     .dot{width:7px;height:7px;border-radius:50%;background:var(--ok);animation:pulse 2s infinite}
     .tools{display:flex;align-items:center;gap:5px;flex-shrink:0}
@@ -29,17 +29,19 @@
     .vip-btn{background:linear-gradient(135deg,#f59e0b,#d97706);color:#fff;border:none}
     .scr{display:none;flex:1;flex-direction:column;overflow:hidden}
     .scr.active{display:flex}
-    .center-box{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:20px 18px;text-align:center;gap:14px;overflow-y:auto}
-    .shield-badge{font-size:11px;font-weight:700;color:var(--primary);background:rgba(37,99,235,.1);padding:6px 13px;border-radius:999px;border:1px solid rgba(37,99,235,.2)}
-    h1{font-size:29px;font-weight:900;letter-spacing:-0.4px;line-height:1.25}
-    .sub{color:var(--muted);font-size:14px;max-width:370px;line-height:1.65}
+    .center-box{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:20px 18px;text-align:center;gap:15px;overflow-y:auto}
+    .pill-tag{font-size:11px;font-weight:700;color:var(--primary);background:rgba(37,99,235,.1);padding:6px 14px;border-radius:999px;border:1px solid rgba(37,99,235,.2)}
+    h1{font-size:28px;font-weight:900;letter-spacing:-0.4px;line-height:1.25}
+    .sub{color:var(--muted);font-size:14px;max-width:360px;line-height:1.65}
     .features{display:flex;flex-wrap:wrap;justify-content:center;gap:7px;max-width:420px}
-    .feat{font-size:12px;color:var(--muted);background:var(--surface);border:1px solid var(--border);padding:5px 11px;border-radius:999px;font-weight:600}
+    .feat{font-size:12px;color:var(--muted);background:var(--surface);border:1px solid var(--border);padding:5px 12px;border-radius:999px;font-weight:600}
     .btn{border:none;border-radius:14px;min-height:48px;padding:12px 24px;font-size:16px;font-weight:700;cursor:pointer;transition:transform .1s}
     .btn:active{transform:scale(0.97)}
     .btn-primary{background:linear-gradient(135deg,var(--primary),var(--primary2));color:#fff;width:100%;max-width:300px;box-shadow:0 10px 24px rgba(37,99,235,.28)}
-    .btn-ghost{background:var(--surface);color:var(--text);border:1px solid var(--border);min-height:36px;padding:7px 12px;font-size:12px;border-radius:10px}
-    .btn-danger{background:var(--danger);color:#fff;min-height:36px;padding:7px 12px;font-size:12px;border-radius:10px}
+    .btn-ghost{background:var(--surface);color:var(--text);border:1px solid var(--border);min-height:34px;padding:6px 10px;font-size:12px;border-radius:10px}
+    .btn-danger{background:var(--danger);color:#fff;min-height:34px;padding:6px 12px;font-size:12px;border-radius:10px}
+    .btn-warn{background:rgba(245,158,11,.15);color:#b45309;border:1px solid rgba(245,158,11,.35);min-height:34px;padding:6px 10px;font-size:12px;border-radius:10px}
+    html.dark .btn-warn{color:#fbbf24}
     .vip-card{width:100%;max-width:300px;background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:12px 14px;display:flex;align-items:center;justify-content:space-between;gap:10px;cursor:pointer;text-align:start}
     .vip-card-title{font-size:13px;font-weight:800;display:flex;align-items:center;gap:6px}
     .vip-tag{font-size:10px;background:var(--gold);color:#fff;padding:2px 7px;border-radius:999px;font-weight:800}
@@ -54,10 +56,10 @@
     @keyframes radar{0%{transform:scale(.2);opacity:.9}100%{transform:scale(1.12);opacity:0}}
     @keyframes pulse{0%,100%{opacity:1}50%{opacity:.4}}
     @keyframes msgIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
-    .chat-head{display:flex;align-items:center;justify-content:space-between;padding:10px 14px;border-bottom:1px solid var(--border);background:var(--surface);gap:8px;flex-shrink:0}
-    .peer-info{display:flex;align-items:center;gap:8px;min-width:0}
-    .peer-badge{font-size:13px;font-weight:800;color:var(--text);display:flex;align-items:center;gap:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-    .chat-actions{display:flex;gap:6px;flex-shrink:0}
+    .chat-head{display:flex;align-items:center;justify-content:space-between;padding:9px 12px;border-bottom:1px solid var(--border);background:var(--surface);gap:8px;flex-shrink:0}
+    .peer-info{display:flex;align-items:center;gap:7px;min-width:0;flex:1}
+    .peer-badge{font-size:13px;font-weight:800;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    .chat-actions{display:flex;gap:5px;flex-shrink:0}
     .msgs{flex:1;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:8px;scroll-behavior:smooth}
     .msg{max-width:82%;padding:10px 14px;border-radius:16px;font-size:15px;line-height:1.48;word-wrap:break-word;white-space:pre-wrap;animation:msgIn .16s ease-out}
     .msg.me{align-self:flex-end;background:var(--me);color:var(--me-text);border-bottom-right-radius:4px}
@@ -77,6 +79,9 @@
     .tab{flex:1;padding:8px 6px;border-radius:9px;border:1px solid var(--border);background:var(--card);color:var(--text);font-size:12px;font-weight:700;cursor:pointer}
     .tab.active{background:var(--primary);color:#fff;border-color:var(--primary)}
     .modal-body{padding:16px;overflow-y:auto;font-size:14px;line-height:1.75;color:var(--muted)}
+    .legal-list{display:flex;flex-direction:column;gap:10px}
+    .legal-item{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:10px 12px}
+    .legal-item b{display:block;color:var(--text);font-size:13px;margin-bottom:3px}
     .vip-list{display:flex;flex-direction:column;gap:10px}
     .vip-item{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:11px 13px;display:flex;align-items:flex-start;gap:10px}
     .vip-item b{display:block;color:var(--text);font-size:14px;margin-bottom:2px}
@@ -102,15 +107,15 @@
 
     <section class="scr active" id="scr-home">
       <div class="center-box">
-        <span class="shield-badge" id="ui-badge">🛡️ محمي بواسطة Cloudflare • مجهول 100%</span>
-        <h1 id="ui-hero">تحدث مع غرباء بضغطة زر</h1>
-        <p class="sub" id="ui-sub">دردشة نصية فورية بدون حساب وبدون حفظ رسائل، مع توصيل تلقائي حسب منطقتك.</p>
+        <span class="pill-tag" id="ui-badge">✨ مساحة تواصل آمنة وفورية</span>
+        <h1 id="ui-hero">تعارف ومحادثات فورية</h1>
+        <p class="sub" id="ui-sub">تواصل مع أشخاص جدد حولك وفي العالم بضغطة زر، بخصوصية تامة وتجربة سريعة وخفيفة.</p>
         <div class="features">
-          <span class="feat" id="f1">بدون تسجيل</span>
-          <span class="feat" id="f2">إظهار بلد الشريك</span>
-          <span class="feat" id="f3">حظر تصاعدي للمزعجين</span>
+          <span class="feat" id="f1">دخول فوري</span>
+          <span class="feat" id="f2">تواصل عالمي</span>
+          <span class="feat" id="f3">مجتمع محترم</span>
         </div>
-        <button class="btn btn-primary" id="btn-start" type="button">ابدأ الدردشة الآن</button>
+        <button class="btn btn-primary" id="btn-start" type="button">ابدأ المحادثة الآن</button>
 
         <div class="vip-card" id="card-vip">
           <div>
@@ -121,9 +126,9 @@
         </div>
 
         <div class="legal-links">
-          <a id="lnk-terms">شروط الاستخدام (+18)</a>
+          <a id="lnk-terms">الشروط والأحكام</a>
           <a id="lnk-privacy">سياسة الخصوصية</a>
-          <a id="lnk-safety">إرشادات الأمان</a>
+          <a id="lnk-safety">إرشادات المجتمع</a>
         </div>
       </div>
     </section>
@@ -136,9 +141,9 @@
           <div class="ring"></div>
           <div class="radar-core"></div>
         </div>
-        <h2 id="ui-searching">جاري البحث عن شخص متاح...</h2>
-        <p class="sub" id="ui-search-sub">يتم الآن اختيار شريك محادثة مناسب لك، لحظات من فضلك.</p>
-        <button class="btn btn-ghost" id="btn-cancel" type="button">إلغاء البحث</button>
+        <h2 id="ui-searching">جاري البحث عن محادثة...</h2>
+        <p class="sub" id="ui-search-sub">نعمل على توصيلك بشريك محادثة مناسب، لحظات من فضلك.</p>
+        <button class="btn btn-ghost" id="btn-cancel" type="button" style="min-height:42px;padding:0 22px;font-size:14px">إلغاء والعودة</button>
       </div>
     </section>
 
@@ -146,11 +151,12 @@
       <div class="chat-head">
         <div class="peer-info">
           <span class="dot"></span>
-          <span class="peer-badge" id="ui-chat-status">متصل بغريب الآن</span>
+          <span class="peer-badge" id="ui-chat-status">متصل الآن</span>
         </div>
         <div class="chat-actions">
           <button class="btn btn-ghost" id="btn-report" type="button">إبلاغ</button>
-          <button class="btn btn-danger" id="btn-skip" type="button">تخطي</button>
+          <button class="btn btn-warn" id="btn-skip" type="button">تخطي</button>
+          <button class="btn btn-danger" id="btn-end" type="button">إنهاء</button>
         </div>
       </div>
       <div class="msgs" id="msgs"></div>
@@ -167,17 +173,17 @@
   <div class="modal-bg" id="modal-legal">
     <div class="modal">
       <div class="modal-head">
-        <span id="ui-legal-title">الشروط والخصوصية</span>
+        <span id="ui-legal-title">السياسات وإرشادات الاستخدام</span>
         <button class="icon-btn" id="btn-close-legal" type="button">&#215;</button>
       </div>
       <div class="tabs">
-        <button class="tab active" data-tab="terms" type="button">شروط الاستخدام</button>
-        <button class="tab" data-tab="privacy" type="button">الخصوصية</button>
-        <button class="tab" data-tab="safety" type="button">الأمان</button>
+        <button class="tab active" data-tab="terms" type="button" id="tab-terms">الشروط</button>
+        <button class="tab" data-tab="privacy" type="button" id="tab-privacy">الخصوصية</button>
+        <button class="tab" data-tab="safety" type="button" id="tab-safety">الأمان</button>
       </div>
       <div class="modal-body" id="legal-body"></div>
       <div class="modal-foot">
-        <button class="btn btn-primary" id="btn-accept-legal" style="width:auto;padding:0 20px;min-height:40px;font-size:14px" type="button">أوافق (+18)</button>
+        <button class="btn btn-primary" id="btn-accept-legal" style="width:auto;padding:0 20px;min-height:40px;font-size:14px" type="button">أوافق وأتابع (+18)</button>
       </div>
     </div>
   </div>
@@ -216,8 +222,9 @@
     var confirmSkip = false;
     var skipTimer = null;
     var typingTimer = null;
-    var soundOn = true;
-    var lang = (navigator.language || "ar").toLowerCase().indexOf("ar") === 0 ? "ar" : "en";
+    var soundOn = localStorage.getItem("rc_sound") !== "0";
+    var savedLang = localStorage.getItem("rc_lang");
+    var lang = savedLang || ((navigator.language || "ar").toLowerCase().indexOf("ar") === 0 ? "ar" : "en");
     var termsAccepted = localStorage.getItem("rc_terms") === "1";
 
     if(localStorage.getItem("rc_dark") === "1"){
@@ -236,7 +243,7 @@
     };
 
     function formatCountry(code){
-      if(!code || code === "Unknown" || code === "XX") return lang === "ar" ? "🌍 دولة غير معروفة" : "🌍 Unknown";
+      if(!code || code === "Unknown" || code === "XX") return lang === "ar" ? "🌍 عالمي" : "🌍 Global";
       var c = COUNTRIES[code.toUpperCase()];
       if(c) return c[0] + " " + (lang === "ar" ? c[1] : c[2]);
       return "🌍 " + code.toUpperCase();
@@ -245,38 +252,58 @@
     var T = {
       ar: {
         title: "صدفة",
-        badge: "🛡️ محمي بواسطة Cloudflare • مجهول 100%",
-        hero: "تحدث مع غرباء بضغطة زر",
-        sub: "دردشة نصية فورية بدون حساب وبدون حفظ رسائل، مع توصيل تلقائي حسب منطقتك.",
-        f1: "بدون تسجيل",
-        f2: "إظهار بلد الشريك",
-        f3: "حظر تصاعدي للمزعجين",
-        start: "ابدأ الدردشة الآن",
+        badge: "✨ مساحة تواصل آمنة وفورية",
+        hero: "تعارف ومحادثات فورية",
+        sub: "تواصل مع أشخاص جدد حولك وفي العالم بضغطة زر، بخصوصية تامة وتجربة سريعة وخفيفة.",
+        f1: "دخول فوري",
+        f2: "تواصل عالمي",
+        f3: "مجتمع محترم",
+        start: "ابدأ المحادثة الآن",
         soon: "قريبا",
         vipSub: "اختيار الدولة، تخطي الانتظار، وبدون إعلانات",
         vipTitle: "👑 خدمات صدفة VIP (قريبا)",
         vipBtn: "سيتم التفعيل قريبا",
         vipToast: "يتم تجهيز باقات VIP حاليا وستتوفر في التحديث القادم",
-        searching: "جاري البحث عن شخص متاح...",
-        searchSub: "يتم الآن اختيار شريك محادثة مناسب لك، لحظات من فضلك.",
-        cancel: "إلغاء البحث",
-        connected: "متصل من: ",
-        welcomePeer: "تم توصيلك بشخص جديد من ",
+        searching: "جاري البحث عن محادثة...",
+        searchSub: "نعمل على توصيلك بشريك محادثة مناسب، لحظات من فضلك.",
+        cancel: "إلغاء والعودة",
+        connected: "متصل: ",
+        welcomePeer: "بدأت المحادثة الآن • الطرف الآخر من ",
         report: "إبلاغ",
         skip: "تخطي",
         confirmSkip: "تأكيد؟",
+        end: "إنهاء",
         send: "إرسال",
         placeholder: "اكتب رسالتك هنا...",
-        typing: "الطرف الآخر يكتب الآن...",
+        typing: "يكتب الآن...",
         online: "متصل",
-        connErr: "تعذر الاتصال بالسيرفر، تأكد من الإنترنت وحاول مجددا",
-        partnerLeft: "غادر الطرف الآخر، جاري البحث عن شخص جديد...",
-        reported: "تم إرسال البلاغ وحظر المستخدم في هذه الجلسة",
-        banned: "تم حظرك مؤقتا بسبب البلاغات المتكررة",
+        connErr: "تعذر الاتصال، تأكد من شبكة الإنترنت وحاول مجددا",
+        partnerLeft: "انتهت المحادثة، جاري البحث عن شريك جديد...",
+        reported: "تم استلام البلاغ وحماية جلستك",
+        banned: "تم تقييد الوصول مؤقتا لمخالفة معايير المجتمع",
         langBtn: "EN",
-        terms: "شروط الاستخدام (+18): باستخدامك لتطبيق صدفة تقر بأن عمرك 18 عاما أو أكثر، وتلتزم بالاحترام العام وعدم إرسال أي محتوى مسيء أو غير قانوني أو روابط خارجية.",
-        privacy: "سياسة الخصوصية: لا نقوم بتسجيل حسابات ولا تخزين أي رسائل محادثة نهائيا. يتم استخدام بصمة مشفرة مؤقتة للعنوان فقط لمنع التكرار وتطبيق الحظر التصاعدي.",
-        safety: "إرشادات الأمان: لا تشارك اسمك الكامل أو رقم هاتفك أو حساباتك الشخصية أو أي معلومات مالية مع أشخاص مجهولين.",
+        legalTitle: "السياسات وإرشادات الاستخدام",
+        tabTerms: "الشروط",
+        tabPrivacy: "الخصوصية",
+        tabSafety: "الأمان",
+        acceptBtn: "أوافق وأتابع (+18)",
+        legal: {
+          terms: [
+            ["الأهلية العمرية", "استخدام تطبيق صدفة مخصص للبالغين (18 عاما فأكثر) فقط."],
+            ["الالتزام بالسلوك اللائق", "يمنع إرسال أي إساءة أو تحرش أو محتوى غير قانوني أو روابط ترويجية."],
+            ["الامتثال", "تحتفظ إدارة التطبيق بحق تقييد أو إيقاف أي حساب يخالف معايير المجتمع لضمان تجربة آمنة للجميع."]
+          ],
+          privacy: [
+            ["عدم حفظ المحادثات", "تدار المحادثات بشكل لحظي وفوري، ولا يتم أرشفة أو حفظ نصوص الدردشة على خوادمنا."],
+            ["بيانات الجلسة", "لا يتطلب التطبيق إنشاء حساب أو إدخال بريد إلكتروني أو رقم هاتف."],
+            ["أمان الخدمة", "تستخدم بيانات الاتصال التقنية بشكل مشفر ومحدود لحماية التطبيق من الإساءة ومنع البريد المزعج."]
+          ],
+          safety: [
+            ["حافظ على خصوصيتك", "تجنب مشاركة اسمك الكامل أو عنوانك أو رقم هاتفك أو حساباتك الشخصية مع الغرباء."],
+            ["كن واعيا", "لا ترسل أي صور أو معلومات مالية لأي شخص تتعرف عليه عبر المحادثات العشوائية."],
+            ["استخدم زر الإبلاغ", "إذا واجهت أي سلوك غير لائق، اضغط على إبلاغ أو إنهاء فورا."]
+          ]
+        },
         vips: [
           ["🌍", "تحديد الدولة", "اختر الدردشة مع مستخدمين من دولة محددة بحرية تامة."],
           ["⚡", "اتصال فوري بدون انتظار", "تخطي مدة البحث الافتراضية والدخول في المحادثة مباشرة."],
@@ -286,41 +313,61 @@
       },
       en: {
         title: "Sodfa",
-        badge: "🛡️ Protected by Cloudflare • 100% Anonymous",
-        hero: "Talk to Strangers Instantly",
-        sub: "Instant text chat with zero registration and zero message logs, matched by your region.",
-        f1: "No Sign-up",
-        f2: "Country Display",
-        f3: "Smart Ban Shield",
+        badge: "✨ Safe & Instant Chat Space",
+        hero: "Instant Conversations",
+        sub: "Connect with new people nearby and worldwide in one tap, with full privacy and speed.",
+        f1: "Instant Access",
+        f2: "Global Reach",
+        f3: "Respectful Community",
         start: "Start Chatting",
         soon: "Soon",
         vipSub: "Country filter, instant match & ad-free experience",
         vipTitle: "👑 Sodfa VIP Perks (Coming Soon)",
         vipBtn: "Launching Soon",
         vipToast: "VIP membership is coming in the next update!",
-        searching: "Searching for someone...",
-        searchSub: "Finding a suitable chat partner for you, please wait.",
-        cancel: "Cancel Search",
+        searching: "Finding a conversation...",
+        searchSub: "Connecting you with an available chat partner, please wait.",
+        cancel: "Back to Home",
         connected: "Connected: ",
-        welcomePeer: "Connected with a stranger from ",
+        welcomePeer: "Chat started • Partner from ",
         report: "Report",
         skip: "Skip",
         confirmSkip: "Confirm?",
+        end: "End",
         send: "Send",
         placeholder: "Type a message...",
-        typing: "Stranger is typing...",
+        typing: "Typing...",
         online: "online",
         connErr: "Connection failed, check your internet and try again",
-        partnerLeft: "Stranger left, searching for someone new...",
-        reported: "Report sent and user blocked for this session",
-        banned: "You are temporarily banned due to repeated reports",
+        partnerLeft: "Chat ended, searching for someone new...",
+        reported: "Report submitted and session secured",
+        banned: "Access temporarily restricted due to community guidelines",
         langBtn: "AR",
-        terms: "Terms (+18): By using Sodfa you confirm you are 18+ and agree not to send abusive, illegal content or external links.",
-        privacy: "Privacy: Zero accounts and zero message storage. Temporary encrypted IP hashes are used strictly for anti-abuse enforcement.",
-        safety: "Safety: Never share your real name, phone number, social handles, or financial info with strangers.",
+        legalTitle: "Terms & Privacy",
+        tabTerms: "Terms",
+        tabPrivacy: "Privacy",
+        tabSafety: "Safety",
+        acceptBtn: "Agree & Continue (18+)",
+        legal: {
+          terms: [
+            ["Age Requirement", "Sodfa is strictly intended for adults aged 18 and older."],
+            ["Respectful Conduct", "Harassment, hate speech, illegal content, and external spam links are strictly prohibited."],
+            ["Enforcement", "Access may be restricted automatically if community standards are violated."]
+          ],
+          privacy: [
+            ["No Message Logs", "All conversations happen in real time and are never archived or stored on our servers."],
+            ["No Registration", "No account, email address, or phone number is required to use Sodfa."],
+            ["Service Security", "Minimal technical session identifiers are processed solely to prevent abuse and maintain service quality."]
+          ],
+          safety: [
+            ["Protect Your Identity", "Never share your full name, address, phone number, or social accounts with strangers."],
+            ["Stay Cautious", "Do not send money or sensitive personal details to anyone you meet online."],
+            ["Report Misconduct", "If someone behaves inappropriately, tap Report or End immediately."]
+          ]
+        },
         vips: [
           ["🌍", "Country Filter", "Choose to chat with people from any specific country."],
-          ["⚡", "Instant Skip Wait", "Bypass the search delay and connect immediately."],
+          ["⚡", "Instant Match", "Bypass search delays and connect immediately."],
           ["🚫", "Ad-Free Mode", "Enjoy a completely clean and fast ad-free interface."],
           ["👑", "VIP Priority", "Priority matching and exclusive VIP badge."]
         ]
@@ -394,10 +441,20 @@
       $("btn-cancel").textContent = d.cancel;
       $("btn-report").textContent = d.report;
       $("btn-skip").textContent = confirmSkip ? d.confirmSkip : d.skip;
+      $("btn-end").textContent = d.end;
       $("btn-send").textContent = d.send;
       $("inp-msg").placeholder = d.placeholder;
       $("btn-lang").textContent = d.langBtn;
+      $("btn-sound").textContent = soundOn ? "🔊" : "🔇";
       $("btn-theme").textContent = document.documentElement.classList.contains("dark") ? "☀️" : "🌙";
+      $("ui-legal-title").textContent = d.legalTitle;
+      $("tab-terms").textContent = d.tabTerms;
+      $("tab-privacy").textContent = d.tabPrivacy;
+      $("tab-safety").textContent = d.tabSafety;
+      $("btn-accept-legal").textContent = d.acceptBtn;
+      $("lnk-terms").textContent = d.tabTerms;
+      $("lnk-privacy").textContent = d.tabPrivacy;
+      $("lnk-safety").textContent = d.tabSafety;
       renderVIP();
       updateOnlineUI();
     }
@@ -623,10 +680,24 @@
       clearTimeout(matchTimer);
       pendingEvents = [];
       closeP2P();
+      if(status === "idle"){
+        try{ history.pushState({ active: true }, ""); }catch(e){}
+      }
       status = "searching";
       searchStartTs = Date.now();
       showScreen("scr-search");
       connectWS(true);
+    }
+
+    function stopAndGoHome(){
+      clearTimeout(matchTimer);
+      clearTimeout(skipTimer);
+      confirmSkip = false;
+      pendingEvents = [];
+      closeP2P();
+      status = "idle";
+      if(ws && ws.readyState === 1) ws.send(JSON.stringify({ type: "stop" }));
+      showScreen("scr-home");
     }
 
     function doSkip(){
@@ -646,6 +717,12 @@
       beginSearch();
     }
 
+    window.addEventListener("popstate", function(){
+      if(status !== "idle"){
+        stopAndGoHome();
+      }
+    });
+
     $("btn-start").onclick = function(){
       if(!termsAccepted){
         openLegal("terms");
@@ -654,13 +731,8 @@
       beginSearch();
     };
 
-    $("btn-cancel").onclick = function(){
-      clearTimeout(matchTimer);
-      status = "idle";
-      if(ws && ws.readyState === 1) ws.send(JSON.stringify({ type: "stop" }));
-      showScreen("scr-home");
-    };
-
+    $("btn-cancel").onclick = stopAndGoHome;
+    $("btn-end").onclick = stopAndGoHome;
     $("btn-skip").onclick = doSkip;
 
     $("btn-report").onclick = function(){
@@ -676,6 +748,7 @@
       if(!text || status !== "chatting") return;
       inp.value = "";
       addMsg("me", text);
+      if(ws && ws.readyState === 1) ws.send(JSON.stringify({ type: "typing", isTyping: false }));
       if(dc && dc.readyState === "open"){
         try{ dc.send(JSON.stringify({ type: "chat", text: text })); return; }catch(err){}
       }
@@ -706,11 +779,13 @@
 
     $("btn-sound").onclick = function(){
       soundOn = !soundOn;
+      localStorage.setItem("rc_sound", soundOn ? "1" : "0");
       $("btn-sound").textContent = soundOn ? "🔊" : "🔇";
     };
 
     $("btn-lang").onclick = function(){
       lang = lang === "ar" ? "en" : "ar";
+      localStorage.setItem("rc_lang", lang);
       applyLang();
     };
 
@@ -719,7 +794,17 @@
       document.querySelectorAll(".tab").forEach(function(t){
         t.classList.toggle("active", t.getAttribute("data-tab") === tabName);
       });
-      $("legal-body").textContent = T[lang][tabName];
+      var box = $("legal-body");
+      box.innerHTML = "";
+      var wrap = document.createElement("div");
+      wrap.className = "legal-list";
+      T[lang].legal[tabName].forEach(function(row){
+        var item = document.createElement("div");
+        item.className = "legal-item";
+        item.innerHTML = "<b>" + row[0] + "</b><span>" + row[1] + "</span>";
+        wrap.appendChild(item);
+      });
+      box.appendChild(wrap);
     }
 
     document.querySelectorAll(".tab").forEach(function(t){
