@@ -1,205 +1,403 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<html lang="ar" dir="rtl" class="dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <title>صدفة - Sodfa</title>
+  <title>صدفة | SODFA</title>
   <style>
     :root{
-      --bg:#f1f5f9;--card:#ffffff;--surface:#f8fafc;--text:#0f172a;--muted:#64748b;--border:#e2e8f0;
-      --primary:#2563eb;--primary2:#7c3aed;--danger:#ef4444;--ok:#10b981;--gold:#f59e0b;
-      --me:linear-gradient(135deg,#2563eb,#4f46e5);--me-text:#ffffff;--peer:#f1f5f9;--peer-text:#0f172a;
+      --bg:#06070d;
+      --bg-grad:radial-gradient(circle at 15% 10%, rgba(109,40,217,.28), transparent 45%), radial-gradient(circle at 85% 20%, rgba(236,72,153,.20), transparent 42%), radial-gradient(circle at 50% 90%, rgba(37,99,235,.22), transparent 50%), #06070d;
+      --glass:rgba(16,19,36,.74);
+      --glass-strong:rgba(20,24,46,.90);
+      --surface:rgba(255,255,255,.05);
+      --border:rgba(255,255,255,.10);
+      --text:#f8fafc;
+      --muted:#94a3b8;
+      --purple:#7c3aed;
+      --blue:#2563eb;
+      --cyan:#38bdf8;
+      --pink:#ec4899;
+      --ok:#10b981;
+      --danger:#ef4444;
+      --gold:#f59e0b;
+      --me-bg:linear-gradient(135deg,#2563eb,#7c3aed);
+      --me-text:#ffffff;
+      --peer-bg:rgba(255,255,255,.08);
+      --peer-text:#f1f5f9;
+      --glow:0 0 28px rgba(124,58,237,.35), 0 10px 26px rgba(37,99,235,.28);
     }
-    html.dark{
-      --bg:#070b14;--card:#0f172a;--surface:#1e293b;--text:#f8fafc;--muted:#94a3b8;--border:#1e293b;
-      --primary:#3b82f6;--primary2:#8b5cf6;--danger:#f87171;--ok:#34d399;--gold:#fbbf24;
-      --me:linear-gradient(135deg,#2563eb,#6366f1);--me-text:#ffffff;--peer:#1e293b;--peer-text:#f1f5f9;
+    html:not(.dark){
+      --bg:#f1f5f9;
+      --bg-grad:radial-gradient(circle at 15% 10%, rgba(124,58,237,.10), transparent 45%), radial-gradient(circle at 85% 20%, rgba(236,72,153,.09), transparent 42%), #f1f5f9;
+      --glass:rgba(255,255,255,.86);
+      --glass-strong:rgba(255,255,255,.96);
+      --surface:rgba(15,23,42,.04);
+      --border:rgba(15,23,42,.10);
+      --text:#0f172a;
+      --muted:#64748b;
+      --peer-bg:#ffffff;
+      --peer-text:#0f172a;
+      --glow:0 10px 25px rgba(37,99,235,.22);
     }
     *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;user-select:none}
-    input, .msg{user-select:text}
-    html,body{height:100%;background:var(--card);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow:hidden}
-    .app{display:flex;flex-direction:column;height:100dvh;width:100%;max-width:740px;margin:0 auto;background:var(--card);padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom)}
-    .top{display:flex;align-items:center;justify-content:space-between;padding:12px 14px;border-bottom:1px solid var(--border);background:var(--card);flex-shrink:0;gap:8px}
-    .brand{display:flex;align-items:center;gap:8px;font-weight:900;font-size:18px;min-width:0}
-    .logo-ic{width:32px;height:32px;border-radius:10px;background:linear-gradient(135deg,var(--primary),var(--primary2));color:#fff;display:inline-flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0}
-    .online-pill{font-size:11px;font-weight:700;color:var(--ok);background:rgba(16,185,129,.12);padding:4px 9px;border-radius:999px;display:inline-flex;align-items:center;gap:5px;white-space:nowrap}
-    .dot{width:7px;height:7px;border-radius:50%;background:var(--ok);animation:pulse 2s infinite}
-    .tools{display:flex;align-items:center;gap:5px;flex-shrink:0}
-    .icon-btn{background:var(--surface);color:var(--text);border:1px solid var(--border);border-radius:10px;min-width:34px;height:34px;padding:0 8px;font-size:12px;cursor:pointer;font-weight:700;display:inline-flex;align-items:center;justify-content:center}
-    .vip-btn{background:linear-gradient(135deg,#f59e0b,#d97706);color:#fff;border:none}
-    .scr{display:none;flex:1;flex-direction:column;overflow:hidden}
+    input,.msg{user-select:text}
+    html,body{height:100%;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;overflow:hidden}
+    .app{display:flex;flex-direction:column;height:100dvh;width:100%;max-width:680px;margin:0 auto;background:var(--bg-grad);position:relative;padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom)}
+
+    .top{display:flex;align-items:center;justify-content:space-between;padding:12px 16px;background:var(--glass);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-bottom:1px solid var(--border);flex-shrink:0;z-index:20}
+    .brand{display:flex;align-items:center;gap:10px}
+    .brand-icon{width:36px;height:36px;border-radius:12px;background:linear-gradient(135deg,var(--blue),var(--purple),var(--pink));display:flex;align-items:center;justify-content:center;box-shadow:0 0 18px rgba(236,72,153,.35);flex-shrink:0}
+    .brand-name{display:flex;flex-direction:column;line-height:1.15}
+    .brand-ar{font-size:17px;font-weight:900;letter-spacing:-0.2px}
+    .brand-en{font-size:10px;font-weight:800;letter-spacing:1.6px;background:linear-gradient(90deg,var(--cyan),var(--pink));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+    .online-pill{display:inline-flex;align-items:center;gap:6px;padding:6px 11px;border-radius:999px;background:var(--surface);border:1px solid var(--border);font-size:11px;font-weight:700;color:var(--text)}
+    .dot{width:8px;height:8px;border-radius:50%;background:var(--ok);box-shadow:0 0 10px var(--ok);animation:pulse 2s infinite}
+    .dot.off{background:var(--danger);box-shadow:0 0 10px var(--danger);animation:none}
+
+    .scr{display:none;flex:1;flex-direction:column;overflow:hidden;animation:fadeUp .24s ease-out}
     .scr.active{display:flex}
-    .center-box{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:20px 18px;text-align:center;gap:15px;overflow-y:auto}
-    .pill-tag{font-size:11px;font-weight:700;color:var(--primary);background:rgba(37,99,235,.1);padding:6px 14px;border-radius:999px;border:1px solid rgba(37,99,235,.2)}
-    h1{font-size:28px;font-weight:900;letter-spacing:-0.4px;line-height:1.25}
-    .sub{color:var(--muted);font-size:14px;max-width:360px;line-height:1.65}
-    .features{display:flex;flex-wrap:wrap;justify-content:center;gap:7px;max-width:420px}
-    .feat{font-size:12px;color:var(--muted);background:var(--surface);border:1px solid var(--border);padding:5px 12px;border-radius:999px;font-weight:600}
-    .btn{border:none;border-radius:14px;min-height:48px;padding:12px 24px;font-size:16px;font-weight:700;cursor:pointer;transition:transform .1s}
+    .scroll-page{flex:1;overflow-y:auto;padding:18px 16px 24px;display:flex;flex-direction:column;gap:14px}
+
+    .card{background:var(--glass);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid var(--border);border-radius:20px;padding:16px}
+    .hero-card{text-align:center;padding:24px 18px;background:linear-gradient(160deg, rgba(124,58,237,.16), rgba(37,99,235,.10), rgba(236,72,153,.08));border:1px solid rgba(124,58,237,.30)}
+    .hero-badge{display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:800;padding:5px 12px;border-radius:999px;background:rgba(236,72,153,.14);color:#f472b6;border:1px solid rgba(236,72,153,.30);margin-bottom:12px}
+    h1{font-size:26px;font-weight:900;line-height:1.3;margin-bottom:8px}
+    .hero-sub{font-size:14px;color:var(--muted);line-height:1.65;max-width:360px;margin:0 auto 18px}
+
+    .btn{border:none;border-radius:16px;font-family:inherit;font-weight:800;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;transition:transform .12s, opacity .15s, box-shadow .2s}
     .btn:active{transform:scale(0.97)}
-    .btn-primary{background:linear-gradient(135deg,var(--primary),var(--primary2));color:#fff;width:100%;max-width:300px;box-shadow:0 10px 24px rgba(37,99,235,.28)}
-    .btn-ghost{background:var(--surface);color:var(--text);border:1px solid var(--border);min-height:34px;padding:6px 10px;font-size:12px;border-radius:10px}
-    .btn-danger{background:var(--danger);color:#fff;min-height:34px;padding:6px 12px;font-size:12px;border-radius:10px}
-    .btn-warn{background:rgba(245,158,11,.15);color:#b45309;border:1px solid rgba(245,158,11,.35);min-height:34px;padding:6px 10px;font-size:12px;border-radius:10px}
-    html.dark .btn-warn{color:#fbbf24}
-    .vip-card{width:100%;max-width:300px;background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:12px 14px;display:flex;align-items:center;justify-content:space-between;gap:10px;cursor:pointer;text-align:start}
-    .vip-card-title{font-size:13px;font-weight:800;display:flex;align-items:center;gap:6px}
-    .vip-tag{font-size:10px;background:var(--gold);color:#fff;padding:2px 7px;border-radius:999px;font-weight:800}
-    .vip-card-sub{font-size:11px;color:var(--muted);margin-top:2px}
-    .legal-links{display:flex;flex-wrap:wrap;justify-content:center;gap:14px;font-size:12px;color:var(--muted);margin-top:4px}
-    .legal-links a{color:var(--primary);text-decoration:none;cursor:pointer;font-weight:600}
-    .radar{position:relative;width:120px;height:120px;display:flex;align-items:center;justify-content:center}
-    .ring{position:absolute;inset:0;border-radius:50%;border:3px solid var(--primary);opacity:0;animation:radar 2.1s infinite cubic-bezier(.2,.6,.3,1)}
-    .ring:nth-child(2){animation-delay:.7s}
-    .ring:nth-child(3){animation-delay:1.4s}
-    .radar-core{width:20px;height:20px;border-radius:50%;background:linear-gradient(135deg,var(--primary),var(--primary2));box-shadow:0 0 18px rgba(37,99,235,.45)}
-    @keyframes radar{0%{transform:scale(.2);opacity:.9}100%{transform:scale(1.12);opacity:0}}
-    @keyframes pulse{0%,100%{opacity:1}50%{opacity:.4}}
-    @keyframes msgIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
-    .chat-head{display:flex;align-items:center;justify-content:space-between;padding:9px 12px;border-bottom:1px solid var(--border);background:var(--surface);gap:8px;flex-shrink:0}
-    .peer-info{display:flex;align-items:center;gap:7px;min-width:0;flex:1}
-    .peer-badge{font-size:13px;font-weight:800;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-    .chat-actions{display:flex;gap:5px;flex-shrink:0}
-    .msgs{flex:1;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:8px;scroll-behavior:smooth}
-    .msg{max-width:82%;padding:10px 14px;border-radius:16px;font-size:15px;line-height:1.48;word-wrap:break-word;white-space:pre-wrap;animation:msgIn .16s ease-out}
-    .msg.me{align-self:flex-end;background:var(--me);color:var(--me-text);border-bottom-right-radius:4px}
-    .msg.peer{align-self:flex-start;background:var(--peer);color:var(--peer-text);border-bottom-left-radius:4px}
-    .msg-time{display:block;font-size:10px;opacity:.65;margin-top:4px;text-align:end}
-    .msg.sys{align-self:center;background:var(--surface);color:var(--muted);font-size:12px;padding:6px 13px;border-radius:999px;border:1px solid var(--border);text-align:center}
-    .typing{padding:4px 16px;font-size:12px;color:var(--muted);min-height:22px;flex-shrink:0;font-weight:600}
-    .composer{display:flex;gap:8px;padding:10px 12px;border-top:1px solid var(--border);background:var(--card);flex-shrink:0}
-    .composer input{flex:1;min-width:0;padding:11px 14px;border-radius:12px;border:1px solid var(--border);background:var(--surface);color:var(--text);font-size:15px;outline:none}
-    .composer input:focus{border-color:var(--primary)}
-    .toast{position:fixed;bottom:76px;left:50%;transform:translateX(-50%);background:#0f172a;color:#fff;padding:10px 16px;border-radius:12px;font-size:13px;font-weight:600;z-index:999;display:none;max-width:90%;text-align:center;box-shadow:0 8px 24px rgba(0,0,0,.25)}
-    .modal-bg{position:fixed;inset:0;background:rgba(0,0,0,.6);display:none;align-items:center;justify-content:center;padding:16px;z-index:1000}
+    .btn-mega{width:100%;min-height:56px;font-size:18px;color:#fff;background:linear-gradient(135deg,var(--blue),var(--purple),var(--pink));box-shadow:var(--glow);position:relative;overflow:hidden}
+    .btn-mega::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent,rgba(255,255,255,.18),transparent);transform:translateX(-100%);animation:shimmer 3s infinite}
+    .btn-sm{min-height:36px;padding:0 12px;border-radius:11px;font-size:12px}
+    .btn-ghost{background:var(--surface);color:var(--text);border:1px solid var(--border)}
+    .btn-warn{background:rgba(245,158,11,.15);color:#fbbf24;border:1px solid rgba(245,158,11,.35)}
+    .btn-danger{background:rgba(239,68,68,.16);color:#f87171;border:1px solid rgba(239,68,68,.35)}
+
+    .grid-2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+    .mini-card{background:var(--glass);border:1px solid var(--border);border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:6px}
+    .mini-ic{width:34px;height:34px;border-radius:10px;display:flex;align-items:center;justify-content:center;background:rgba(56,189,248,.12);color:var(--cyan)}
+    .mini-ic.pink{background:rgba(236,72,153,.14);color:#f472b6}
+    .mini-title{font-size:13px;font-weight:800}
+    .mini-desc{font-size:11px;color:var(--muted);line-height:1.55}
+
+    .step-row{display:flex;align-items:center;gap:12px;padding:8px 0}
+    .step-num{width:28px;height:28px;border-radius:50%;background:linear-gradient(135deg,var(--blue),var(--purple));color:#fff;font-size:12px;font-weight:900;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+    .vip-teaser{background:linear-gradient(135deg,rgba(245,158,11,.14),rgba(124,58,237,.16));border:1px solid rgba(245,158,11,.35);display:flex;align-items:center;justify-content:space-between;gap:12px;cursor:pointer}
+    .vip-badge{font-size:10px;font-weight:900;background:linear-gradient(135deg,#f59e0b,#ec4899);color:#fff;padding:3px 9px;border-radius:999px}
+
+    .nav{display:flex;align-items:center;justify-content:space-around;padding:8px 6px;background:var(--glass-strong);backdrop-filter:blur(16px);border-top:1px solid var(--border);flex-shrink:0;z-index:20}
+    .nav-item{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;background:none;border:none;color:var(--muted);font-family:inherit;font-size:11px;font-weight:700;cursor:pointer;padding:6px 4px;border-radius:12px;transition:color .15s}
+    .nav-item.active{color:var(--cyan)}
+    .nav-item svg{width:20px;height:20px}
+
+    .search-box{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px;text-align:center;gap:20px}
+    .orbital{position:relative;width:170px;height:170px;display:flex;align-items:center;justify-content:center}
+    .orb-ring{position:absolute;border-radius:50%;border:2px solid transparent}
+    .orb-1{inset:0;border-top-color:var(--cyan);border-right-color:rgba(56,189,248,.25);animation:spin 2.2s linear infinite}
+    .orb-2{inset:16px;border-bottom-color:var(--pink);border-left-color:rgba(236,72,153,.25);animation:spinRev 3s linear infinite}
+    .orb-3{inset:34px;border-top-color:var(--purple);animation:spin 1.7s linear infinite}
+    .orb-pulse{position:absolute;inset:46px;border-radius:50%;background:radial-gradient(circle,rgba(124,58,237,.55),transparent 70%);animation:pulse 1.8s infinite}
+    .orb-core{width:54px;height:54px;border-radius:18px;background:linear-gradient(135deg,var(--blue),var(--purple),var(--pink));display:flex;align-items:center;justify-content:center;box-shadow:var(--glow);z-index:2}
+    .search-status{font-size:12px;font-weight:700;color:var(--cyan);background:rgba(56,189,248,.10);border:1px solid rgba(56,189,248,.25);padding:6px 14px;border-radius:999px}
+    .match-flash{position:absolute;inset:0;background:radial-gradient(circle,rgba(16,185,129,.25),transparent 70%);pointer-events:none;opacity:0;transition:opacity .3s}
+    .match-flash.show{opacity:1}
+
+    .chat-top{display:flex;align-items:center;justify-content:space-between;padding:10px 12px;background:var(--glass);backdrop-filter:blur(16px);border-bottom:1px solid var(--border);gap:8px;flex-shrink:0}
+    .peer-meta{display:flex;align-items:center;gap:9px;min-width:0;flex:1}
+    .peer-av{width:36px;height:36px;border-radius:12px;background:linear-gradient(135deg,var(--purple),var(--pink));display:flex;align-items:center;justify-content:center;color:#fff;flex-shrink:0}
+    .peer-name{font-size:14px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    .peer-sub{font-size:11px;color:var(--ok);display:flex;align-items:center;gap:5px}
+    .chat-btns{display:flex;gap:5px;flex-shrink:0}
+    .end-confirm{display:none;align-items:center;justify-content:space-between;padding:8px 14px;background:rgba(239,68,68,.14);border-bottom:1px solid rgba(239,68,68,.30);font-size:12px;font-weight:700;gap:8px;flex-shrink:0}
+    .end-confirm.open{display:flex}
+    .msgs{flex:1;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:9px;scroll-behavior:smooth}
+    .msg{max-width:82%;padding:11px 14px;border-radius:18px;font-size:14.5px;line-height:1.5;word-wrap:break-word;white-space:pre-wrap;animation:msgIn .18s ease-out}
+    .msg.me{align-self:flex-end;background:var(--me-bg);color:var(--me-text);border-bottom-right-radius:5px;box-shadow:0 4px 14px rgba(37,99,235,.22)}
+    .msg.peer{align-self:flex-start;background:var(--peer-bg);color:var(--peer-text);border:1px solid var(--border);border-bottom-left-radius:5px}
+    .msg-tm{display:block;font-size:10px;opacity:.65;margin-top:4px;text-align:end}
+    .msg.sys{align-self:center;background:var(--surface);color:var(--muted);font-size:11.5px;padding:6px 13px;border-radius:999px;border:1px solid var(--border);text-align:center}
+    .typing-bar{padding:4px 16px;font-size:12px;color:var(--cyan);min-height:22px;font-weight:700;flex-shrink:0}
+    .emoji-tray{display:none;flex-wrap:wrap;gap:6px;padding:8px 12px;background:var(--glass-strong);border-top:1px solid var(--border);flex-shrink:0}
+    .emoji-tray.open{display:flex}
+    .emo-btn{background:var(--surface);border:1px solid var(--border);border-radius:10px;width:36px;height:36px;font-size:18px;cursor:pointer;display:flex;align-items:center;justify-content:center}
+    .composer{display:flex;align-items:center;gap:8px;padding:10px 12px;background:var(--glass);border-top:1px solid var(--border);flex-shrink:0}
+    .composer input{flex:1;min-width:0;height:44px;padding:0 14px;border-radius:14px;border:1px solid var(--border);background:var(--surface);color:var(--text);font-family:inherit;font-size:14.5px;outline:none}
+    .composer input:focus{border-color:var(--cyan)}
+
+    .set-row{display:flex;align-items:center;justify-content:space-between;padding:12px 0;border-bottom:1px solid var(--border)}
+    .set-row:last-child{border-bottom:none}
+    .switch{width:46px;height:26px;border-radius:999px;background:var(--surface);border:1px solid var(--border);position:relative;cursor:pointer;transition:background .2s}
+    .switch.on{background:linear-gradient(135deg,var(--blue),var(--purple));border-color:transparent}
+    .switch::after{content:"";position:absolute;top:2px;right:2px;width:20px;height:20px;border-radius:50%;background:#fff;transition:transform .2s}
+    .switch.on::after{transform:translateX(-20px)}
+    .faq-item{border-bottom:1px solid var(--border);padding:10px 0}
+    .faq-item:last-child{border-bottom:none}
+    .faq-q{width:100%;background:none;border:none;color:var(--text);font-family:inherit;font-size:13.5px;font-weight:800;text-align:start;display:flex;justify-content:space-between;align-items:center;cursor:pointer;padding:4px 0}
+    .faq-a{display:none;font-size:12.5px;color:var(--muted);line-height:1.65;padding-top:6px}
+    .faq-item.open .faq-a{display:block}
+
+    .toast{position:fixed;bottom:82px;left:50%;transform:translateX(-50%);background:rgba(15,23,42,.95);color:#fff;padding:10px 18px;border-radius:14px;font-size:12.5px;font-weight:700;border:1px solid rgba(255,255,255,.15);z-index:999;display:none;max-width:90%;text-align:center;box-shadow:0 10px 30px rgba(0,0,0,.4)}
+    .modal-bg{position:fixed;inset:0;background:rgba(0,0,0,.7);backdrop-filter:blur(6px);display:none;align-items:center;justify-content:center;padding:16px;z-index:1000}
     .modal-bg.open{display:flex}
-    .modal{background:var(--card);color:var(--text);border:1px solid var(--border);border-radius:18px;max-width:500px;width:100%;max-height:84dvh;display:flex;flex-direction:column;overflow:hidden}
-    .modal-head{display:flex;align-items:center;justify-content:space-between;padding:13px 16px;border-bottom:1px solid var(--border);font-weight:800}
-    .tabs{display:flex;gap:6px;padding:10px 16px;border-bottom:1px solid var(--border);background:var(--surface)}
-    .tab{flex:1;padding:8px 6px;border-radius:9px;border:1px solid var(--border);background:var(--card);color:var(--text);font-size:12px;font-weight:700;cursor:pointer}
-    .tab.active{background:var(--primary);color:#fff;border-color:var(--primary)}
-    .modal-body{padding:16px;overflow-y:auto;font-size:14px;line-height:1.75;color:var(--muted)}
-    .legal-list{display:flex;flex-direction:column;gap:10px}
-    .legal-item{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:10px 12px}
-    .legal-item b{display:block;color:var(--text);font-size:13px;margin-bottom:3px}
-    .vip-list{display:flex;flex-direction:column;gap:10px}
-    .vip-item{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:11px 13px;display:flex;align-items:flex-start;gap:10px}
-    .vip-item b{display:block;color:var(--text);font-size:14px;margin-bottom:2px}
-    .vip-item span{font-size:12px;color:var(--muted)}
-    .modal-foot{padding:12px 16px;border-top:1px solid var(--border);display:flex;justify-content:flex-end;gap:8px}
+    .modal{background:var(--glass-strong);border:1px solid var(--border);border-radius:20px;max-width:460px;width:100%;max-height:80dvh;display:flex;flex-direction:column;overflow:hidden}
+    .modal-h{display:flex;align-items:center;justify-content:space-between;padding:14px 16px;border-bottom:1px solid var(--border);font-weight:900;font-size:15px}
+    .modal-b{padding:16px;overflow-y:auto;font-size:13.5px;line-height:1.75;color:var(--muted)}
+
+    @keyframes pulse{0%,100%{opacity:1}50%{opacity:.4}}
+    @keyframes spin{to{transform:rotate(360deg)}}
+    @keyframes spinRev{to{transform:rotate(-360deg)}}
+    @keyframes fadeUp{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+    @keyframes msgIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+    @keyframes shimmer{100%{transform:translateX(100%)}}
   </style>
 </head>
 <body>
   <div class="app">
-    <header class="top">
+    <header class="top" id="main-header">
       <div class="brand">
-        <span class="logo-ic">⚡</span>
-        <span id="ui-title">صدفة</span>
-        <span class="online-pill"><span class="dot"></span><span id="ui-online">24 متصل</span></span>
+        <div class="brand-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+        </div>
+        <div class="brand-name">
+          <span class="brand-ar">صدفة</span>
+          <span class="brand-en">SODFA</span>
+        </div>
       </div>
-      <div class="tools">
-        <button class="icon-btn vip-btn" id="btn-vip" type="button">👑 VIP</button>
-        <button class="icon-btn" id="btn-lang" type="button">EN</button>
-        <button class="icon-btn" id="btn-sound" type="button">🔊</button>
-        <button class="icon-btn" id="btn-theme" type="button">🌙</button>
+      <div class="online-pill">
+        <span class="dot" id="conn-dot"></span>
+        <span id="ui-online">جاري الاتصال...</span>
       </div>
     </header>
 
     <section class="scr active" id="scr-home">
-      <div class="center-box">
-        <span class="pill-tag" id="ui-badge">✨ مساحة تواصل آمنة وفورية</span>
-        <h1 id="ui-hero">تعارف ومحادثات فورية</h1>
-        <p class="sub" id="ui-sub">تواصل مع أشخاص جدد حولك وفي العالم بضغطة زر، بخصوصية تامة وتجربة سريعة وخفيفة.</p>
-        <div class="features">
-          <span class="feat" id="f1">دخول فوري</span>
-          <span class="feat" id="f2">تواصل عالمي</span>
-          <span class="feat" id="f3">مجتمع محترم</span>
+      <div class="scroll-page">
+        <div class="card hero-card">
+          <span class="hero-badge">عشوائية • فورية • بدون تسجيل</span>
+          <h1>تعارف ومحادثات بلحظة</h1>
+          <p class="hero-sub">ادخل في محادثة نصية فورية مع شخص عشوائي تماماً حولك أو حول العالم، دون حسابات ودون ترك أي أثر.</p>
+          <button class="btn btn-mega" id="btn-start" type="button">
+            <span>ابدأ صدفتك</span>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+          </button>
         </div>
-        <button class="btn btn-primary" id="btn-start" type="button">ابدأ المحادثة الآن</button>
 
-        <div class="vip-card" id="card-vip">
-          <div>
-            <div class="vip-card-title"><span>👑 عضوية صدفة VIP</span><span class="vip-tag" id="ui-soon">قريبا</span></div>
-            <div class="vip-card-sub" id="ui-vip-sub">اختيار الدولة، تخطي الانتظار، وبدون إعلانات</div>
+        <div class="grid-2">
+          <div class="mini-card">
+            <div class="mini-ic">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="8.5" cy="7" r="4"/><line x1="20" y1="8" x2="20" y2="14"/><line x1="23" y1="11" x2="17" y2="11"/></svg>
+            </div>
+            <div class="mini-title">دخول فوري بلا تسجيل</div>
+            <div class="mini-desc">لا نطلب اسماً أو بريداً أو رقم هاتف، ابدأ بضغطة واحدة.</div>
           </div>
-          <span style="font-size:18px;color:var(--muted)">›</span>
+          <div class="mini-card">
+            <div class="mini-ic pink">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+            </div>
+            <div class="mini-title">خصوصية ومحادثات مؤقتة</div>
+            <div class="mini-desc">لا نحفظ الرسائل، وبمجرد إنهاء الاتصال تختفي المحادثة تماماً.</div>
+          </div>
         </div>
 
-        <div class="legal-links">
-          <a id="lnk-terms">الشروط والأحكام</a>
-          <a id="lnk-privacy">سياسة الخصوصية</a>
-          <a id="lnk-safety">إرشادات المجتمع</a>
+        <div class="card">
+          <div style="font-size:14px;font-weight:900;margin-bottom:8px">كيف تعمل صدفة؟</div>
+          <div class="step-row"><span class="step-num">1</span><span style="font-size:12.5px;color:var(--muted)">اضغط على "ابدأ صدفتك" ليتم ربطك بشخص متصل عشوائياً.</span></div>
+          <div class="step-row"><span class="step-num">2</span><span style="font-size:12.5px;color:var(--muted)">تحدث بحرية واحترام دون كشف هويتك الحقيقية.</span></div>
+          <div class="step-row"><span class="step-num">3</span><span style="font-size:12.5px;color:var(--muted)">يمكنك التخطي لشخص جديد أو الإنهاء في أي لحظة.</span></div>
+        </div>
+
+        <div class="card vip-teaser" id="home-vip-card">
+          <div>
+            <div style="display:flex;align-items:center;gap:8px;margin-bottom:4px">
+              <span style="font-size:14px;font-weight:900">عضوية صدفة VIP</span>
+              <span class="vip-badge">قريباً</span>
+            </div>
+            <div style="font-size:12px;color:var(--muted)">اختيار الدولة، تحديد الجنس، وتفضيلات المطابقة الخاصة.</div>
+          </div>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 18 9 12 15 6"/></svg>
         </div>
       </div>
     </section>
 
     <section class="scr" id="scr-search">
-      <div class="center-box">
-        <div class="radar">
-          <div class="ring"></div>
-          <div class="ring"></div>
-          <div class="ring"></div>
-          <div class="radar-core"></div>
+      <div class="match-flash" id="match-flash"></div>
+      <div class="search-box">
+        <div class="orbital">
+          <div class="orb-ring orb-1"></div>
+          <div class="orb-ring orb-2"></div>
+          <div class="orb-ring orb-3"></div>
+          <div class="orb-pulse"></div>
+          <div class="orb-core">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          </div>
         </div>
-        <h2 id="ui-searching">جاري البحث عن محادثة...</h2>
-        <p class="sub" id="ui-search-sub">نعمل على توصيلك بشريك محادثة مناسب، لحظات من فضلك.</p>
-        <button class="btn btn-ghost" id="btn-cancel" type="button" style="min-height:42px;padding:0 22px;font-size:14px">إلغاء والعودة</button>
+        <div>
+          <h2 style="font-size:21px;font-weight:900;margin-bottom:8px">نبحث لك عن صدفة جديدة</h2>
+          <p id="search-phrase" style="font-size:13.5px;color:var(--muted);min-height:22px">جاري الاتصال بشبكة صدفة...</p>
+        </div>
+        <span class="search-status" id="search-conn-badge">حالة البحث: نشط</span>
+        <button class="btn btn-sm btn-ghost" id="btn-cancel-search" type="button" style="min-height:44px;padding:0 26px;font-size:14px">إلغاء البحث</button>
       </div>
     </section>
 
     <section class="scr" id="scr-chat">
-      <div class="chat-head">
-        <div class="peer-info">
-          <span class="dot"></span>
-          <span class="peer-badge" id="ui-chat-status">متصل الآن</span>
+      <div class="chat-top">
+        <div class="peer-meta">
+          <div class="peer-av">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+          </div>
+          <div style="min-width:0">
+            <div class="peer-name">شخص مجهول</div>
+            <div class="peer-sub"><span class="dot" style="width:6px;height:6px"></span><span id="chat-conn-txt">متصل الآن</span></div>
+          </div>
         </div>
-        <div class="chat-actions">
-          <button class="btn btn-ghost" id="btn-report" type="button">إبلاغ</button>
-          <button class="btn btn-warn" id="btn-skip" type="button">تخطي</button>
-          <button class="btn btn-danger" id="btn-end" type="button">إنهاء</button>
+        <div class="chat-btns">
+          <button class="btn btn-sm btn-ghost" id="btn-report" type="button">إبلاغ</button>
+          <button class="btn btn-sm btn-ghost" id="btn-block" type="button">حظر</button>
+          <button class="btn btn-sm btn-warn" id="btn-skip" type="button">تخطي</button>
+          <button class="btn btn-sm btn-danger" id="btn-end" type="button">إنهاء</button>
         </div>
       </div>
+
+      <div class="end-confirm" id="end-confirm-bar">
+        <span>هل تريد إنهاء المحادثة والعودة للرئيسية؟</span>
+        <div style="display:flex;gap:6px">
+          <button class="btn btn-sm btn-danger" id="btn-end-yes" type="button">تأكيد الإنهاء</button>
+          <button class="btn btn-sm btn-ghost" id="btn-end-no" type="button">تراجع</button>
+        </div>
+      </div>
+
       <div class="msgs" id="msgs"></div>
-      <div class="typing" id="ui-typing"></div>
+      <div class="typing-bar" id="ui-typing"></div>
+
+      <div class="emoji-tray" id="emoji-tray"></div>
+
       <form class="composer" id="form-chat">
+        <button class="btn btn-sm btn-ghost" id="btn-emoji" type="button" style="height:44px;width:44px;padding:0;font-size:18px" aria-label="إيموجي">😊</button>
         <input autocomplete="off" id="inp-msg" maxlength="1000" placeholder="اكتب رسالتك هنا..." type="text" />
-        <button class="btn btn-primary" id="btn-send" style="width:auto;padding:0 18px;min-height:42px;border-radius:12px" type="submit">إرسال</button>
+        <button class="btn btn-sm" id="btn-send" type="submit" style="height:44px;padding:0 18px;background:linear-gradient(135deg,var(--blue),var(--purple));color:#fff;font-size:14px">إرسال</button>
       </form>
     </section>
+
+    <section class="scr" id="scr-vip">
+      <div class="scroll-page">
+        <div class="card hero-card" style="border-color:rgba(245,158,11,.35)">
+          <span class="vip-badge" style="margin-bottom:10px;display:inline-block">قريباً في التحديثات القادمة</span>
+          <h2 style="font-size:22px;font-weight:900;margin-bottom:6px">عضوية صدفة VIP</h2>
+          <p style="font-size:13px;color:var(--muted);line-height:1.6">النسخة المجانية ستبقى عشوائية بالكامل للجميع، بينما ستتيح باقة VIP مستقبلاً أدوات تحكم إضافية لمن يرغب:</p>
+        </div>
+
+        <div class="card">
+          <div class="step-row">
+            <span class="step-num" style="background:linear-gradient(135deg,#f59e0b,#ec4899)">1</span>
+            <div><div class="mini-title">اختيار جنس الطرف الآخر</div><div class="mini-desc">تحديد من تفضل التحدث معهم قبل بدء البحث.</div></div>
+          </div>
+          <div class="step-row">
+            <span class="step-num" style="background:linear-gradient(135deg,#f59e0b,#ec4899)">2</span>
+            <div><div class="mini-title">اختيار البلد</div><div class="mini-desc">التواصل مع مستخدمين من دولة محددة بدلاً من العشوائية الكاملة.</div></div>
+          </div>
+          <div class="step-row">
+            <span class="step-num" style="background:linear-gradient(135deg,#f59e0b,#ec4899)">3</span>
+            <div><div class="mini-title">تفضيلات المطابقة</div><div class="mini-desc">خيارات إضافية لتحسين جودة المطابقة وتقليل وقت الانتظار.</div></div>
+          </div>
+        </div>
+
+        <div class="card" style="text-align:center">
+          <div style="font-size:12.5px;color:var(--muted);margin-bottom:10px">هذه المزايا قيد التطوير حالياً وغير مفعلة بعد.</div>
+          <button class="btn btn-sm btn-ghost" id="btn-vip-back" type="button" style="width:100%;min-height:42px">العودة للمحادثة المجانية</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="scr" id="scr-privacy">
+      <div class="scroll-page">
+        <div class="card">
+          <h2 style="font-size:19px;font-weight:900;margin-bottom:6px">الخصوصية والأمان</h2>
+          <p style="font-size:13px;color:var(--muted);line-height:1.65">صُمم تطبيق صدفة ليكون مساحة تواصل بسيطة تحترم خصوصيتك من اللحظة الأولى:</p>
+        </div>
+        <div class="card">
+          <div class="mini-title" style="margin-bottom:4px">لا يوجد تسجيل أو حسابات</div>
+          <div class="mini-desc" style="margin-bottom:12px">لا نطلب اسمك، بريدك الإلكتروني، أو رقم هاتفك، ولا ننشئ ملفات شخصية للمستخدمين.</div>
+          <div class="mini-title" style="margin-bottom:4px">لا نحفظ محتوى المحادثات</div>
+          <div class="mini-desc" style="margin-bottom:12px">تُرسل الرسائل لحظياً بين الطرفين ولا يتم تخزينها في قواعد بيانات دائمة.</div>
+          <div class="mini-title" style="margin-bottom:4px">تحكم كامل في جلستك</div>
+          <div class="mini-desc" style="margin-bottom:12px">يمكنك إنهاء أي محادثة أو تخطيها فوراً بضغطة زر واحدة.</div>
+          <div class="mini-title" style="margin-bottom:4px">أدوات الإبلاغ والحظر</div>
+          <div class="mini-desc">في حال صدور أي إساءة، استخدم زر "إبلاغ" أو "حظر" لإنهاء الجلسة ومنع إعادة الربط.</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="scr" id="scr-settings">
+      <div class="scroll-page">
+        <div class="card">
+          <div style="font-size:15px;font-weight:900;margin-bottom:6px">الإعدادات</div>
+          <div class="set-row">
+            <div><div class="mini-title">المؤثرات الصوتية</div><div class="mini-desc">صوت خفيف عند الاتصال ووصول الرسائل</div></div>
+            <div class="switch on" id="sw-sound" role="switch" aria-checked="true"></div>
+          </div>
+          <div class="set-row">
+            <div><div class="mini-title">الاهتزاز اللمسي</div><div class="mini-desc">اهتزاز خفيف عند الأحداث المهمة</div></div>
+            <div class="switch on" id="sw-vibe" role="switch" aria-checked="true"></div>
+          </div>
+          <div class="set-row">
+            <div><div class="mini-title">الوضع الداكن</div><div class="mini-desc">التصميم الليلي الافتراضي المريح للعين</div></div>
+            <div class="switch on" id="sw-dark" role="switch" aria-checked="true"></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div style="font-size:15px;font-weight:900;margin-bottom:8px">الأسئلة الشائعة</div>
+          <div class="faq-item">
+            <button class="faq-q" type="button"><span>هل محادثاتي محفوظة أو مراقبة؟</span><span>+</span></button>
+            <div class="faq-a">لا يتم حفظ المحادثات، وبمجرد إغلاق الجلسة تنتهي الرسائل من الذاكرة.</div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-q" type="button"><span>لماذا لا أستطيع اختيار البلد أو الجنس؟</span><span>+</span></button>
+            <div class="faq-a">المطابقة في الوضع المجاني عشوائية بالكامل، وستتوفر الفلاتر لاحقاً في باقة VIP.</div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-q" type="button"><span>كيف أتعامل مع شخص مزعج؟</span><span>+</span></button>
+            <div class="faq-a">اضغط على "حظر" أو "إبلاغ" من الشريط العلوي لإنهاء المحادثة فوراً.</div>
+          </div>
+        </div>
+
+        <div class="card" style="display:flex;gap:8px">
+          <button class="btn btn-sm btn-ghost" id="btn-open-privacy-doc" type="button" style="flex:1;min-height:40px">سياسة الخصوصية</button>
+          <button class="btn btn-sm btn-ghost" id="btn-open-terms-doc" type="button" style="flex:1;min-height:40px">شروط الاستخدام</button>
+        </div>
+      </div>
+    </section>
+
+    <nav class="nav" id="bottom-nav">
+      <button class="nav-item active" data-go="scr-home" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
+        <span>الرئيسية</span>
+      </button>
+      <button class="nav-item" data-go="scr-vip" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+        <span>VIP</span>
+      </button>
+      <button class="nav-item" data-go="scr-privacy" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        <span>الأمان</span>
+      </button>
+      <button class="nav-item" data-go="scr-settings" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+        <span>الإعدادات</span>
+      </button>
+    </nav>
   </div>
 
   <div class="toast" id="toast"></div>
 
-  <div class="modal-bg" id="modal-legal">
+  <div class="modal-bg" id="doc-modal">
     <div class="modal">
-      <div class="modal-head">
-        <span id="ui-legal-title">السياسات وإرشادات الاستخدام</span>
-        <button class="icon-btn" id="btn-close-legal" type="button">&#215;</button>
+      <div class="modal-h">
+        <span id="doc-title"></span>
+        <button class="btn btn-sm btn-ghost" id="btn-doc-close" type="button">&#215;</button>
       </div>
-      <div class="tabs">
-        <button class="tab active" data-tab="terms" type="button" id="tab-terms">الشروط</button>
-        <button class="tab" data-tab="privacy" type="button" id="tab-privacy">الخصوصية</button>
-        <button class="tab" data-tab="safety" type="button" id="tab-safety">الأمان</button>
-      </div>
-      <div class="modal-body" id="legal-body"></div>
-      <div class="modal-foot">
-        <button class="btn btn-primary" id="btn-accept-legal" style="width:auto;padding:0 20px;min-height:40px;font-size:14px" type="button">أوافق وأتابع (+18)</button>
-      </div>
-    </div>
-  </div>
-
-  <div class="modal-bg" id="modal-vip">
-    <div class="modal">
-      <div class="modal-head">
-        <span id="ui-vip-title">👑 خدمات صدفة VIP (قريبا)</span>
-        <button class="icon-btn" id="btn-close-vip" type="button">&#215;</button>
-      </div>
-      <div class="modal-body">
-        <div class="vip-list" id="vip-list"></div>
-      </div>
-      <div class="modal-foot">
-        <button class="btn btn-primary" id="btn-vip-notify" style="width:auto;padding:0 20px;min-height:40px;font-size:14px;background:linear-gradient(135deg,#f59e0b,#d97706)" type="button">سيتم التفعيل قريبا</button>
-      </div>
+      <div class="modal-b" id="doc-body"></div>
     </div>
   </div>
 
@@ -207,219 +405,65 @@
   (function(){
     var WS_BASE = "wss://random-chat.mrgemyusa2.workers.dev/?ak=sodfa_app_2026_cf_shield";
     var MIN_SEARCH_MS = 5000;
-    var FAKE_BASE = 24;
+    var SEARCH_PHRASES = [
+      "نبحث لك عن صدفة جديدة...",
+      "جاري فحص المتصلين المتاحين الآن...",
+      "لحظات ويتم توصيلك بشخص مجهول..."
+    ];
+    var EMOJIS = ["😊","😂","❤️","👍","🔥","✨","😎","🙌","🤔","😢","🎉","💯"];
 
     var Cap = window.Capacitor && window.Capacitor.Plugins ? window.Capacitor.Plugins : null;
+    var ws = null, pc = null, dc = null;
+    var status = "idle";
+    var realOnline = null;
+    var searchStartTs = 0, matchTimer = null, phraseTimer = null, typingTimer = null, reconnTimer = null;
+    var pendingEvents = [];
+    var soundOn = localStorage.getItem("sodfa_sound") !== "0";
+    var vibeOn = localStorage.getItem("sodfa_vibe") !== "0";
+    var darkOn = localStorage.getItem("sodfa_dark") !== "0";
+
+    function $(id){ return document.getElementById(id); }
 
     function applyFullscreen(){
       try{ if(Cap && Cap.StatusBar) Cap.StatusBar.hide(); }catch(e){}
     }
-
     function initNative(){
       applyFullscreen();
-      try{
-        if(Cap && Cap.LocalNotifications){
-          Cap.LocalNotifications.requestPermissions();
-        }
-      }catch(e){}
+      try{ if(Cap && Cap.LocalNotifications) Cap.LocalNotifications.requestPermissions(); }catch(e){}
     }
-
-    function sendPhoneNotif(title, body){
+    function notifyPhone(title, body){
       if(!document.hidden) return;
       try{
         if(Cap && Cap.LocalNotifications){
           Cap.LocalNotifications.schedule({
-            notifications: [{
-              id: Math.floor(Math.random() * 1000000) + 1,
-              title: title,
-              body: body
-            }]
+            notifications: [{ id: Math.floor(Math.random()*999999)+1, title: title, body: body }]
           });
         }
       }catch(e){}
     }
 
-    document.addEventListener("visibilitychange", function(){
-      if(!document.hidden){
-        applyFullscreen();
-        if(!ws || ws.readyState > 1) connectWS(false);
-      }
-    });
-
-    var ws = null;
-    var pc = null;
-    var dc = null;
-    var status = "idle";
-    var realOnline = 1;
-    var drift = 0;
-    var searchStartTs = 0;
-    var matchTimer = null;
-    var pendingEvents = [];
-    var pendingCountry = "";
-    var confirmSkip = false;
-    var skipTimer = null;
-    var typingTimer = null;
-    var soundOn = localStorage.getItem("rc_sound") !== "0";
-    var savedLang = localStorage.getItem("rc_lang");
-    var lang = savedLang || ((navigator.language || "ar").toLowerCase().indexOf("ar") === 0 ? "ar" : "en");
-    var termsAccepted = localStorage.getItem("rc_terms") === "1";
-
-    if(localStorage.getItem("rc_dark") === "1"){
-      document.documentElement.classList.add("dark");
+    function applyTheme(){
+      document.documentElement.classList.toggle("dark", darkOn);
+      $("sw-dark").classList.toggle("on", darkOn);
+      $("sw-dark").setAttribute("aria-checked", String(darkOn));
+    }
+    function syncSwitches(){
+      $("sw-sound").classList.toggle("on", soundOn);
+      $("sw-sound").setAttribute("aria-checked", String(soundOn));
+      $("sw-vibe").classList.toggle("on", vibeOn);
+      $("sw-vibe").setAttribute("aria-checked", String(vibeOn));
+      applyTheme();
     }
 
-    var COUNTRIES = {
-      EG:["🇪🇬","مصر","Egypt"], SA:["🇸🇦","السعودية","Saudi Arabia"], AE:["🇦🇪","الإمارات","UAE"],
-      KW:["🇰🇼","الكويت","Kuwait"], QA:["🇶🇦","قطر","Qatar"], BH:["🇧🇭","البحرين","Bahrain"],
-      OM:["🇴🇲","عمان","Oman"], JO:["🇯🇴","الأردن","Jordan"], LB:["🇱🇧","لبنان","Lebanon"],
-      IQ:["🇮🇶","العراق","Iraq"], SY:["🇸🇾","سوريا","Syria"], PS:["🇵🇸","فلسطين","Palestine"],
-      YE:["🇾🇪","اليمن","Yemen"], SD:["🇸🇩","السودان","Sudan"], LY:["🇱🇾","ليبيا","Libya"],
-      TN:["🇹🇳","تونس","Tunisia"], DZ:["🇩🇿","الجزائر","Algeria"], MA:["🇲🇦","المغرب","Morocco"],
-      US:["🇺🇸","أمريكا","USA"], GB:["🇬🇧","بريطانيا","UK"], DE:["🇩🇪","ألمانيا","Germany"],
-      FR:["🇫🇷","فرنسا","France"], TR:["🇹🇷","تركيا","Turkey"], CA:["🇨🇦","كندا","Canada"]
-    };
-
-    function formatCountry(code){
-      if(!code || code === "Unknown" || code === "XX") return lang === "ar" ? "🌍 عالمي" : "🌍 Global";
-      var c = COUNTRIES[code.toUpperCase()];
-      if(c) return c[0] + " " + (lang === "ar" ? c[1] : c[2]);
-      return "🌍 " + code.toUpperCase();
-    }
-
-    var T = {
-      ar: {
-        title: "صدفة",
-        badge: "✨ مساحة تواصل آمنة وفورية",
-        hero: "تعارف ومحادثات فورية",
-        sub: "تواصل مع أشخاص جدد حولك وفي العالم بضغطة زر، بخصوصية تامة وتجربة سريعة وخفيفة.",
-        f1: "دخول فوري",
-        f2: "تواصل عالمي",
-        f3: "مجتمع محترم",
-        start: "ابدأ المحادثة الآن",
-        soon: "قريبا",
-        vipSub: "اختيار الدولة، تخطي الانتظار، وبدون إعلانات",
-        vipTitle: "👑 خدمات صدفة VIP (قريبا)",
-        vipBtn: "سيتم التفعيل قريبا",
-        vipToast: "يتم تجهيز باقات VIP حاليا وستتوفر في التحديث القادم",
-        searching: "جاري البحث عن محادثة...",
-        searchSub: "نعمل على توصيلك بشريك محادثة مناسب، لحظات من فضلك.",
-        cancel: "إلغاء والعودة",
-        connected: "متصل: ",
-        welcomePeer: "بدأت المحادثة الآن • الطرف الآخر من ",
-        notifMatch: "صدفة - تم إيجاد شريك محادثة",
-        notifMsg: "صدفة - رسالة جديدة",
-        report: "إبلاغ",
-        skip: "تخطي",
-        confirmSkip: "تأكيد؟",
-        end: "إنهاء",
-        send: "إرسال",
-        placeholder: "اكتب رسالتك هنا...",
-        typing: "يكتب الآن...",
-        online: "متصل",
-        connErr: "تعذر الاتصال، تأكد من شبكة الإنترنت وحاول مجددا",
-        partnerLeft: "انتهت المحادثة، جاري البحث عن شريك جديد...",
-        reported: "تم استلام البلاغ وحماية جلستك",
-        banned: "تم تقييد الوصول مؤقتا لمخالفة معايير المجتمع",
-        langBtn: "EN",
-        legalTitle: "السياسات وإرشادات الاستخدام",
-        tabTerms: "الشروط",
-        tabPrivacy: "الخصوصية",
-        tabSafety: "الأمان",
-        acceptBtn: "أوافق وأتابع (+18)",
-        legal: {
-          terms: [
-            ["الأهلية العمرية", "استخدام تطبيق صدفة مخصص للبالغين (18 عاما فأكثر) فقط."],
-            ["الالتزام بالسلوك اللائق", "يمنع إرسال أي إساءة أو تحرش أو محتوى غير قانوني أو روابط ترويجية."],
-            ["الامتثال", "تحتفظ إدارة التطبيق بحق تقييد أو إيقاف أي حساب يخالف معايير المجتمع لضمان تجربة آمنة للجميع."]
-          ],
-          privacy: [
-            ["عدم حفظ المحادثات", "تدار المحادثات بشكل لحظي وفوري، ولا يتم أرشفة أو حفظ نصوص الدردشة على خوادمنا."],
-            ["بيانات الجلسة", "لا يتطلب التطبيق إنشاء حساب أو إدخال بريد إلكتروني أو رقم هاتف."],
-            ["أمان الخدمة", "تستخدم بيانات الاتصال التقنية بشكل مشفر ومحدود لحماية التطبيق من الإساءة ومنع البريد المزعج."]
-          ],
-          safety: [
-            ["حافظ على خصوصيتك", "تجنب مشاركة اسمك الكامل أو عنوانك أو رقم هاتفك أو حساباتك الشخصية مع الغرباء."],
-            ["كن واعيا", "لا ترسل أي صور أو معلومات مالية لأي شخص تتعرف عليه عبر المحادثات العشوائية."],
-            ["استخدم زر الإبلاغ", "إذا واجهت أي سلوك غير لائق، اضغط على إبلاغ أو إنهاء فورا."]
-          ]
-        },
-        vips: [
-          ["🌍", "تحديد الدولة", "اختر الدردشة مع مستخدمين من دولة محددة بحرية تامة."],
-          ["⚡", "اتصال فوري بدون انتظار", "تخطي مدة البحث الافتراضية والدخول في المحادثة مباشرة."],
-          ["🚫", "تجربة بدون إعلانات", "استمتع بالتطبيق بشكل نظيف وسريع تماما بدون أي إعلانات."],
-          ["👑", "شارة العضوية المميزة", "أولوية في التوصيل وشارة VIP خاصة تظهر أثناء الجلسة."]
-        ]
-      },
-      en: {
-        title: "Sodfa",
-        badge: "✨ Safe & Instant Chat Space",
-        hero: "Instant Conversations",
-        sub: "Connect with new people nearby and worldwide in one tap, with full privacy and speed.",
-        f1: "Instant Access",
-        f2: "Global Reach",
-        f3: "Respectful Community",
-        start: "Start Chatting",
-        soon: "Soon",
-        vipSub: "Country filter, instant match & ad-free experience",
-        vipTitle: "👑 Sodfa VIP Perks (Coming Soon)",
-        vipBtn: "Launching Soon",
-        vipToast: "VIP membership is coming in the next update!",
-        searching: "Finding a conversation...",
-        searchSub: "Connecting you with an available chat partner, please wait.",
-        cancel: "Back to Home",
-        connected: "Connected: ",
-        welcomePeer: "Chat started • Partner from ",
-        notifMatch: "Sodfa - Partner Found",
-        notifMsg: "Sodfa - New Message",
-        report: "Report",
-        skip: "Skip",
-        confirmSkip: "Confirm?",
-        end: "End",
-        send: "Send",
-        placeholder: "Type a message...",
-        typing: "Typing...",
-        online: "online",
-        connErr: "Connection failed, check your internet and try again",
-        partnerLeft: "Chat ended, searching for someone new...",
-        reported: "Report submitted and session secured",
-        banned: "Access temporarily restricted due to community guidelines",
-        langBtn: "AR",
-        legalTitle: "Terms & Privacy",
-        tabTerms: "Terms",
-        tabPrivacy: "Privacy",
-        tabSafety: "Safety",
-        acceptBtn: "Agree & Continue (18+)",
-        legal: {
-          terms: [
-            ["Age Requirement", "Sodfa is strictly intended for adults aged 18 and older."],
-            ["Respectful Conduct", "Harassment, hate speech, illegal content, and external spam links are strictly prohibited."],
-            ["Enforcement", "Access may be restricted automatically if community standards are violated."]
-          ],
-          privacy: [
-            ["No Message Logs", "All conversations happen in real time and are never archived or stored on our servers."],
-            ["No Registration", "No account, email address, or phone number is required to use Sodfa."],
-            ["Service Security", "Minimal technical session identifiers are processed solely to prevent abuse and maintain service quality."]
-          ],
-          safety: [
-            ["Protect Your Identity", "Never share your full name, address, phone number, or social accounts with strangers."],
-            ["Stay Cautious", "Do not send money or sensitive personal details to anyone you meet online."],
-            ["Report Misconduct", "If someone behaves inappropriately, tap Report or End immediately."]
-          ]
-        },
-        vips: [
-          ["🌍", "Country Filter", "Choose to chat with people from any specific country."],
-          ["⚡", "Instant Match", "Bypass search delays and connect immediately."],
-          ["🚫", "Ad-Free Mode", "Enjoy a completely clean and fast ad-free interface."],
-          ["👑", "VIP Priority", "Priority matching and exclusive VIP badge."]
-        ]
-      }
-    };
-
-    function $(id){ return document.getElementById(id); }
-
-    function showScreen(id){
-      ["scr-home","scr-search","scr-chat"].forEach(function(s){
+    function showPage(id){
+      ["scr-home","scr-search","scr-chat","scr-vip","scr-privacy","scr-settings"].forEach(function(s){
         $(s).classList.toggle("active", s === id);
+      });
+      var inFlow = (id === "scr-search" || id === "scr-chat");
+      $("bottom-nav").style.display = inFlow ? "none" : "flex";
+      $("main-header").style.display = (id === "scr-chat") ? "none" : "flex";
+      document.querySelectorAll(".nav-item").forEach(function(b){
+        b.classList.toggle("active", b.getAttribute("data-go") === id);
       });
     }
 
@@ -432,91 +476,35 @@
     }
 
     function vibe(ms){
-      try{ if(navigator.vibrate) navigator.vibrate(ms || 35); }catch(e){}
+      if(!vibeOn) return;
+      try{ if(navigator.vibrate) navigator.vibrate(ms || 30); }catch(e){}
     }
 
     function beep(){
       if(!soundOn) return;
       try{
         var ctx = new (window.AudioContext || window.webkitAudioContext)();
-        var osc = ctx.createOscillator();
-        var gain = ctx.createGain();
-        osc.type = "sine";
-        osc.frequency.value = 660;
-        gain.gain.value = 0.04;
-        osc.connect(gain);
-        gain.connect(ctx.destination);
-        osc.start();
-        osc.stop(ctx.currentTime + 0.08);
+        var osc = ctx.createOscillator(), g = ctx.createGain();
+        osc.type = "sine"; osc.frequency.value = 640; g.gain.value = 0.04;
+        osc.connect(g); g.connect(ctx.destination);
+        osc.start(); osc.stop(ctx.currentTime + 0.08);
       }catch(e){}
     }
 
-    function renderVIP(){
-      var box = $("vip-list");
-      box.innerHTML = "";
-      T[lang].vips.forEach(function(item){
-        var row = document.createElement("div");
-        row.className = "vip-item";
-        row.innerHTML = "<span style='font-size:22px'>" + item[0] + "</span><div><b>" + item[1] + "</b><span>" + item[2] + "</span></div>";
-        box.appendChild(row);
-      });
+    function updateOnline(count){
+      if(typeof count === "number" && count >= 0){
+        realOnline = count;
+        $("ui-online").textContent = count + " متصل الآن";
+        $("conn-dot").classList.remove("off");
+      } else {
+        $("ui-online").textContent = navigator.onLine ? "متصل بالشبكة" : "غير متصل";
+        $("conn-dot").classList.toggle("off", !navigator.onLine);
+      }
     }
-
-    function applyLang(){
-      var d = T[lang];
-      document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
-      $("ui-title").textContent = d.title;
-      $("ui-badge").textContent = d.badge;
-      $("ui-hero").textContent = d.hero;
-      $("ui-sub").textContent = d.sub;
-      $("f1").textContent = d.f1;
-      $("f2").textContent = d.f2;
-      $("f3").textContent = d.f3;
-      $("btn-start").textContent = d.start;
-      $("ui-soon").textContent = d.soon;
-      $("ui-vip-sub").textContent = d.vipSub;
-      $("ui-vip-title").textContent = d.vipTitle;
-      $("btn-vip-notify").textContent = d.vipBtn;
-      $("ui-searching").textContent = d.searching;
-      $("ui-search-sub").textContent = d.searchSub;
-      $("btn-cancel").textContent = d.cancel;
-      $("btn-report").textContent = d.report;
-      $("btn-skip").textContent = confirmSkip ? d.confirmSkip : d.skip;
-      $("btn-end").textContent = d.end;
-      $("btn-send").textContent = d.send;
-      $("inp-msg").placeholder = d.placeholder;
-      $("btn-lang").textContent = d.langBtn;
-      $("btn-sound").textContent = soundOn ? "🔊" : "🔇";
-      $("btn-theme").textContent = document.documentElement.classList.contains("dark") ? "☀️" : "🌙";
-      $("ui-legal-title").textContent = d.legalTitle;
-      $("tab-terms").textContent = d.tabTerms;
-      $("tab-privacy").textContent = d.tabPrivacy;
-      $("tab-safety").textContent = d.tabSafety;
-      $("btn-accept-legal").textContent = d.acceptBtn;
-      $("lnk-terms").textContent = d.tabTerms;
-      $("lnk-privacy").textContent = d.tabPrivacy;
-      $("lnk-safety").textContent = d.tabSafety;
-      renderVIP();
-      updateOnlineUI();
-    }
-
-    function updateOnlineUI(){
-      var total = Math.max(1, FAKE_BASE + realOnline + drift);
-      $("ui-online").textContent = total + " " + T[lang].online;
-    }
-
-    setInterval(function(){
-      drift += Math.floor(Math.random() * 5) - 2;
-      if(drift < -4) drift = -4;
-      if(drift > 9) drift = 9;
-      updateOnlineUI();
-    }, 3500);
 
     function nowTime(){
       var d = new Date();
-      var h = String(d.getHours()).padStart(2, "0");
-      var m = String(d.getMinutes()).padStart(2, "0");
-      return h + ":" + m;
+      return String(d.getHours()).padStart(2,"0") + ":" + String(d.getMinutes()).padStart(2,"0");
     }
 
     function addMsg(cls, text){
@@ -525,7 +513,7 @@
       div.textContent = text;
       if(cls === "me" || cls === "peer"){
         var tm = document.createElement("span");
-        tm.className = "msg-time";
+        tm.className = "msg-tm";
         tm.textContent = nowTime();
         div.appendChild(tm);
       }
@@ -542,46 +530,31 @@
     function startP2P(initiator){
       closeP2P();
       try{
-        pc = new RTCPeerConnection({
-          iceServers: [
-            { urls: "stun:stun.l.google.com:19302" },
-            { urls: "stun:stun.cloudflare.com:3478" }
-          ]
-        });
+        pc = new RTCPeerConnection({ iceServers: [{ urls:"stun:stun.l.google.com:19302" }, { urls:"stun:stun.cloudflare.com:3478" }] });
         pc.onicecandidate = function(e){
-          if(e.candidate && ws && ws.readyState === 1){
-            ws.send(JSON.stringify({ type: "signal", payload: { candidate: e.candidate } }));
-          }
+          if(e.candidate && ws && ws.readyState === 1) ws.send(JSON.stringify({ type:"signal", payload:{ candidate:e.candidate } }));
         };
         if(initiator){
           dc = pc.createDataChannel("chat");
           bindDC(dc);
-          pc.createOffer().then(function(offer){
-            return pc.setLocalDescription(offer);
-          }).then(function(){
-            if(ws && ws.readyState === 1){
-              ws.send(JSON.stringify({ type: "signal", payload: { sdp: pc.localDescription } }));
-            }
+          pc.createOffer().then(function(o){ return pc.setLocalDescription(o); }).then(function(){
+            if(ws && ws.readyState === 1) ws.send(JSON.stringify({ type:"signal", payload:{ sdp:pc.localDescription } }));
           }).catch(function(){});
         } else {
-          pc.ondatachannel = function(e){
-            dc = e.channel;
-            bindDC(dc);
-          };
+          pc.ondatachannel = function(e){ dc = e.channel; bindDC(dc); };
         }
       }catch(e){}
     }
 
-    function bindDC(channel){
-      channel.onmessage = function(e){
+    function bindDC(ch){
+      ch.onmessage = function(e){
         try{
           var m = JSON.parse(e.data);
           if(m.type === "chat" && m.text){
             $("ui-typing").textContent = "";
             addMsg("peer", m.text);
-            beep();
-            vibe(25);
-            sendPhoneNotif(T[lang].notifMsg, m.text);
+            beep(); vibe(25);
+            notifyPhone("صدفة - رسالة جديدة", m.text);
           }
         }catch(err){}
       };
@@ -592,12 +565,8 @@
       if(payload.sdp){
         pc.setRemoteDescription(new RTCSessionDescription(payload.sdp)).then(function(){
           if(payload.sdp.type === "offer"){
-            return pc.createAnswer().then(function(ans){
-              return pc.setLocalDescription(ans);
-            }).then(function(){
-              if(ws && ws.readyState === 1){
-                ws.send(JSON.stringify({ type: "signal", payload: { sdp: pc.localDescription } }));
-              }
+            return pc.createAnswer().then(function(a){ return pc.setLocalDescription(a); }).then(function(){
+              if(ws && ws.readyState === 1) ws.send(JSON.stringify({ type:"signal", payload:{ sdp:pc.localDescription } }));
             });
           }
         }).catch(function(){});
@@ -606,275 +575,235 @@
       }
     }
 
-    function activateChat(initiator, countryCode){
-      status = "chatting";
-      confirmSkip = false;
-      $("btn-skip").textContent = T[lang].skip;
-      $("msgs").innerHTML = "";
-      $("ui-typing").textContent = "";
-      var cLabel = formatCountry(countryCode);
-      $("ui-chat-status").textContent = T[lang].connected + cLabel;
-      addMsg("sys", T[lang].welcomePeer + cLabel);
-      showScreen("scr-chat");
-      beep();
-      vibe(50);
-      sendPhoneNotif(T[lang].notifMatch, T[lang].welcomePeer + cLabel);
-      startP2P(initiator);
-      var q = pendingEvents.slice();
-      pendingEvents = [];
-      q.forEach(processServerEvent);
+    function startPhrases(){
+      clearInterval(phraseTimer);
+      var idx = 0;
+      $("search-phrase").textContent = SEARCH_PHRASES[0];
+      phraseTimer = setInterval(function(){
+        idx = (idx + 1) % SEARCH_PHRASES.length;
+        $("search-phrase").textContent = SEARCH_PHRASES[idx];
+      }, 2400);
     }
 
-    function processServerEvent(d){
-      if(d.type === "online"){
-        realOnline = Number(d.count) || 1;
-        updateOnlineUI();
+    function activateChat(isCaller){
+      clearInterval(phraseTimer);
+      $("match-flash").classList.add("show");
+      setTimeout(function(){ $("match-flash").classList.remove("show"); }, 350);
+      status = "chatting";
+      $("end-confirm-bar").classList.remove("open");
+      $("emoji-tray").classList.remove("open");
+      $("msgs").innerHTML = "";
+      $("ui-typing").textContent = "";
+      $("chat-conn-txt").textContent = "متصل الآن";
+      addMsg("sys", "تم توصيلك بشخص مجهول، ابدأ التحية الآن");
+      showPage("scr-chat");
+      beep(); vibe(45);
+      notifyPhone("صدفة", "تم توصيلك بشخص مجهول الآن");
+      startP2P(isCaller);
+      var q = pendingEvents.slice();
+      pendingEvents = [];
+      q.forEach(handleEvent);
+    }
+
+    function handleEvent(d){
+      if(d.type === "online"){ updateOnline(Number(d.count)); return; }
+      if(d.type === "waiting"){
+        $("search-conn-badge").textContent = "حالة البحث: في انتظار شريك";
         return;
       }
       if(d.type === "banned"){
+        clearInterval(phraseTimer);
         status = "idle";
         closeP2P();
-        showScreen("scr-home");
-        toast(T[lang].banned);
+        showPage("scr-home");
+        toast("تم تقييد الوصول مؤقتاً لمخالفة معايير المجتمع");
         return;
       }
       if(d.type === "matched"){
         var isCaller = d.role ? (d.role === "caller") : Boolean(d.initiator);
-        pendingCountry = d.country || "Unknown";
-        var elapsed = Date.now() - searchStartTs;
-        var wait = Math.max(0, MIN_SEARCH_MS - elapsed);
+        var wait = Math.max(0, MIN_SEARCH_MS - (Date.now() - searchStartTs));
         clearTimeout(matchTimer);
-        if(wait === 0){
-          activateChat(isCaller, pendingCountry);
-        } else {
+        if(wait === 0){ activateChat(isCaller); }
+        else {
           status = "matched_waiting";
-          matchTimer = setTimeout(function(){
-            if(status === "matched_waiting") activateChat(isCaller, pendingCountry);
-          }, wait);
+          matchTimer = setTimeout(function(){ if(status === "matched_waiting") activateChat(isCaller); }, wait);
         }
         return;
       }
-      if(status === "matched_waiting"){
-        pendingEvents.push(d);
-        return;
-      }
+      if(status === "matched_waiting"){ pendingEvents.push(d); return; }
       if(d.type === "partner_left_auto_search" || d.type === "partner_left"){
         closeP2P();
         if(status === "chatting"){
-          addMsg("sys", T[lang].partnerLeft);
-          setTimeout(function(){
-            if(status === "chatting") beginSearch();
-          }, 900);
+          addMsg("sys", "غادر الطرف الآخر، جاري البحث عن صدفة جديدة...");
+          setTimeout(function(){ if(status === "chatting") beginSearch(); }, 950);
         }
         return;
       }
-      if(d.type === "signal"){
-        handleSignal(d.payload);
-        return;
-      }
+      if(d.type === "signal"){ handleSignal(d.payload); return; }
       if(d.type === "typing"){
-        var active = typeof d.isTyping !== "undefined" ? Boolean(d.isTyping) : Boolean(d.active);
-        $("ui-typing").textContent = active ? T[lang].typing : "";
+        $("ui-typing").textContent = d.isTyping ? "يكتب الآن..." : "";
         return;
       }
       if(d.type === "chat" && d.text){
         $("ui-typing").textContent = "";
         addMsg("peer", d.text);
-        beep();
-        vibe(25);
-        sendPhoneNotif(T[lang].notifMsg, d.text);
+        beep(); vibe(25);
+        notifyPhone("صدفة - رسالة جديدة", d.text);
         return;
       }
-      if(d.type === "sys_warn" && d.text){
-        toast(d.text);
-      }
+      if(d.type === "sys_warn" && d.text){ toast(d.text); }
     }
 
-    function connectWS(sendFindOnOpen){
+    function connectWS(sendFind){
       if(ws && ws.readyState === 1){
-        if(sendFindOnOpen) ws.send(JSON.stringify({ type: "find" }));
+        if(sendFind) ws.send(JSON.stringify({ type:"find" }));
         return;
       }
-      if(ws){
-        try{ ws.close(); }catch(e){}
-      }
+      if(ws){ try{ ws.close(); }catch(e){} }
       ws = new WebSocket(WS_BASE);
       ws.onopen = function(){
-        if(sendFindOnOpen && status === "searching"){
-          ws.send(JSON.stringify({ type: "find" }));
+        clearTimeout(reconnTimer);
+        $("conn-dot").classList.remove("off");
+        if(sendFind && status === "searching"){
+          $("search-conn-badge").textContent = "حالة البحث: متصل ونشط";
+          ws.send(JSON.stringify({ type:"find" }));
         }
       };
       ws.onmessage = function(ev){
-        try{
-          processServerEvent(JSON.parse(ev.data));
-        }catch(e){}
+        try{ handleEvent(JSON.parse(ev.data)); }catch(e){}
       };
       ws.onclose = function(){
         closeP2P();
+        $("conn-dot").classList.add("off");
         if(status === "searching" || status === "matched_waiting" || status === "chatting"){
-          clearTimeout(matchTimer);
+          clearTimeout(matchTimer); clearInterval(phraseTimer);
           status = "idle";
-          showScreen("scr-home");
-          toast(T[lang].connErr);
+          showPage("scr-home");
+          toast("انقطع الاتصال بالشبكة، جاري إعادة المحاولة...");
         }
+        clearTimeout(reconnTimer);
+        reconnTimer = setTimeout(function(){ if(navigator.onLine) connectWS(false); }, 3000);
       };
     }
 
     function beginSearch(){
+      if(!navigator.onLine){ toast("لا يوجد اتصال بالإنترنت حالياً"); return; }
       clearTimeout(matchTimer);
       pendingEvents = [];
       closeP2P();
-      if(status === "idle"){
-        try{ history.pushState({ active: true }, ""); }catch(e){}
-      }
+      if(status === "idle"){ try{ history.pushState({ active:true }, ""); }catch(e){} }
       status = "searching";
       searchStartTs = Date.now();
-      showScreen("scr-search");
+      $("search-conn-badge").textContent = "حالة البحث: نشط";
+      showPage("scr-search");
+      startPhrases();
       connectWS(true);
     }
 
-    function stopAndGoHome(){
-      clearTimeout(matchTimer);
-      clearTimeout(skipTimer);
-      confirmSkip = false;
+    function stopToHome(){
+      clearTimeout(matchTimer); clearInterval(phraseTimer);
       pendingEvents = [];
       closeP2P();
       status = "idle";
-      if(ws && ws.readyState === 1) ws.send(JSON.stringify({ type: "stop" }));
-      showScreen("scr-home");
+      $("end-confirm-bar").classList.remove("open");
+      if(ws && ws.readyState === 1) ws.send(JSON.stringify({ type:"stop" }));
+      showPage("scr-home");
     }
 
-    function doSkip(){
-      if(!confirmSkip){
-        confirmSkip = true;
-        $("btn-skip").textContent = T[lang].confirmSkip;
-        clearTimeout(skipTimer);
-        skipTimer = setTimeout(function(){
-          confirmSkip = false;
-          $("btn-skip").textContent = T[lang].skip;
-        }, 3000);
-        return;
-      }
-      confirmSkip = false;
-      clearTimeout(skipTimer);
-      $("btn-skip").textContent = T[lang].skip;
-      beginSearch();
-    }
-
-    window.addEventListener("popstate", function(){
-      if(status !== "idle"){
-        stopAndGoHome();
-      }
+    EMOJIS.forEach(function(em){
+      var b = document.createElement("button");
+      b.type = "button"; b.className = "emo-btn"; b.textContent = em;
+      b.onclick = function(){
+        var inp = $("inp-msg");
+        inp.value += em;
+        inp.focus();
+      };
+      $("emoji-tray").appendChild(b);
     });
 
-    $("btn-start").onclick = function(){
-      if(!termsAccepted){
-        openLegal("terms");
-        return;
-      }
-      beginSearch();
-    };
-
-    $("btn-cancel").onclick = stopAndGoHome;
-    $("btn-end").onclick = stopAndGoHome;
-    $("btn-skip").onclick = doSkip;
-
+    document.querySelectorAll(".nav-item").forEach(function(btn){
+      btn.onclick = function(){ showPage(btn.getAttribute("data-go")); };
+    });
+    $("btn-start").onclick = beginSearch;
+    $("home-vip-card").onclick = function(){ showPage("scr-vip"); };
+    $("btn-vip-back").onclick = function(){ showPage("scr-home"); };
+    $("btn-cancel-search").onclick = stopToHome;
+    $("btn-skip").onclick = function(){ vibe(20); beginSearch(); };
+    $("btn-end").onclick = function(){ $("end-confirm-bar").classList.toggle("open"); };
+    $("btn-end-no").onclick = function(){ $("end-confirm-bar").classList.remove("open"); };
+    $("btn-end-yes").onclick = stopToHome;
     $("btn-report").onclick = function(){
-      if(ws && ws.readyState === 1) ws.send(JSON.stringify({ type: "report" }));
-      toast(T[lang].reported);
+      if(ws && ws.readyState === 1) ws.send(JSON.stringify({ type:"report" }));
+      toast("تم إرسال البلاغ وحماية جلستك");
       beginSearch();
     };
+    $("btn-block").onclick = function(){
+      if(ws && ws.readyState === 1) ws.send(JSON.stringify({ type:"report" }));
+      toast("تم حظر هذا الشخص في جلستك الحالية");
+      beginSearch();
+    };
+    $("btn-emoji").onclick = function(){ $("emoji-tray").classList.toggle("open"); };
 
     $("form-chat").onsubmit = function(e){
       e.preventDefault();
-      var inp = $("inp-msg");
-      var text = inp.value.trim();
+      var inp = $("inp-msg"), text = inp.value.trim();
       if(!text || status !== "chatting") return;
       inp.value = "";
+      $("emoji-tray").classList.remove("open");
       addMsg("me", text);
-      if(ws && ws.readyState === 1) ws.send(JSON.stringify({ type: "typing", isTyping: false }));
+      if(ws && ws.readyState === 1) ws.send(JSON.stringify({ type:"typing", isTyping:false }));
       if(dc && dc.readyState === "open"){
-        try{ dc.send(JSON.stringify({ type: "chat", text: text })); return; }catch(err){}
+        try{ dc.send(JSON.stringify({ type:"chat", text:text })); return; }catch(err){}
       }
-      if(ws && ws.readyState === 1){
-        ws.send(JSON.stringify({ type: "chat", text: text }));
-      }
+      if(ws && ws.readyState === 1) ws.send(JSON.stringify({ type:"chat", text:text }));
     };
 
     $("inp-msg").oninput = function(){
       if(ws && ws.readyState === 1 && status === "chatting"){
-        ws.send(JSON.stringify({ type: "typing", isTyping: true }));
+        ws.send(JSON.stringify({ type:"typing", isTyping:true }));
         clearTimeout(typingTimer);
         typingTimer = setTimeout(function(){
-          if(ws && ws.readyState === 1) ws.send(JSON.stringify({ type: "typing", isTyping: false }));
+          if(ws && ws.readyState === 1) ws.send(JSON.stringify({ type:"typing", isTyping:false }));
         }, 1200);
       }
     };
 
-    document.onkeydown = function(e){
-      if(e.key === "Escape" && status === "chatting") doSkip();
+    $("sw-sound").onclick = function(){
+      soundOn = !soundOn; localStorage.setItem("sodfa_sound", soundOn ? "1" : "0"); syncSwitches();
     };
-
-    $("btn-theme").onclick = function(){
-      var dark = document.documentElement.classList.toggle("dark");
-      localStorage.setItem("rc_dark", dark ? "1" : "0");
-      $("btn-theme").textContent = dark ? "☀️" : "🌙";
+    $("sw-vibe").onclick = function(){
+      vibeOn = !vibeOn; localStorage.setItem("sodfa_vibe", vibeOn ? "1" : "0"); syncSwitches(); if(vibeOn) vibe(30);
     };
-
-    $("btn-sound").onclick = function(){
-      soundOn = !soundOn;
-      localStorage.setItem("rc_sound", soundOn ? "1" : "0");
-      $("btn-sound").textContent = soundOn ? "🔊" : "🔇";
+    $("sw-dark").onclick = function(){
+      darkOn = !darkOn; localStorage.setItem("sodfa_dark", darkOn ? "1" : "0"); syncSwitches();
     };
-
-    $("btn-lang").onclick = function(){
-      lang = lang === "ar" ? "en" : "ar";
-      localStorage.setItem("rc_lang", lang);
-      applyLang();
-    };
-
-    function openLegal(tabName){
-      $("modal-legal").classList.add("open");
-      document.querySelectorAll(".tab").forEach(function(t){
-        t.classList.toggle("active", t.getAttribute("data-tab") === tabName);
-      });
-      var box = $("legal-body");
-      box.innerHTML = "";
-      var wrap = document.createElement("div");
-      wrap.className = "legal-list";
-      T[lang].legal[tabName].forEach(function(row){
-        var item = document.createElement("div");
-        item.className = "legal-item";
-        item.innerHTML = "<b>" + row[0] + "</b><span>" + row[1] + "</span>";
-        wrap.appendChild(item);
-      });
-      box.appendChild(wrap);
-    }
-
-    document.querySelectorAll(".tab").forEach(function(t){
-      t.onclick = function(){ openLegal(t.getAttribute("data-tab")); };
+    document.querySelectorAll(".faq-q").forEach(function(q){
+      q.onclick = function(){ q.parentElement.classList.toggle("open"); };
     });
-    $("lnk-terms").onclick = function(){ openLegal("terms"); };
-    $("lnk-privacy").onclick = function(){ openLegal("privacy"); };
-    $("lnk-safety").onclick = function(){ openLegal("safety"); };
-    $("btn-close-legal").onclick = function(){ $("modal-legal").classList.remove("open"); };
-    $("btn-accept-legal").onclick = function(){
-      termsAccepted = true;
-      localStorage.setItem("rc_terms", "1");
-      $("modal-legal").classList.remove("open");
-      beginSearch();
-    };
 
-    $("btn-vip").onclick = function(){ $("modal-vip").classList.add("open"); };
-    $("card-vip").onclick = function(){ $("modal-vip").classList.add("open"); };
-    $("btn-close-vip").onclick = function(){ $("modal-vip").classList.remove("open"); };
-    $("btn-vip-notify").onclick = function(){
-      $("modal-vip").classList.remove("open");
-      toast(T[lang].vipToast);
+    function openDoc(title, body){
+      $("doc-title").textContent = title;
+      $("doc-body").textContent = body;
+      $("doc-modal").classList.add("open");
+    }
+    $("btn-open-privacy-doc").onclick = function(){
+      openDoc("سياسة الخصوصية", "لا يتطلب تطبيق صدفة إنشاء حساب أو إدخال بيانات شخصية، ولا يقوم بتخزين نصوص المحادثات. تُعالج بيانات الاتصال المؤقتة لحماية الخدمة ومنع الإساءة فقط.");
     };
+    $("btn-open-terms-doc").onclick = function(){
+      openDoc("شروط الاستخدام", "باستخدامك لتطبيق صدفة تقر بأن عمرك 18 عاماً فأكثر، وتلتزم بالاحترام العام وعدم إرسال محتوى مسيء أو روابط خارجية.");
+    };
+    $("btn-doc-close").onclick = function(){ $("doc-modal").classList.remove("open"); };
+
+    window.addEventListener("popstate", function(){ if(status !== "idle") stopToHome(); });
+    window.addEventListener("online", function(){ updateOnline(realOnline); connectWS(false); });
+    window.addEventListener("offline", function(){ updateOnline(null); toast("انقطع الاتصال بالإنترنت"); });
+    document.addEventListener("visibilitychange", function(){
+      if(!document.hidden){ applyFullscreen(); if(!ws || ws.readyState > 1) connectWS(false); }
+    });
 
     initNative();
-    applyLang();
+    syncSwitches();
+    updateOnline(null);
     connectWS(false);
   })();
   </script>
