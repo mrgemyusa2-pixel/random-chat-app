@@ -34,20 +34,233 @@ jobs:
           fi
           npx cap sync android
 
-      - name: Add Microphone Permissions
+      - name: Add Native Audio, Notifications & Background Service
         run: |
-          python3 - << 'EOF'
-          p = "android/app/src/main/AndroidManifest.xml"
-          s = open(p, "r", encoding="utf-8").read()
-          perms = ""
-          if "RECORD_AUDIO" not in s:
-              perms += '    <uses-permission android:name="android.permission.RECORD_AUDIO" />\n'
-          if "MODIFY_AUDIO_SETTINGS" not in s:
-              perms += '    <uses-permission android:name="android.permission.MODIFY_AUDIO_SETTINGS" />\n'
-          if perms and "<application" in s:
-              s = s.replace("<application", perms + "    <application", 1)
-              open(p, "w", encoding="utf-8").write(s)
-          EOF
+          python3 - << 'PY'
+          import os, glob, re
+
+          manifest_path = "android/app/src/main/AndroidManifest.xml"
+          with open(manifest_path, "r", encoding="utf-8") as f:
+              m = f.read()
+
+          perms = [
+              "android.permission.RECORD_AUDIO",
+              "android.permission.MODIFY_AUDIO_SETTINGS",
+              "android.permission.POST_NOTIFICATIONS",
+              "android.permission.WAKE_LOCK",
+              "android.permission.FOREGROUND_SERVICE",
+              "android.permission.FOREGROUND_SERVICE_DATA_SYNC",
+          ]
+          for p in perms:
+              tag = f'<uses-permission android:name="{p}" />'
+              if p not in m:
+                  m = m.replace("</manifest>", f"    {tag}\n</manifest>")
+
+          svc_tag = '<service android:name=".SodfaKeepAliveService" android:enabled="true" android:exported="false" android:foregroundServiceType="dataSync" />'
+          if "SodfaKeepAliveService" not in m:
+              m = m.replace("</application>", f"        {svc_tag}\n    </application>")
+
+          with open(manifest_path, "w", encoding="utf-8") as f:
+              f.write(m)
+
+          main_files = glob.glob("android/app/src/main/java/**/MainActivity.java", recursive=True)
+          main_path = main_files[0]
+          pkg_dir = os.path.dirname(main_path)
+          with open(main_path, "r", encoding="utf-8") as f:
+              java_src = f.read()
+          pkg_m = re.search(r"package\s+([^;]+);", java_src)
+          pkg_name = pkg_m.group(1) if pkg_m else "com.sodfa.app"
+
+          keep_alive_java = f'''package {pkg_name};
+
+          import android.app.Notification;
+          import android.app.NotificationChannel;
+          import android.app.NotificationManager;
+          import android.app.PendingIntent;
+          import android.app.Service;
+          import android.content.Context;
+          import android.content.Intent;
+          import android.os.Build;
+          import android.os.IBinder;
+          import android.os.PowerManager;
+
+          public class SodfaKeepAliveService extends Service {{
+              private PowerManager.WakeLock wakeLock;
+              private static final String CH_ID = "sodfa_bg_channel";
+
+              @Override
+              public void onCreate() {{
+                  super.onCreate();
+                  try {{
+                      PowerManager pm = (PowerManager) getSystemService(Context.POWER_SERVICE);
+                      if (pm != null) {{
+                          wakeLock = pm.newWakeLock(PowerManager.PARTIAL_WAKE_LOCK, "sodfa:keepalive");
+                          wakeLock.acquire(6 * 60 * 60 * 1000L);
+                      }}
+                  }} catch (Exception ignored) {{}}
+              }}
+
+              @Override
+              public int onStartCommand(Intent intent, int flags, int startId) {{
+                  createChannel();
+                  Intent openIntent = new Intent(this, MainActivity.class);
+                  openIntent.setFlags(Intent.FLAG_ACTIVITY_SINGLE_TOP | Intent.FLAG_ACTIVITY_CLEAR_TOP);
+                  int pFlags = Build.VERSION.SDK_INT >= 23 ? PendingIntent.FLAG_IMMUTABLE | PendingIntent.FLAG_UPDATE_CURRENT : PendingIntent.FLAG_UPDATE_CURRENT;
+                  PendingIntent pi = PendingIntent.getActivity(this, 0, openIntent, pFlags);
+
+                  Notification.Builder nb = Build.VERSION.SDK_INT >= 26
+                      ? new Notification.Builder(this, CH_ID)
+                      : new Notification.Builder(this);
+                  nb.setContentTitle("صدفة | SODFA")
+                    .setContentText("التطبيق متصل ويعمل في الخلفية")
+                    .setSmallIcon(android.R.drawable.stat_notify_chat)
+                    .setContentIntent(pi)
+                    .setOngoing(true);
+                  startForeground(1001, nb.build());
+                  return START_STICKY;
+              }}
+
+              private void createChannel() {{
+                  if (Build.VERSION.SDK_INT >= 26) {{
+                      NotificationChannel ch = new NotificationChannel(CH_ID, "اتصال صدفة في الخلفية", NotificationManager.IMPORTANCE_LOW);
+                      NotificationManager nm = (NotificationManager) getSystemService(Context.NOTIFICATION_SERVICE);
+                      if (nm != null) nm.createNotificationChannel(ch);
+                  }}
+              }}
+
+              @Override
+              public void onDestroy() {{
+                  try {{
+                      if (wakeLock != null && wakeLock.isHeld()) wakeLock.release();
+                  }} catch (Exception ignored) {{}}
+                  super.onDestroy();
+              }}
+
+              @Override
+              public IBinder onBind(Intent intent) {{ return null; }}
+          }}
+          '''
+          with open(os.path.join(pkg_dir, "SodfaKeepAliveService.java"), "w", encoding="utf-8") as f:
+              f.write("\n".join(line[10:] if line.startswith("          ") else line for line in keep_alive_java.splitlines()))
+
+          main_activity_java = f'''package {pkg_name};
+
+          import android.Manifest;
+          import android.app.Notification;
+          import android.app.NotificationChannel;
+          import android.app.NotificationManager;
+          import android.app.PendingIntent;
+          import android.content.Context;
+          import android.content.Intent;
+          import android.content.pm.PackageManager;
+          import android.media.AudioManager;
+          import android.os.Build;
+          import android.os.Bundle;
+          import android.webkit.JavascriptInterface;
+          import com.getcapacitor.BridgeActivity;
+          import java.util.ArrayList;
+          import java.util.List;
+
+          public class MainActivity extends BridgeActivity {{
+              private static final String ALERT_CH = "sodfa_alerts_channel";
+              private int notifSeq = 2000;
+
+              @Override
+              public void onCreate(Bundle savedInstanceState) {{
+                  super.onCreate(savedInstanceState);
+                  createAlertChannel();
+                  requestNeededPermissions();
+                  if (getBridge() != null && getBridge().getWebView() != null) {{
+                      getBridge().getWebView().addJavascriptInterface(new SodfaBridge(), "SodfaNative");
+                  }}
+              }}
+
+              @Override
+              public void onPause() {{
+                  super.onPause();
+                  try {{
+                      if (getBridge() != null && getBridge().getWebView() != null) {{
+                          getBridge().getWebView().resumeTimers();
+                      }}
+                  }} catch (Exception ignored) {{}}
+              }}
+
+              private void requestNeededPermissions() {{
+                  if (Build.VERSION.SDK_INT < 23) return;
+                  List<String> req = new ArrayList<>();
+                  if (checkSelfPermission(Manifest.permission.RECORD_AUDIO) != PackageManager.PERMISSION_GRANTED) {{
+                      req.add(Manifest.permission.RECORD_AUDIO);
+                  }}
+                  if (Build.VERSION.SDK_INT >= 33 && checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED) {{
+                      req.add(Manifest.permission.POST_NOTIFICATIONS);
+                  }}
+                  if (!req.isEmpty()) {{
+                      requestPermissions(req.toArray(new String[0]), 505);
+                  }}
+              }}
+
+              private void createAlertChannel() {{
+                  if (Build.VERSION.SDK_INT >= 26) {{
+                      NotificationChannel ch = new NotificationChannel(ALERT_CH, "رسائل ومكالمات صدفة", NotificationManager.IMPORTANCE_HIGH);
+                      ch.enableVibration(true);
+                      NotificationManager nm = (NotificationManager) getSystemService(Context.NOTIFICATION_SERVICE);
+                      if (nm != null) nm.createNotificationChannel(ch);
+                  }}
+              }}
+
+              public class SodfaBridge {{
+                  @JavascriptInterface
+                  public void setSpeakerphone(boolean on) {{
+                      runOnUiThread(() -> {{
+                          try {{
+                              AudioManager am = (AudioManager) getSystemService(Context.AUDIO_SERVICE);
+                              if (am != null) {{
+                                  am.setMode(AudioManager.MODE_IN_COMMUNICATION);
+                                  am.setSpeakerphoneOn(on);
+                              }}
+                          }} catch (Exception ignored) {{}}
+                      }});
+                  }}
+
+                  @JavascriptInterface
+                  public void showNotification(String title, String body) {{
+                      try {{
+                          Intent openIntent = new Intent(MainActivity.this, MainActivity.class);
+                          openIntent.setFlags(Intent.FLAG_ACTIVITY_SINGLE_TOP | Intent.FLAG_ACTIVITY_CLEAR_TOP);
+                          int pFlags = Build.VERSION.SDK_INT >= 23 ? PendingIntent.FLAG_IMMUTABLE | PendingIntent.FLAG_UPDATE_CURRENT : PendingIntent.FLAG_UPDATE_CURRENT;
+                          PendingIntent pi = PendingIntent.getActivity(MainActivity.this, 0, openIntent, pFlags);
+
+                          Notification.Builder nb = Build.VERSION.SDK_INT >= 26
+                              ? new Notification.Builder(MainActivity.this, ALERT_CH)
+                              : new Notification.Builder(MainActivity.this);
+                          nb.setContentTitle(title != null ? title : "صدفة")
+                            .setContentText(body != null ? body : "")
+                            .setSmallIcon(android.R.drawable.stat_notify_chat)
+                            .setContentIntent(pi)
+                            .setAutoCancel(true);
+                          NotificationManager nm = (NotificationManager) getSystemService(Context.NOTIFICATION_SERVICE);
+                          if (nm != null) nm.notify(++notifSeq, nb.build());
+                      }} catch (Exception ignored) {{}}
+                  }}
+
+                  @JavascriptInterface
+                  public void setKeepAlive(boolean active) {{
+                      try {{
+                          Intent svc = new Intent(MainActivity.this, SodfaKeepAliveService.class);
+                          if (active) {{
+                              if (Build.VERSION.SDK_INT >= 26) startForegroundService(svc);
+                              else startService(svc);
+                          }} else {{
+                              stopService(svc);
+                          }}
+                      }} catch (Exception ignored) {{}}
+                  }}
+              }}
+          }}
+          '''
+          with open(main_path, "w", encoding="utf-8") as f:
+              f.write("\n".join(line[10:] if line.startswith("          ") else line for line in main_activity_java.splitlines()))
+          PY
 
       - name: Apply App Icon (Any Name)
         run: |
