@@ -20,7 +20,7 @@ html,body{height:100%;background:var(--bg);color:var(--text);font-family:system-
 .online-pill{display:inline-flex;align-items:center;gap:6px;padding:6px 11px;border-radius:999px;background:var(--surface);border:1px solid var(--border);font-size:11px;font-weight:700}
 .dot{width:8px;height:8px;border-radius:50%;background:var(--ok);box-shadow:0 0 10px var(--ok);animation:pulse 2s infinite}
 .dot.off{background:var(--danger);box-shadow:0 0 10px var(--danger);animation:none}
-.scr{display:none;flex:1;flex-direction:column;overflow:hidden;animation:fadeUp .24s ease-out;position:relative}
+.scr{display:none;flex:1;min-height:0;flex-direction:column;overflow:hidden;animation:fadeUp .24s ease-out;position:relative}
 .scr.active{display:flex}
 .scroll-page{flex:1;overflow-y:auto;padding:16px 16px 24px;display:flex;flex-direction:column;gap:13px}
 .card{background:var(--glass);backdrop-filter:blur(14px);border:1px solid var(--border);border-radius:20px;padding:16px}
@@ -87,8 +87,8 @@ select.inp option{background:#0f172a;color:#fff}
 .chat-btns{display:flex;gap:4px;flex-shrink:0;flex-wrap:wrap;justify-content:flex-end}
 .end-confirm{display:none;align-items:center;justify-content:space-between;padding:8px 14px;background:rgba(239,68,68,.14);border-bottom:1px solid rgba(239,68,68,.30);font-size:12px;font-weight:700;gap:8px;flex-shrink:0}
 .end-confirm.open{display:flex}
-.msgs{flex:1;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:10px;scroll-behavior:smooth}
-.msg{max-width:82%;padding:11px 14px;border-radius:18px;font-size:14.5px;line-height:1.5;word-wrap:break-word;white-space:pre-wrap;animation:msgIn .2s ease-out;position:relative;overflow:hidden}
+.msgs{flex:1;min-height:0;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:10px;scroll-behavior:smooth;-webkit-overflow-scrolling:touch}
+.msg{flex-shrink:0;max-width:82%;padding:11px 14px;border-radius:18px;font-size:14.5px;line-height:1.5;word-wrap:break-word;overflow-wrap:anywhere;white-space:pre-wrap;animation:msgIn .2s ease-out;position:relative;overflow:hidden}
 .msg.me{align-self:flex-end;background:var(--me-bg);color:var(--me-text);border-bottom-right-radius:5px}
 .msg.peer{align-self:flex-start;background:var(--peer-bg);color:var(--peer-text);border:1px solid var(--border);border-bottom-left-radius:5px}
 .msg-tag{display:inline-flex;align-items:center;gap:3px;font-size:9.5px;font-weight:900;padding:1px 7px;border-radius:999px;margin-bottom:4px;letter-spacing:.3px}
@@ -107,7 +107,7 @@ select.inp option{background:#0f172a;color:#fff}
 .msg.tier-vip::after,.msg.tier-plus::after,.msg.tier-premium::after{content:"";position:absolute;top:0;left:-100%;width:60%;height:100%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.22),transparent);animation:shimmer 3.2s infinite;pointer-events:none}
 .msg-tm{display:block;font-size:10px;opacity:.72;margin-top:4px;text-align:end}
 .msg.sys{align-self:center;background:var(--surface);color:var(--muted);font-size:11.5px;padding:6px 13px;border-radius:999px;border:1px solid var(--border);text-align:center}
-.vip-enter-card{align-self:center;width:100%;max-width:350px;padding:14px 16px;border-radius:18px;text-align:center;animation:vipDrop .5s ease-out;display:flex;flex-direction:column;gap:7px;align-items:center;position:relative;overflow:hidden}
+.vip-enter-card{flex-shrink:0;align-self:center;width:100%;max-width:350px;padding:14px 16px;border-radius:18px;text-align:center;animation:vipDrop .5s ease-out;display:flex;flex-direction:column;gap:7px;align-items:center;position:relative;overflow:hidden}
 .vip-enter-card.t-vip{background:linear-gradient(145deg,rgba(245,158,11,.22),rgba(180,83,9,.14));border:1.5px solid rgba(251,191,36,.65);box-shadow:0 6px 24px rgba(245,158,11,.22)}
 .vip-enter-card.t-plus{background:linear-gradient(145deg,rgba(56,189,248,.22),rgba(37,99,235,.18));border:1.5px solid rgba(56,189,248,.65);box-shadow:0 6px 26px rgba(56,189,248,.25)}
 .vip-enter-card.t-premium{background:linear-gradient(145deg,rgba(236,72,153,.28),rgba(124,58,237,.30),rgba(245,158,11,.18));border:2px solid rgba(244,114,182,.8);box-shadow:0 0 34px rgba(236,72,153,.35)}
@@ -865,6 +865,7 @@ window.onerror = function(msg){
   window.addEventListener("popstate", function(){ if(appState!=="idle") stopToHome(); });
   window.addEventListener("online", function(){ renderOnline(); connectWS(false); });
   window.addEventListener("offline", function(){ renderOnline(); toast("انقطع الاتصال بالإنترنت"); });
+  window.addEventListener("resize", function(){ if(appState==="chatting"){ var bx=$("msgs"); if(bx) bx.scrollTop=bx.scrollHeight; } });
   document.addEventListener("visibilitychange", function(){ if(!document.hidden){ applyFullscreen(); if(!ws||ws.readyState>1) connectWS(false); } });
 
   initNative(); syncSwitches(); syncGenderUI(); syncVipUI("free", 0); renderOnline(); connectWS(false);
