@@ -87,31 +87,49 @@ select.inp option{background:#0f172a;color:#fff}
 .chat-btns{display:flex;gap:4px;flex-shrink:0;flex-wrap:wrap;justify-content:flex-end}
 .end-confirm{display:none;align-items:center;justify-content:space-between;padding:8px 14px;background:rgba(239,68,68,.14);border-bottom:1px solid rgba(239,68,68,.30);font-size:12px;font-weight:700;gap:8px;flex-shrink:0}
 .end-confirm.open{display:flex}
-.msgs{flex:1;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:9px;scroll-behavior:smooth}
-.msg{max-width:82%;padding:11px 14px;border-radius:18px;font-size:14.5px;line-height:1.5;word-wrap:break-word;white-space:pre-wrap;animation:msgIn .18s ease-out}
+.msgs{flex:1;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:10px;scroll-behavior:smooth}
+.msg{max-width:82%;padding:11px 14px;border-radius:18px;font-size:14.5px;line-height:1.5;word-wrap:break-word;white-space:pre-wrap;animation:msgIn .2s ease-out;position:relative;overflow:hidden}
 .msg.me{align-self:flex-end;background:var(--me-bg);color:var(--me-text);border-bottom-right-radius:5px}
 .msg.peer{align-self:flex-start;background:var(--peer-bg);color:var(--peer-text);border:1px solid var(--border);border-bottom-left-radius:5px}
-.msg.me.tier-vip{background:linear-gradient(135deg,#b45309,#f59e0b);box-shadow:0 4px 16px rgba(245,158,11,.28)}
-.msg.peer.tier-vip{background:rgba(245,158,11,.14);border:1px solid rgba(245,158,11,.55);box-shadow:0 4px 14px rgba(245,158,11,.15)}
-.msg.me.tier-plus{background:linear-gradient(135deg,#0284c7,#38bdf8);box-shadow:0 4px 18px rgba(56,189,248,.32)}
-.msg.peer.tier-plus{background:rgba(56,189,248,.14);border:1px solid rgba(56,189,248,.55);box-shadow:0 4px 16px rgba(56,189,248,.18)}
-.msg.me.tier-premium{background:linear-gradient(135deg,#db2777,#7c3aed,#f59e0b);box-shadow:0 6px 22px rgba(236,72,153,.38)}
-.msg.peer.tier-premium{background:linear-gradient(135deg,rgba(236,72,153,.20),rgba(124,58,237,.22));border:1.5px solid rgba(244,114,182,.65);box-shadow:0 5px 20px rgba(236,72,153,.22)}
-.msg-tm{display:block;font-size:10px;opacity:.7;margin-top:4px;text-align:end}
+.msg-tag{display:inline-flex;align-items:center;gap:3px;font-size:9.5px;font-weight:900;padding:1px 7px;border-radius:999px;margin-bottom:4px;letter-spacing:.3px}
+.msg.tier-vip{border:1.5px solid rgba(251,191,36,.85);box-shadow:0 4px 18px rgba(245,158,11,.32)}
+.msg.me.tier-vip{background:linear-gradient(135deg,#92400e,#d97706,#f59e0b)}
+.msg.peer.tier-vip{background:linear-gradient(145deg,rgba(245,158,11,.20),rgba(120,53,15,.22))}
+.msg.tier-vip .msg-tag{background:rgba(251,191,36,.24);color:#fde68a;border:1px solid rgba(251,191,36,.5)}
+.msg.tier-plus{border:1.5px solid rgba(56,189,248,.9);box-shadow:0 0 20px rgba(56,189,248,.38)}
+.msg.me.tier-plus{background:linear-gradient(135deg,#0369a1,#0284c7,#38bdf8)}
+.msg.peer.tier-plus{background:linear-gradient(145deg,rgba(56,189,248,.22),rgba(37,99,235,.22))}
+.msg.tier-plus .msg-tag{background:rgba(56,189,248,.25);color:#bae6fd;border:1px solid rgba(56,189,248,.55)}
+.msg.tier-premium{border:1.8px solid rgba(244,114,182,.95);box-shadow:0 0 26px rgba(236,72,153,.45),0 0 12px rgba(245,158,11,.35);background-size:200% 200%;animation:msgIn .2s ease-out,royalGrad 4s ease infinite}
+.msg.me.tier-premium{background-image:linear-gradient(135deg,#db2777,#7c3aed,#f59e0b,#db2777)}
+.msg.peer.tier-premium{background-image:linear-gradient(135deg,rgba(219,39,119,.28),rgba(124,58,237,.30),rgba(245,158,11,.20))}
+.msg.tier-premium .msg-tag{background:linear-gradient(90deg,#f59e0b,#ec4899);color:#fff}
+.msg.tier-vip::after,.msg.tier-plus::after,.msg.tier-premium::after{content:"";position:absolute;top:0;left:-100%;width:60%;height:100%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.22),transparent);animation:shimmer 3.2s infinite;pointer-events:none}
+.msg-tm{display:block;font-size:10px;opacity:.72;margin-top:4px;text-align:end}
 .msg.sys{align-self:center;background:var(--surface);color:var(--muted);font-size:11.5px;padding:6px 13px;border-radius:999px;border:1px solid var(--border);text-align:center}
-.vip-enter-card{align-self:center;width:100%;max-width:340px;padding:12px 14px;border-radius:16px;text-align:center;animation:vipDrop .45s ease-out;display:flex;flex-direction:column;gap:6px;align-items:center}
-.vip-enter-card.t-vip{background:linear-gradient(145deg,rgba(245,158,11,.18),rgba(180,83,9,.12));border:1px solid rgba(245,158,11,.5)}
-.vip-enter-card.t-plus{background:linear-gradient(145deg,rgba(56,189,248,.18),rgba(37,99,235,.14));border:1px solid rgba(56,189,248,.5)}
-.vip-enter-card.t-premium{background:linear-gradient(145deg,rgba(236,72,153,.24),rgba(124,58,237,.24));border:1.5px solid rgba(244,114,182,.65);box-shadow:0 0 24px rgba(236,72,153,.22)}
-.vip-enter-title{font-size:13.5px;font-weight:900}
-.vip-enter-sub{font-size:11.5px;color:var(--muted);line-height:1.5}
-.vip-overlay{position:absolute;inset:0;z-index:50;display:none;align-items:center;justify-content:center;padding:20px;background:rgba(6,7,13,.82);backdrop-filter:blur(8px);pointer-events:none}
+.vip-enter-card{align-self:center;width:100%;max-width:350px;padding:14px 16px;border-radius:18px;text-align:center;animation:vipDrop .5s ease-out;display:flex;flex-direction:column;gap:7px;align-items:center;position:relative;overflow:hidden}
+.vip-enter-card.t-vip{background:linear-gradient(145deg,rgba(245,158,11,.22),rgba(180,83,9,.14));border:1.5px solid rgba(251,191,36,.65);box-shadow:0 6px 24px rgba(245,158,11,.22)}
+.vip-enter-card.t-plus{background:linear-gradient(145deg,rgba(56,189,248,.22),rgba(37,99,235,.18));border:1.5px solid rgba(56,189,248,.65);box-shadow:0 6px 26px rgba(56,189,248,.25)}
+.vip-enter-card.t-premium{background:linear-gradient(145deg,rgba(236,72,153,.28),rgba(124,58,237,.30),rgba(245,158,11,.18));border:2px solid rgba(244,114,182,.8);box-shadow:0 0 34px rgba(236,72,153,.35)}
+.vip-enter-title{font-size:14.5px;font-weight:900}
+.vip-enter-sub{font-size:12px;color:var(--text);opacity:.85;line-height:1.5}
+.vip-overlay{position:absolute;inset:0;z-index:60;display:none;align-items:center;justify-content:center;padding:20px;background:radial-gradient(circle at center,rgba(20,12,42,.92),rgba(4,5,10,.96));backdrop-filter:blur(12px);overflow:hidden}
 .vip-overlay.show{display:flex;animation:vipOv .25s ease-out}
-.vip-ov-box{border-radius:24px;padding:24px 20px;text-align:center;max-width:320px;width:100%;animation:vipPop .45s cubic-bezier(.16,1,.3,1)}
-.vip-ov-box.t-vip{background:linear-gradient(155deg,#2a1f0a,#0f1324);border:1.5px solid #f59e0b;box-shadow:0 0 38px rgba(245,158,11,.35)}
-.vip-ov-box.t-plus{background:linear-gradient(155deg,#082438,#0f1324);border:1.5px solid #38bdf8;box-shadow:0 0 42px rgba(56,189,248,.4)}
-.vip-ov-box.t-premium{background:linear-gradient(155deg,#2e0b29,#170d33);border:2px solid #ec4899;box-shadow:0 0 50px rgba(236,72,153,.5)}
-.vip-ov-ico{font-size:44px;margin-bottom:8px;display:block}
+.vip-rays{position:absolute;width:360px;height:360px;border-radius:50%;background:conic-gradient(from 0deg,transparent 0 25deg,rgba(255,255,255,.08) 25deg 40deg,transparent 40deg 90deg,rgba(255,255,255,.08) 90deg 105deg,transparent 105deg 180deg,rgba(255,255,255,.08) 180deg 195deg,transparent 195deg 270deg,rgba(255,255,255,.08) 270deg 285deg,transparent 285deg 360deg);animation:spin 9s linear infinite;pointer-events:none}
+.vip-sparks{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.vip-sparks span{position:absolute;bottom:15%;font-size:20px;animation:floatUp 2.6s ease-out infinite;opacity:0}
+.vip-sparks span:nth-child(1){left:15%;animation-delay:0s}
+.vip-sparks span:nth-child(2){left:32%;animation-delay:.4s}
+.vip-sparks span:nth-child(3){left:50%;animation-delay:.2s}
+.vip-sparks span:nth-child(4){left:68%;animation-delay:.6s}
+.vip-sparks span:nth-child(5){left:84%;animation-delay:.3s}
+.vip-ov-box{position:relative;z-index:2;border-radius:26px;padding:28px 22px;text-align:center;max-width:330px;width:100%;animation:vipPop .5s cubic-bezier(.16,1,.3,1)}
+.vip-ov-box.t-vip{background:linear-gradient(155deg,#3b2505,#111427);border:2px solid #fbbf24;box-shadow:0 0 50px rgba(245,158,11,.5)}
+.vip-ov-box.t-plus{background:linear-gradient(155deg,#072f4a,#111427);border:2px solid #38bdf8;box-shadow:0 0 55px rgba(56,189,248,.55)}
+.vip-ov-box.t-premium{background:linear-gradient(155deg,#3b0734,#1a0b3b,#2b1c05);border:2.5px solid #f472b6;box-shadow:0 0 65px rgba(236,72,153,.65),0 0 25px rgba(245,158,11,.4)}
+.vip-crest{width:84px;height:84px;margin:0 auto 12px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:46px;background:rgba(255,255,255,.08);border:2px solid rgba(255,255,255,.25);box-shadow:0 0 30px rgba(255,255,255,.2);animation:pulse 1.4s infinite}
+.ended-bar{display:none;align-items:center;justify-content:space-between;gap:8px;padding:12px 14px;background:var(--glass-strong);border-top:1px solid var(--border);flex-shrink:0}
+.ended-bar.open{display:flex}
 .typing-bar{padding:4px 16px;font-size:12px;color:var(--cyan);min-height:22px;font-weight:700;flex-shrink:0}
 .emoji-tray{display:none;flex-wrap:wrap;gap:6px;padding:8px 12px;background:var(--glass-strong);border-top:1px solid var(--border);flex-shrink:0}
 .emoji-tray.open{display:flex}
@@ -142,7 +160,9 @@ select.inp option{background:#0f172a;color:#fff}
 @keyframes msgIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 @keyframes vipDrop{from{opacity:0;transform:scale(.92) translateY(-8px)}to{opacity:1;transform:none}}
 @keyframes vipOv{from{opacity:0}to{opacity:1}}
-@keyframes vipPop{from{opacity:0;transform:scale(.75)}to{opacity:1;transform:scale(1)}}
+@keyframes vipPop{from{opacity:0;transform:scale(.68)}to{opacity:1;transform:scale(1)}}
+@keyframes floatUp{0%{transform:translateY(0) scale(.6);opacity:0}25%{opacity:1}100%{transform:translateY(-240px) scale(1.25);opacity:0}}
+@keyframes royalGrad{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
 @keyframes shimmer{100%{transform:translateX(100%)}}
 </style>
 </head>
@@ -236,10 +256,13 @@ select.inp option{background:#0f172a;color:#fff}
 
   <section class="scr" id="scr-chat">
     <div class="vip-overlay" id="vip-overlay">
+      <div class="vip-rays"></div>
+      <div class="vip-sparks" id="vip-sparks"><span>✨</span><span>⭐</span><span>💎</span><span>👑</span><span>✨</span></div>
       <div class="vip-ov-box" id="vip-ov-box">
-        <span class="vip-ov-ico" id="vip-ov-ico">👑</span>
-        <div id="vip-ov-title" style="font-size:18px;font-weight:900;margin-bottom:6px"></div>
-        <div id="vip-ov-sub" style="font-size:13px;color:var(--muted);line-height:1.5"></div>
+        <div class="vip-crest" id="vip-ov-ico">👑</div>
+        <div id="vip-ov-title" style="font-size:20px;font-weight:900;margin-bottom:6px"></div>
+        <div id="vip-ov-sub" style="font-size:13px;color:var(--muted);line-height:1.55;margin-bottom:14px"></div>
+        <button class="btn btn-sm btn-gold" id="btn-vip-ov-ok" type="button" style="width:100%;min-height:40px;font-size:13.5px">متابعة الدردشة ⚡</button>
       </div>
     </div>
     <div class="chat-top">
@@ -247,7 +270,7 @@ select.inp option{background:#0f172a;color:#fff}
         <div class="peer-av"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></div>
         <div style="min-width:0">
           <div class="peer-name"><span>شخص مجهول</span><span class="tier-badge" id="peer-tier-badge" style="display:none"></span><span class="peer-country" id="peer-country" style="display:none"></span></div>
-          <div class="peer-sub"><span class="dot" style="width:6px;height:6px"></span><span id="chat-conn-txt">متصل الآن</span></div>
+          <div class="peer-sub"><span class="dot" id="chat-conn-dot" style="width:6px;height:6px"></span><span id="chat-conn-txt">متصل الآن</span></div>
         </div>
       </div>
       <div class="chat-btns">
@@ -270,6 +293,10 @@ select.inp option{background:#0f172a;color:#fff}
       <input autocomplete="off" id="inp-msg" maxlength="1000" placeholder="اكتب رسالتك هنا..." type="text"/>
       <button class="btn btn-sm" id="btn-send" type="submit" style="height:44px;padding:0 18px;background:linear-gradient(135deg,var(--blue),var(--purple));color:#fff;font-size:14px">إرسال</button>
     </form>
+    <div class="ended-bar" id="ended-bar">
+      <button class="btn btn-mega" id="btn-find-next" type="button" style="flex:1;min-height:46px;font-size:15px">🔍 البحث عن شخص آخر</button>
+      <button class="btn btn-sm btn-ghost" id="btn-ended-home" type="button" style="min-height:46px;padding:0 16px">الرئيسية</button>
+    </div>
   </section>
 
   <section class="scr" id="scr-vip">
@@ -300,19 +327,19 @@ select.inp option{background:#0f172a;color:#fff}
 
       <div class="card tier-card">
         <div class="tier-head"><div><span class="tier-badge t-vip">⭐ VIP العادي</span><div style="font-size:11.5px;color:var(--muted);margin-top:4px">بداية التميز والمطابقة الذكية</div></div><div class="tier-price">2$ <small>/ شهر</small></div></div>
-        <ul class="perk-list"><li>إضافة هواياتك للمطابقة مع أشخاص بنفس الاهتمام</li><li>فقاعات دردشة ذهبية مميزة + دخول مهيب في الشات</li><li>شارة ذهبية ⭐ VIP وأولوية في طابور البحث</li></ul>
+        <ul class="perk-list"><li>إضافة هواياتك للمطابقة مع أشخاص بنفس الاهتمام</li><li>فقاعات دردشة ذهبية لامعة + دخول مهيب في الشات</li><li>شارة ذهبية ⭐ VIP وأولوية في طابور البحث</li></ul>
         <button class="btn btn-sm btn-ghost" data-buy="VIP العادي (2$/شهر)" type="button" style="width:100%;min-height:40px">اشترك في VIP العادي</button>
       </div>
 
       <div class="card tier-card">
         <div class="tier-head"><div><span class="tier-badge t-plus">💎 VIP Plus</span><div style="font-size:11.5px;color:var(--muted);margin-top:4px">تحكم في البلد + كل مزايا العادي</div></div><div class="tier-price">3$ <small>/ شهر</small></div></div>
-        <ul class="perk-list"><li>كل مزايا VIP العادي (الهوايات والأولوية)</li><li>اختيار دولة الشخص (أولوية لبلدك ثم عشوائي لو غير متاح)</li><li>فقاعات دردشة ماسية متوهجة + دخول مهيب في الشات</li></ul>
+        <ul class="perk-list"><li>كل مزايا VIP العادي (الهوايات والأولوية)</li><li>اختيار دولة الشخص (أولوية لبلدك ثم عشوائي لو غير متاح)</li><li>فقاعات دردشة ماسية متوهجة + دخول ماسي خارق</li></ul>
         <button class="btn btn-sm btn-ghost" data-buy="VIP Plus (3$/شهر)" type="button" style="width:100%;min-height:40px">اشترك في VIP Plus</button>
       </div>
 
       <div class="card tier-card featured">
         <div class="tier-head"><div><span class="tier-badge t-premium">👑 VIP Premium</span><div style="font-size:11.5px;color:var(--muted);margin-top:4px">الباقة الكاملة بدون قيود</div></div><div class="tier-price">5$ <small>/ شهر</small></div></div>
-        <ul class="perk-list"><li>كل مزايا VIP Plus (الهوايات + اختيار البلد)</li><li>اختيار جنس الطرف الآخر + أداة الإبلاغ عن الجنس المخالف</li><li>فقاعات دردشة ملكية متدرجة + دخول ملكي مبهر في الشات</li></ul>
+        <ul class="perk-list"><li>كل مزايا VIP Plus (الهوايات + اختيار البلد)</li><li>اختيار جنس الطرف الآخر + أداة الإبلاغ عن الجنس المخالف</li><li>فقاعات ملكية متدرجة ومتوهجة + دخول ملكي استثنائي</li></ul>
         <button class="btn btn-sm btn-gold" data-buy="VIP Premium (5$/شهر)" type="button" style="width:100%;min-height:42px">اشترك في VIP Premium</button>
       </div>
     </div>
@@ -377,10 +404,10 @@ window.onerror = function(msg){
   var EMOJIS = ["😊","😂","❤️","👍","🔥","✨","😎","🙌","🤔","😢","🎉","💯"];
   var COUNTRIES = {EG:"مصر",SA:"السعودية",AE:"الإمارات",KW:"الكويت",QA:"قطر",BH:"البحرين",OM:"عُمان",JO:"الأردن",PS:"فلسطين",LB:"لبنان",SY:"سوريا",IQ:"العراق",YE:"اليمن",SD:"السودان",LY:"ليبيا",TN:"تونس",DZ:"الجزائر",MA:"المغرب",MR:"موريتانيا",SO:"الصومال",DJ:"جيبوتي",KM:"جزر القمر",US:"أمريكا",GB:"بريطانيا",DE:"ألمانيا",FR:"فرنسا",TR:"تركيا",CA:"كندا"};
   var TIER_META = {
-    free:{label:"العضوية المجانية",badge:"",cls:"",ico:"",ovTitle:"",ovSub:""},
-    vip:{label:"VIP العادي",badge:"⭐ VIP",cls:"t-vip",ico:"⭐",ovTitle:"دخول عضو VIP ⭐",ovSub:"يتمتع بفقاعات ذهبية مميزة وأولوية المطابقة والهوايات"},
-    plus:{label:"VIP Plus",badge:"💎 VIP+",cls:"t-plus",ico:"💎",ovTitle:"دخول مميز: عضو VIP Plus 💎",ovSub:"يتمتع بفقاعات ماسية واختيار الدولة والهوايات"},
-    premium:{label:"VIP Premium",badge:"👑 Premium",cls:"t-premium",ico:"👑",ovTitle:"دخول ملكي: VIP Premium 👑",ovSub:"أعلى باقة في صدفة — تحكم كامل بالجنس والدولة وفقاعات ملكية"}
+    free:{label:"العضوية المجانية",badge:"",cls:"",ico:"",tag:"",ovTitle:"",ovSub:""},
+    vip:{label:"VIP العادي",badge:"⭐ VIP",cls:"t-vip",ico:"⭐",tag:"⭐ عضو VIP",ovTitle:"دخول أسطوري: عضو VIP ⭐",ovSub:"يتمتع بفقاعات ذهبية لامعة وأولوية المطابقة والهوايات"},
+    plus:{label:"VIP Plus",badge:"💎 VIP+",cls:"t-plus",ico:"💎",tag:"💎 VIP Plus",ovTitle:"دخول ماسي خارق: VIP Plus 💎",ovSub:"يتمتع بفقاعات ماسية متوهجة واختيار الدولة والهوايات"},
+    premium:{label:"VIP Premium",badge:"👑 Premium",cls:"t-premium",ico:"👑",tag:"👑 VIP ROYAL",ovTitle:"دخول ملكي استثنائي: VIP Premium 👑",ovSub:"أعلى باقة في صدفة — تحكم كامل بالجنس والدولة وفقاعات ملكية متحركة"}
   };
 
   var Cap = window.Capacitor && window.Capacitor.Plugins ? window.Capacitor.Plugins : null;
@@ -460,7 +487,11 @@ window.onerror = function(msg){
     var div = document.createElement("div");
     var tCls = (tier && tier !== "free") ? (" tier-" + tier) : "";
     div.className = "msg " + cls + tCls;
-    div.textContent = text;
+    if((cls === "me" || cls === "peer") && tier && tier !== "free" && TIER_META[tier]){
+      var tag = document.createElement("div"); tag.className = "msg-tag"; tag.textContent = TIER_META[tier].tag;
+      div.appendChild(tag);
+    }
+    var body = document.createElement("span"); body.textContent = text; div.appendChild(body);
     if(cls === "me" || cls === "peer"){ var tm = document.createElement("span"); tm.className = "msg-tm"; tm.textContent = nowTime(); div.appendChild(tm); }
     var box = $("msgs"); box.appendChild(div); box.scrollTop = box.scrollHeight;
   }
@@ -469,9 +500,9 @@ window.onerror = function(msg){
     openDoc("مزايا عضوية " + meta.label,
       "أنت الآن تتحدث مع عضو " + meta.badge + "!\n\n" +
       "ما الذي يحصل عليه أعضاء VIP في صدفة؟\n" +
-      "• ⭐ VIP العادي (2$/شهر): مطابقة بالهوايات + فقاعات ذهبية + دخول مهيب.\n" +
-      "• 💎 VIP Plus (3$/شهر): اختيار دولة الطرف الآخر + فقاعات ماسية.\n" +
-      "• 👑 VIP Premium (5$/شهر): اختيار جنس الطرف الآخر + فقاعات ملكية.\n\n" +
+      "• ⭐ VIP العادي (2$/شهر): مطابقة بالهوايات + فقاعات ذهبية لامعة + دخول مهيب.\n" +
+      "• 💎 VIP Plus (3$/شهر): اختيار دولة الطرف الآخر + فقاعات ماسية متوهجة.\n" +
+      "• 👑 VIP Premium (5$/شهر): اختيار جنس الطرف الآخر + فقاعات ملكية متحركة + دخول ملكي.\n\n" +
       "💡 يمكنك ربح أسبوع VIP مجاناً عبر دعوة 3 أصدقاء من صفحة VIP!"
     );
   }
@@ -482,19 +513,33 @@ window.onerror = function(msg){
     $("vip-ov-ico").textContent = meta.ico;
     $("vip-ov-title").textContent = meta.ovTitle;
     $("vip-ov-sub").textContent = meta.ovSub;
+    var sp = Array.prototype.slice.call($("vip-sparks").children);
+    sp.forEach(function(s, idx){ s.textContent = (idx % 2 === 0) ? meta.ico : "✨"; });
     $("vip-overlay").classList.add("show");
     clearTimeout(ovTimer);
-    ovTimer = setTimeout(function(){ $("vip-overlay").classList.remove("show"); }, 2300);
+    ovTimer = setTimeout(function(){ $("vip-overlay").classList.remove("show"); }, 3200);
 
     var card = document.createElement("div");
     card.className = "vip-enter-card " + meta.cls;
     var t1 = document.createElement("div"); t1.className = "vip-enter-title"; t1.textContent = meta.ovTitle;
     var t2 = document.createElement("div"); t2.className = "vip-enter-sub"; t2.textContent = meta.ovSub;
-    var btn = document.createElement("button"); btn.type = "button"; btn.className = "btn btn-sm btn-gold"; btn.textContent = "اكتشف مزايا VIP ✨";
+    var btn = document.createElement("button"); btn.type = "button"; btn.className = "btn btn-sm btn-gold"; btn.textContent = "احصل على العضوية أو اربحها مجاناً ✨";
     btn.onclick = function(){ openVipPitchModal(tier); };
     card.appendChild(t1); card.appendChild(t2); card.appendChild(btn);
     $("msgs").appendChild(card);
-    vipChime(tier); vibe(70);
+    vipChime(tier); vibe([60, 40, 80]);
+  }
+  function setChatEndedUI(){
+    appState = "ended";
+    clearTimeout(ovTimer); $("vip-overlay").classList.remove("show");
+    $("ui-typing").textContent = "";
+    $("chat-conn-txt").textContent = "غادر الطرف الآخر";
+    $("chat-conn-dot").classList.add("off");
+    $("form-chat").style.display = "none";
+    $("emoji-tray").classList.remove("open");
+    $("end-confirm-bar").classList.remove("open");
+    $("ended-bar").classList.add("open");
+    addMsg("sys", "غادر الشخص المجهول المحادثة — اضغط البحث للبدء من جديد");
   }
 
   function closeP2P(){ if(dc){ try{dc.close();}catch(e){} dc=null; } if(pc){ try{pc.close();}catch(e){} pc=null; } }
@@ -529,7 +574,9 @@ window.onerror = function(msg){
   function activateChat(isCaller, peerCountry, pTier, commonHobbies, fallbackMatch){
     clearInterval(phraseTimer); $("match-flash").classList.add("show"); setTimeout(function(){ $("match-flash").classList.remove("show"); }, 350);
     appState = "chatting"; peerTier = TIER_META[pTier] ? pTier : "free";
-    $("end-confirm-bar").classList.remove("open"); $("emoji-tray").classList.remove("open"); $("msgs").innerHTML = ""; $("ui-typing").textContent = ""; $("vip-overlay").classList.remove("show");
+    $("end-confirm-bar").classList.remove("open"); $("emoji-tray").classList.remove("open"); $("ended-bar").classList.remove("open");
+    $("form-chat").style.display = "flex"; $("chat-conn-txt").textContent = "متصل الآن"; $("chat-conn-dot").classList.remove("off");
+    $("msgs").innerHTML = ""; $("ui-typing").textContent = ""; $("vip-overlay").classList.remove("show");
     var ptBadge = $("peer-tier-badge");
     if(peerTier !== "free"){ ptBadge.textContent = TIER_META[peerTier].badge; ptBadge.className = "tier-badge " + TIER_META[peerTier].cls; ptBadge.style.display = "inline-flex"; }
     else ptBadge.style.display = "none";
@@ -573,7 +620,9 @@ window.onerror = function(msg){
     }
     if(appState === "matched_waiting"){ pendingEvents.push(d); return; }
     if(d.type === "partner_left_auto_search" || d.type === "partner_left"){
-      closeP2P(); if(appState === "chatting"){ addMsg("sys", "غادر الطرف الآخر، جاري البحث عن صدفة جديدة..."); setTimeout(function(){ if(appState === "chatting") beginSearch(); }, 950); } return;
+      closeP2P();
+      if(appState === "chatting") setChatEndedUI();
+      return;
     }
     if(d.type === "signal"){ handleSignal(d.payload); return; }
     if(d.type === "typing"){ $("ui-typing").textContent = d.isTyping ? "يكتب الآن..." : ""; return; }
@@ -610,7 +659,7 @@ window.onerror = function(msg){
   }
   function stopToHome(){
     clearTimeout(matchTimer); clearInterval(phraseTimer); clearTimeout(ovTimer); pendingEvents = []; closeP2P(); appState = "idle";
-    $("end-confirm-bar").classList.remove("open"); $("vip-overlay").classList.remove("show");
+    $("end-confirm-bar").classList.remove("open"); $("vip-overlay").classList.remove("show"); $("ended-bar").classList.remove("open");
     if(ws && ws.readyState === 1) ws.send(JSON.stringify({type:"stop"}));
     showPage("scr-home");
   }
@@ -623,6 +672,9 @@ window.onerror = function(msg){
   $("btn-start").onclick = beginSearch;
   $("home-vip-card").onclick = function(){ showPage("scr-vip"); };
   $("btn-cancel-search").onclick = stopToHome;
+  $("btn-vip-ov-ok").onclick = function(){ clearTimeout(ovTimer); $("vip-overlay").classList.remove("show"); };
+  $("btn-find-next").onclick = function(){ vibe(20); beginSearch(); };
+  $("btn-ended-home").onclick = stopToHome;
   $("btn-skip").onclick = function(){ vibe(20); beginSearch(); };
   $("btn-end").onclick = function(){ $("end-confirm-bar").classList.toggle("open"); };
   $("btn-end-no").onclick = function(){ $("end-confirm-bar").classList.remove("open"); };
