@@ -3,6 +3,8 @@
   "appName": "صدفة",
   "webDir": "www",
   "server": {
-    "androidScheme": "https"
+    "url": "https://random-chat-app.mrgemyusa2.workers.dev",
+    "androidScheme": "https",
+    "cleartext": false
   }
 }
