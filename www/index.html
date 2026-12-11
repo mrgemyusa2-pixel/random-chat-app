@@ -175,6 +175,50 @@ select.inp option{background:#0f172a;color:#fff}
 .rep-opt{width:100%;min-height:42px;margin-bottom:8px;justify-content:flex-start;padding:0 14px;font-size:13px}
 .btn-wa{background:linear-gradient(135deg,#16a34a,#22c55e);color:#fff;text-decoration:none}
 
+
+.game-tray{display:none;gap:8px;padding:10px 12px;background:var(--glass-strong);border-top:1px solid var(--border);flex-shrink:0}
+.game-tray.open{display:grid;grid-template-columns:1fr 1fr}
+.game-pick-btn{display:flex;align-items:center;gap:9px;padding:10px 12px;border-radius:14px;background:var(--surface);border:1px solid var(--border);color:var(--text);font-family:inherit;text-align:start;cursor:pointer;transition:transform .12s,border-color .15s}
+.game-pick-btn:active{transform:scale(0.97)}
+.game-pick-ic{font-size:22px;line-height:1;flex-shrink:0}
+.game-pick-t{font-size:13px;font-weight:900;display:block}
+.game-pick-s{font-size:10.5px;color:var(--muted);display:block;margin-top:2px}
+.game-dock{display:none;flex-direction:column;background:var(--glass-strong);border-bottom:1px solid var(--border);flex-shrink:0;z-index:10;animation:fadeUp .2s ease-out}
+.game-dock.open{display:flex}
+.game-head{display:flex;align-items:center;justify-content:space-between;padding:8px 12px;gap:8px;border-bottom:1px solid var(--border)}
+.game-dock.collapsed .game-head{border-bottom:none}
+.game-dock.collapsed .game-body{display:none}
+.game-title{font-size:13px;font-weight:900;display:flex;align-items:center;gap:6px}
+.game-score-pill{font-size:11px;font-weight:800;padding:3px 10px;border-radius:999px;background:rgba(56,189,248,.14);color:var(--cyan);border:1px solid rgba(56,189,248,.3)}
+.game-head-btns{display:flex;gap:5px;align-items:center}
+.game-ic-btn{width:28px;height:28px;border-radius:9px;border:1px solid var(--border);background:var(--surface);color:var(--text);font-size:13px;font-weight:900;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.game-body{padding:10px 12px 12px;display:flex;flex-direction:column;align-items:center;gap:8px}
+.game-status{font-size:12px;font-weight:800;color:var(--cyan);text-align:center;min-height:18px}
+.xo-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;width:180px}
+.xo-cell{height:52px;border-radius:13px;border:1px solid var(--border);background:var(--surface);color:var(--text);font-size:24px;font-weight:900;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:transform .1s,background .15s}
+.xo-cell:active{transform:scale(0.94)}
+.xo-cell.x{color:#38bdf8;text-shadow:0 0 12px rgba(56,189,248,.45)}
+.xo-cell.o{color:#f472b6;text-shadow:0 0 12px rgba(244,114,182,.45)}
+.xo-cell.win{background:rgba(16,185,129,.22);border-color:#10b981;box-shadow:0 0 14px rgba(16,185,129,.35)}
+.rps-duel{display:flex;align-items:center;justify-content:center;gap:12px;width:100%;max-width:300px}
+.rps-slot{flex:1;background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:8px 6px;text-align:center}
+.rps-slot-lbl{font-size:10.5px;color:var(--muted);font-weight:700;margin-bottom:3px}
+.rps-slot-val{font-size:28px;line-height:1.15;min-height:34px;display:flex;align-items:center;justify-content:center}
+.rps-vs{font-size:11px;font-weight:900;color:var(--pink);background:rgba(236,72,153,.14);border:1px solid rgba(236,72,153,.3);padding:4px 8px;border-radius:999px}
+.rps-btns{display:flex;gap:8px;width:100%;max-width:310px}
+.rps-btn{flex:1;height:40px;border-radius:12px;border:1px solid var(--border);background:var(--surface);color:var(--text);font-family:inherit;font-size:12.5px;font-weight:800;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:5px}
+.rps-btn:active{transform:scale(0.96)}
+.rps-btn.picked{background:linear-gradient(135deg,var(--blue),var(--purple));color:#fff;border-color:transparent;box-shadow:0 4px 12px rgba(37,99,235,.32)}
+.rps-btn:disabled{opacity:.6;cursor:default}
+.game-chat-card{width:100%;max-width:330px;padding:12px 14px;border-radius:16px;background:linear-gradient(145deg,rgba(37,99,235,.15),rgba(124,58,237,.16));border:1px solid rgba(56,189,248,.35);text-align:center;display:flex;flex-direction:column;gap:8px;animation:vipDrop .28s ease-out}
+.game-chat-card.res-win{background:linear-gradient(145deg,rgba(16,185,129,.20),rgba(56,189,248,.14));border-color:rgba(16,185,129,.55)}
+.game-chat-card.res-lose{background:linear-gradient(145deg,rgba(239,68,68,.15),rgba(124,58,237,.14));border-color:rgba(248,113,113,.45)}
+.game-chat-card.res-draw{background:linear-gradient(145deg,rgba(245,158,11,.16),rgba(56,189,248,.12));border-color:rgba(251,191,36,.45)}
+.game-chat-title{font-size:13.5px;font-weight:900}
+.game-chat-sub{font-size:12px;color:var(--muted);line-height:1.5}
+.game-chat-acts{display:flex;gap:8px;justify-content:center}
+.game-chat-acts .btn{flex:1;min-height:36px}
+
 </style>
 </head>
 <body>
@@ -296,10 +340,44 @@ select.inp option{background:#0f172a;color:#fff}
       <span>هل تريد إنهاء المحادثة؟</span>
       <div style="display:flex;gap:6px"><button class="btn btn-sm btn-danger" id="btn-end-yes" type="button">تأكيد الإنهاء</button><button class="btn btn-sm btn-ghost" id="btn-end-no" type="button">تراجع</button></div>
     </div>
+    <div class="game-dock" id="game-dock">
+      <div class="game-head">
+        <div class="game-title" id="game-title">🎮 اللعبة</div>
+        <span class="game-score-pill" id="game-score">أنت 0 — 0 المجهول</span>
+        <div class="game-head-btns">
+          <button class="game-ic-btn" id="btn-game-toggle" type="button" title="تصغير/توسيع">▾</button>
+          <button class="game-ic-btn" id="btn-game-close" type="button" title="إغلاق اللعبة">&#215;</button>
+        </div>
+      </div>
+      <div class="game-body">
+        <div class="game-status" id="game-status"></div>
+        <div id="game-xo-area" style="display:none;flex-direction:column;align-items:center;gap:8px">
+          <div class="xo-grid" id="xo-grid"></div>
+        </div>
+        <div id="game-rps-area" style="display:none;flex-direction:column;align-items:center;gap:8px;width:100%">
+          <div class="rps-duel">
+            <div class="rps-slot"><div class="rps-slot-lbl">أنت</div><div class="rps-slot-val" id="rps-me-val">❓</div></div>
+            <div class="rps-vs">VS</div>
+            <div class="rps-slot"><div class="rps-slot-lbl">المجهول</div><div class="rps-slot-val" id="rps-peer-val">❓</div></div>
+          </div>
+          <div class="rps-btns" id="rps-btns">
+            <button class="rps-btn" data-pick="rock" type="button">✊ حجر</button>
+            <button class="rps-btn" data-pick="paper" type="button">✋ ورقة</button>
+            <button class="rps-btn" data-pick="scissors" type="button">✌️ مقص</button>
+          </div>
+        </div>
+        <button class="btn btn-sm btn-gold" id="btn-game-rematch" type="button" style="display:none;min-height:34px;padding:0 16px">🔄 جولة جديدة</button>
+      </div>
+    </div>
     <div class="msgs" id="msgs"></div>
     <div class="typing-bar" id="ui-typing"></div>
     <div class="emoji-tray" id="emoji-tray"></div>
+    <div class="game-tray" id="game-tray">
+      <button class="game-pick-btn" data-game="xo" type="button"><span class="game-pick-ic">❌⭕</span><span><span class="game-pick-t">إكس أو (X-O)</span><span class="game-pick-s">تحدي الذكاء السريع</span></span></button>
+      <button class="game-pick-btn" data-game="rps" type="button"><span class="game-pick-ic">✊✋✌️</span><span><span class="game-pick-t">حجر ورقة مقص</span><span class="game-pick-s">الأفضل من 3 جولات</span></span></button>
+    </div>
     <form class="composer" id="form-chat">
+      <button class="btn btn-sm btn-ghost" id="btn-games" type="button" style="height:44px;width:44px;padding:0;font-size:18px" title="ألعاب">🎮</button>
       <button class="btn btn-sm btn-ghost" id="btn-emoji" type="button" style="height:44px;width:44px;padding:0;font-size:18px">😊</button>
       <input autocomplete="off" id="inp-msg" maxlength="1000" placeholder="اكتب رسالتك هنا..." type="text"/>
       <button class="btn btn-sm" id="btn-send" type="submit" style="height:44px;padding:0 18px;background:linear-gradient(135deg,var(--blue),var(--purple));color:#fff;font-size:14px">إرسال</button>
@@ -460,6 +538,10 @@ window.onerror = function(msg){
   var BAD_WORDS = ["كسم","شرموط","متناك","خول","عرص","زبي","نيك","قحب","منيوك"];
   var LINK_RE = /(https?:\/\/|www\.|t\.me\/|wa\.me\/|bit\.ly\/)/i;
   var localPairMsgs = 0, localMsgTimes = [], lastLocalMsg = "", localDupCount = 0;
+  var GAME_NAMES = { xo: "إكس أو (X-O) ❌⭕", rps: "حجر ورقة مقص ✊✋✌️" };
+  var RPS_ICONS = { rock: "✊ حجر", paper: "✋ ورقة", scissors: "✌️ مقص" };
+  var RPS_EMOJI = { rock: "✊", paper: "✋", scissors: "✌️" };
+  var activeGame = null, activeInviteRow = null, myXoSymbol = "X", rpsLocked = false;
 
   function getFP(){
     try{
@@ -597,6 +679,7 @@ window.onerror = function(msg){
     $("chat-conn-dot").classList.add("off");
     $("form-chat").style.display = "none";
     $("emoji-tray").classList.remove("open");
+    resetGameUI();
     $("end-confirm-bar").classList.remove("open");
     $("ended-bar").classList.add("open");
     addMsg("sys", "غادر الشخص المجهول المحادثة — اضغط البحث للبدء من جديد");
@@ -634,7 +717,7 @@ window.onerror = function(msg){
   function activateChat(isCaller, peerCountry, pTier, commonHobbies, fallbackMatch){
     clearInterval(phraseTimer); $("match-flash").classList.add("show"); setTimeout(function(){ $("match-flash").classList.remove("show"); }, 350);
     appState = "chatting"; localPairMsgs = 0; localMsgTimes = []; lastLocalMsg = ""; localDupCount = 0; peerTier = TIER_META[pTier] ? pTier : "free";
-    $("end-confirm-bar").classList.remove("open"); $("emoji-tray").classList.remove("open"); $("ended-bar").classList.remove("open");
+    $("end-confirm-bar").classList.remove("open"); $("emoji-tray").classList.remove("open"); $("ended-bar").classList.remove("open"); resetGameUI();
     $("form-chat").style.display = "flex"; $("chat-conn-txt").textContent = "متصل الآن • 00:00"; $("chat-conn-dot").classList.remove("off");
     clearInterval(chatTimer); chatStartTs = Date.now();
     chatTimer = setInterval(function(){
@@ -658,6 +741,224 @@ window.onerror = function(msg){
     notifyPhone("صدفة", intro); startP2P(isCaller);
     var q = pendingEvents.slice(); pendingEvents = []; q.forEach(handleEvent);
   }
+
+  function resetGameUI(){
+    activeGame = null; rpsLocked = false;
+    $("game-tray").classList.remove("open");
+    $("game-dock").classList.remove("open");
+    $("game-dock").classList.remove("collapsed");
+    $("btn-game-toggle").textContent = "▾";
+    $("game-xo-area").style.display = "none";
+    $("game-rps-area").style.display = "none";
+    $("btn-game-rematch").style.display = "none";
+    if(activeInviteRow){ resolveInviteCard("انتهت المحادثة"); }
+  }
+  function scrollMsgsBottom(){ var bx = $("msgs"); if(bx) bx.scrollTop = bx.scrollHeight; }
+  function resolveInviteCard(statusText){
+    if(!activeInviteRow) return;
+    var acts = activeInviteRow.querySelector(".game-chat-acts");
+    if(acts){
+      acts.innerHTML = "";
+      var sp = document.createElement("span");
+      sp.style.cssText = "font-size:11.5px;font-weight:800;color:var(--cyan);padding:2px 10px;border-radius:999px;background:var(--surface);border:1px solid var(--border)";
+      sp.textContent = statusText;
+      acts.appendChild(sp);
+    }
+    activeInviteRow = null;
+  }
+  function addGameInviteCard(isMe, gType){
+    if(activeInviteRow) resolveInviteCard("تم الاستبدال بدعوة جديدة");
+    var row = document.createElement("div"); row.className = "msg-row sys";
+    var card = document.createElement("div"); card.className = "game-chat-card";
+    var title = document.createElement("div"); title.className = "game-chat-title";
+    title.textContent = isMe ? ("🎮 أرسلت دعوة للعب " + (GAME_NAMES[gType]||"")) : ("🎮 يدعوك الطرف الآخر للعب " + (GAME_NAMES[gType]||""));
+    var sub = document.createElement("div"); sub.className = "game-chat-sub";
+    sub.textContent = isMe ? "في انتظار موافقة الطرف الآخر..." : "اللعب اختياري — يمكنك القبول أو الرفض في أي وقت";
+    var acts = document.createElement("div"); acts.className = "game-chat-acts";
+    if(isMe){
+      var bCancel = document.createElement("button"); bCancel.type = "button"; bCancel.className = "btn btn-sm btn-ghost"; bCancel.textContent = "إلغاء الدعوة";
+      bCancel.onclick = function(){ if(ws&&ws.readyState===1) ws.send(JSON.stringify({type:"game",action:"cancel"})); };
+      acts.appendChild(bCancel);
+    } else {
+      var bAcc = document.createElement("button"); bAcc.type = "button"; bAcc.className = "btn btn-sm"; bAcc.style.cssText = "background:var(--ok);color:#fff"; bAcc.textContent = "✅ قبول اللعب";
+      bAcc.onclick = function(){ if(ws&&ws.readyState===1) ws.send(JSON.stringify({type:"game",action:"accept"})); };
+      var bDec = document.createElement("button"); bDec.type = "button"; bDec.className = "btn btn-sm btn-danger"; bDec.textContent = "❌ رفض";
+      bDec.onclick = function(){ if(ws&&ws.readyState===1) ws.send(JSON.stringify({type:"game",action:"decline"})); };
+      acts.appendChild(bAcc); acts.appendChild(bDec);
+    }
+    card.appendChild(title); card.appendChild(sub); card.appendChild(acts);
+    row.appendChild(card); $("msgs").appendChild(row); scrollMsgsBottom();
+    activeInviteRow = row;
+  }
+  function addGameResultCard(kind, titleTxt, subTxt, scores){
+    var row = document.createElement("div"); row.className = "msg-row sys";
+    var card = document.createElement("div");
+    card.className = "game-chat-card " + (kind==="win"?"res-win":kind==="lose"?"res-lose":"res-draw");
+    var t = document.createElement("div"); t.className = "game-chat-title"; t.textContent = titleTxt;
+    var s = document.createElement("div"); s.className = "game-chat-sub"; s.textContent = subTxt;
+    var sc = document.createElement("div");
+    sc.style.cssText = "font-size:12px;font-weight:900;color:var(--text)";
+    sc.textContent = "النتيجة: أنت " + (scores.me||0) + " — " + (scores.peer||0) + " المجهول" + (scores.draws ? (" (تعادل " + scores.draws + ")") : "");
+    card.appendChild(t); card.appendChild(s); card.appendChild(sc);
+    row.appendChild(card); $("msgs").appendChild(row); scrollMsgsBottom();
+  }
+  function updateGameScore(scores){
+    if(!scores) return;
+    $("game-score").textContent = "أنت " + (scores.me||0) + " — " + (scores.peer||0) + " المجهول";
+  }
+  function renderXoBoard(board, winLine, isMyTurn, over){
+    var grid = $("xo-grid"); grid.innerHTML = "";
+    for(var i=0; i<9; i++){
+      (function(idx){
+        var val = board[idx] || "";
+        var btn = document.createElement("button");
+        btn.type = "button";
+        var cls = "xo-cell";
+        if(val === "X") cls += " x";
+        else if(val === "O") cls += " o";
+        if(Array.isArray(winLine) && winLine.indexOf(idx) !== -1) cls += " win";
+        btn.className = cls;
+        btn.textContent = val;
+        btn.disabled = Boolean(over || val || !isMyTurn);
+        btn.onclick = function(){
+          if(ws && ws.readyState === 1 && activeGame === "xo" && !val && isMyTurn){
+            beep(560); vibe(15);
+            ws.send(JSON.stringify({type:"game",action:"move",cell:idx}));
+          }
+        };
+        grid.appendChild(btn);
+      })(i);
+    }
+  }
+  function gameWinChime(){
+    if(!soundOn) return;
+    beep(523); setTimeout(function(){ beep(659); }, 85); setTimeout(function(){ beep(784); }, 170);
+  }
+  function handleGameEvent(d){
+    if(d.event === "invite_sent"){
+      $("game-tray").classList.remove("open");
+      addGameInviteCard(true, d.gameType);
+      return;
+    }
+    if(d.event === "invite_received"){
+      beep(720); setTimeout(function(){ beep(880); }, 95); vibe([30,30,40]);
+      addGameInviteCard(false, d.gameType);
+      return;
+    }
+    if(d.event === "invite_declined"){
+      resolveInviteCard(d.by === "me" ? "تم الرفض / الإلغاء" : "رفض الطرف الآخر الدعوة");
+      toast(d.by === "me" ? "تم إلغاء / رفض دعوة اللعب" : "رفض الطرف الآخر دعوة اللعب");
+      return;
+    }
+    if(d.event === "closed"){
+      resetGameUI();
+      addMsg("sys", d.by === "me" ? "أغلقت نافذة اللعبة" : "أغلق الطرف الآخر نافذة اللعبة");
+      return;
+    }
+    if(d.event === "started"){
+      resolveInviteCard("✅ بدأت اللعبة");
+      activeGame = d.gameType;
+      $("game-tray").classList.remove("open");
+      $("game-dock").classList.add("open");
+      $("game-dock").classList.remove("collapsed");
+      $("btn-game-toggle").textContent = "▾";
+      $("btn-game-rematch").style.display = "none";
+      updateGameScore(d.scores);
+      if(d.gameType === "xo"){
+        myXoSymbol = d.mySymbol || "X";
+        $("game-title").textContent = "❌⭕ إكس أو (أنت " + myXoSymbol + ")";
+        $("game-xo-area").style.display = "flex";
+        $("game-rps-area").style.display = "none";
+        $("game-status").textContent = d.isMyTurn ? ("دورك الآن (" + myXoSymbol + ") ✨") : "دور الطرف الآخر... ⏳";
+        renderXoBoard(d.board || [], null, d.isMyTurn, false);
+      } else if(d.gameType === "rps"){
+        rpsLocked = false;
+        $("game-title").textContent = "✊✋✌️ حجر ورقة مقص";
+        $("game-xo-area").style.display = "none";
+        $("game-rps-area").style.display = "flex";
+        $("rps-me-val").textContent = "❓";
+        $("rps-peer-val").textContent = "❓";
+        $("game-status").textContent = "الجولة " + (d.round||1) + " (الأفضل من 3) — اختر حركتك!";
+        Array.prototype.forEach.call(document.querySelectorAll(".rps-btn"), function(b){ b.classList.remove("picked"); b.disabled = false; });
+      }
+      beep(660); vibe(30); scrollMsgsBottom();
+      return;
+    }
+    if(d.event === "xo_update"){
+      updateGameScore(d.scores);
+      var over = Boolean(d.winner);
+      renderXoBoard(d.board || [], d.winLine, d.isMyTurn, over);
+      if(over){
+        $("btn-game-rematch").textContent = "🔄 جولة جديدة";
+        $("btn-game-rematch").style.display = "inline-flex";
+        if(d.winner === "me"){
+          $("game-status").textContent = "🎉 مبروك! فزت بهذه الجولة!";
+          gameWinChime(); vibe([40,30,60]);
+          addGameResultCard("win", "🏆 فزت في إكس أو (X-O)!", "الجولة " + (d.round||1), d.scores);
+        } else if(d.winner === "peer"){
+          $("game-status").textContent = "💫 فاز الطرف الآخر بهذه الجولة";
+          beep(420); vibe(25);
+          addGameResultCard("lose", "💫 فاز الطرف الآخر في X-O", "الجولة " + (d.round||1), d.scores);
+        } else {
+          $("game-status").textContent = "🤝 تعادل! لا غالب ولا مغلوب";
+          beep(500); vibe(20);
+          addGameResultCard("draw", "🤝 تعادل في إكس أو (X-O)", "الجولة " + (d.round||1), d.scores);
+        }
+      } else {
+        $("game-status").textContent = d.isMyTurn ? ("دورك الآن (" + myXoSymbol + ") ✨") : "دور الطرف الآخر... ⏳";
+      }
+      return;
+    }
+    if(d.event === "rps_waiting"){
+      if(d.pickedBy === "me"){
+        rpsLocked = true;
+        $("rps-me-val").textContent = RPS_EMOJI[d.myPick] || "✅";
+        $("game-status").textContent = "تم تسجيل اختيارك — في انتظار الطرف الآخر... ⏳";
+        Array.prototype.forEach.call(document.querySelectorAll(".rps-btn"), function(b){ b.disabled = true; });
+      } else {
+        $("rps-peer-val").textContent = "✅";
+        if(!rpsLocked) $("game-status").textContent = "الطرف الآخر اختار! دورك الآن ⚡";
+      }
+      return;
+    }
+    if(d.event === "rps_reveal"){
+      updateGameScore(d.scores);
+      $("rps-me-val").textContent = RPS_EMOJI[d.myPick] || "❓";
+      $("rps-peer-val").textContent = RPS_EMOJI[d.peerPick] || "❓";
+      Array.prototype.forEach.call(document.querySelectorAll(".rps-btn"), function(b){ b.disabled = true; });
+      var detail = "أنت " + (RPS_ICONS[d.myPick]||"") + " ضد " + (RPS_ICONS[d.peerPick]||"");
+      if(d.matchWinner){
+        $("btn-game-rematch").textContent = "🔄 مباراة جديدة";
+        $("btn-game-rematch").style.display = "inline-flex";
+        if(d.matchWinner === "me"){
+          $("game-status").textContent = "🏆 بطل المباراة! فزت بالأفضل من 3!";
+          gameWinChime(); vibe([50,40,80]);
+          addGameResultCard("win", "🏆 فزت بمباراة حجر ورقة مقص!", detail, d.scores);
+        } else {
+          $("game-status").textContent = "💫 انتهت المباراة — فاز الطرف الآخر";
+          beep(420); vibe(30);
+          addGameResultCard("lose", "💫 فاز الطرف الآخر بالمباراة!", detail, d.scores);
+        }
+      } else {
+        $("btn-game-rematch").textContent = "➡️ الجولة التالية";
+        $("btn-game-rematch").style.display = "inline-flex";
+        if(d.roundWinner === "me"){
+          $("game-status").textContent = "🎉 فزت بالجولة! (" + detail + ")";
+          gameWinChime(); vibe(40);
+          addGameResultCard("win", "🎉 فزت بالجولة " + (d.round||1) + "!", detail, d.scores);
+        } else if(d.roundWinner === "peer"){
+          $("game-status").textContent = "😅 خسرْت الجولة (" + detail + ")";
+          beep(420); vibe(25);
+          addGameResultCard("lose", "😅 فاز الطرف الآخر بالجولة " + (d.round||1), detail, d.scores);
+        } else {
+          $("game-status").textContent = "🤝 تعادل! (" + detail + ")";
+          beep(500); vibe(20);
+          addGameResultCard("draw", "🤝 تعادل في الجولة " + (d.round||1), detail, d.scores);
+        }
+      }
+    }
+  }
+
   function handleEvent(d){
     if(d.type === "online"){ realOnline = Number(d.count) || 0; renderOnline(); return; }
     if(d.type === "vip_status"){
@@ -717,6 +1018,7 @@ window.onerror = function(msg){
       return;
     }
     if(d.type === "signal"){ handleSignal(d.payload); return; }
+    if(d.type === "game"){ handleGameEvent(d); return; }
     if(d.type === "typing"){ $("ui-typing").textContent = d.isTyping ? "يكتب الآن..." : ""; return; }
     if(d.type === "chat" && d.text){ $("ui-typing").textContent=""; localPairMsgs++; addMsg("peer", d.text, peerTier); peerBeep(); vibe(25); notifyPhone("صدفة - رسالة جديدة", d.text); return; }
   }
@@ -758,7 +1060,7 @@ window.onerror = function(msg){
   }
   function stopToHome(){
     clearTimeout(matchTimer); clearInterval(phraseTimer); clearTimeout(ovTimer); clearInterval(chatTimer); pendingEvents = []; closeP2P(); appState = "idle";
-    $("end-confirm-bar").classList.remove("open"); $("vip-overlay").classList.remove("show"); $("ended-bar").classList.remove("open");
+    $("end-confirm-bar").classList.remove("open"); $("vip-overlay").classList.remove("show"); $("ended-bar").classList.remove("open"); resetGameUI();
     if(ws && ws.readyState === 1) ws.send(JSON.stringify({type:"stop"}));
     showPage("scr-home");
   }
@@ -799,7 +1101,37 @@ window.onerror = function(msg){
     ws.send(JSON.stringify({type:"retry_ban_check"}));
   };
   $("btn-block").onclick = function(){ if(ws&&ws.readyState===1) ws.send(JSON.stringify({type:"block_user"})); toast("تم حظر هذا الشخص ولن يظهر لك مجدداً"); beginSearch(); };
-  $("btn-emoji").onclick = function(){ $("emoji-tray").classList.toggle("open"); };
+  $("btn-emoji").onclick = function(){ $("game-tray").classList.remove("open"); $("emoji-tray").classList.toggle("open"); };
+  $("btn-games").onclick = function(){ $("emoji-tray").classList.remove("open"); $("game-tray").classList.toggle("open"); };
+  Array.prototype.forEach.call(document.querySelectorAll(".game-pick-btn"), function(b){
+    b.onclick = function(){
+      if(appState !== "chatting" || !ws || ws.readyState !== 1) return;
+      var gType = b.getAttribute("data-game");
+      $("game-tray").classList.remove("open");
+      ws.send(JSON.stringify({type:"game",action:"invite",gameType:gType}));
+    };
+  });
+  $("btn-game-toggle").onclick = function(){
+    var dk = $("game-dock");
+    dk.classList.toggle("collapsed");
+    $("btn-game-toggle").textContent = dk.classList.contains("collapsed") ? "▴" : "▾";
+  };
+  $("btn-game-close").onclick = function(){
+    if(ws && ws.readyState === 1) ws.send(JSON.stringify({type:"game",action:"close"}));
+    else resetGameUI();
+  };
+  $("btn-game-rematch").onclick = function(){
+    if(ws && ws.readyState === 1) ws.send(JSON.stringify({type:"game",action:"rematch"}));
+  };
+  Array.prototype.forEach.call(document.querySelectorAll(".rps-btn"), function(b){
+    b.onclick = function(){
+      if(rpsLocked || activeGame !== "rps" || !ws || ws.readyState !== 1) return;
+      var pick = b.getAttribute("data-pick");
+      b.classList.add("picked");
+      beep(560); vibe(18);
+      ws.send(JSON.stringify({type:"game",action:"pick",choice:pick}));
+    };
+  });
   $("btn-activate-vip").onclick = function(){
     var c=$("inp-vip-code").value.trim().toUpperCase();
     if(!c){ toast("اكتب كود التفعيل أولاً"); return; }
