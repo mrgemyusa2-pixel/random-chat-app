@@ -1739,7 +1739,6 @@ window.onerror = function(msg){
   }
   function openDoc(t, b, waText){ $("doc-title").textContent = t; $("doc-body").textContent = b; var w=$("doc-wa-wrap"), a=$("doc-wa-btn"); if(waText){ a.href="https://wa.me/201043259575?text="+encodeURIComponent(waText); w.style.display="block"; } else { w.style.display="none"; } $("doc-modal").classList.add("open"); }
 
-  EMOJIS.forEach(function(em){ var b=document.createElement("button"); b.type="button"; b.className="emo-btn"; b.textContent=em; b.onclick=function(){var i=$("inp-msg");i.value+=em;i.focus();}; $("emoji-tray").appendChild(b); });
   $("btn-me-m").onclick = function(){ myGender="m"; localStorage.setItem("sodfa_my_gender","m"); syncGenderUI(); };
   $("btn-me-f").onclick = function(){ myGender="f"; localStorage.setItem("sodfa_my_gender","f"); syncGenderUI(); };
   Array.prototype.forEach.call(document.querySelectorAll(".nav-item"), function(btn){ btn.onclick = function(){ showPage(btn.getAttribute("data-go")); }; });
