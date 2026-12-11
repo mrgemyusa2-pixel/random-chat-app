@@ -164,6 +164,10 @@ select.inp option{background:#0f172a;color:#fff}
 @keyframes floatUp{0%{transform:translateY(0) scale(.6);opacity:0}25%{opacity:1}100%{transform:translateY(-240px) scale(1.25);opacity:0}}
 @keyframes royalGrad{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
 @keyframes shimmer{100%{transform:translateX(100%)}}
+
+.ban-box{text-align:center;border:1.5px solid rgba(239,68,68,.45);background:linear-gradient(155deg,rgba(239,68,68,.16),rgba(16,19,36,.88))}
+.ban-id-pill{display:inline-block;padding:6px 14px;border-radius:10px;background:rgba(239,68,68,.18);border:1px dashed rgba(248,113,113,.6);color:#fca5a5;font-weight:900;font-size:15px;letter-spacing:1px;user-select:all;margin:8px 0}
+.rep-opt{width:100%;min-height:42px;margin-bottom:8px;justify-content:flex-start;padding:0 14px;font-size:13px}
 </style>
 </head>
 <body>
@@ -237,7 +241,7 @@ select.inp option{background:#0f172a;color:#fff}
             <span style="font-size:14px;font-weight:900">اكسب VIP مجاناً أو اشترك الآن</span>
             <span class="vip-badge">VIP</span>
           </div>
-          <div style="font-size:12px;color:var(--muted)">ادعُ 3 أصدقاء لتربح أسبوع VIP مجاني، أو اختر باقة الهوايات والبلد والجنس.</div>
+          <div style="font-size:12px;color:var(--muted)">ادعُ 5 أصدقاء لتربح 24 ساعة VIP مجاناً، أو اختر باقة الهوايات والبلد والجنس.</div>
         </div>
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 18 9 12 15 6"/></svg>
       </div>
@@ -316,10 +320,10 @@ select.inp option{background:#0f172a;color:#fff}
 
       <div class="card ref-card">
         <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:4px">
-          <span style="font-size:15px;font-weight:900">عرض السفير: VIP مجاني أسبوع!</span>
-          <span class="vip-badge" id="ref-progress">0 / 3</span>
+          <span style="font-size:15px;font-weight:900">عرض السفير: 24 ساعة VIP مجاناً!</span>
+          <span class="vip-badge" id="ref-progress">0 / 5</span>
         </div>
-        <p style="font-size:12px;color:var(--muted);line-height:1.6">شارك كود دعوتك مع أصدقائك؛ أول ما 3 أشخاص يستخدموه هيتفعلك VIP العادي لمدة 7 أيام مجاناً تلقائياً!</p>
+        <p style="font-size:12px;color:var(--muted);line-height:1.6">شارك كود دعوتك مع أصدقائك؛ أول ما 5 أشخاص يستخدموه هيتفعلك VIP العادي لمدة 24 ساعة مجاناً تلقائياً!</p>
         <div class="ref-code-box" id="my-ref-code">جاري التحميل...</div>
         <button class="btn btn-sm btn-ghost" id="btn-share-ref" type="button" style="width:100%;min-height:40px;margin-bottom:10px">مشاركة كود الدعوة</button>
         <div style="display:flex;gap:8px"><input class="inp" id="inp-claim-ref" type="text" placeholder="معاك كود دعوة من صديق؟ اكتبه هنا" style="text-transform:uppercase"/><button class="btn btn-sm" id="btn-claim-ref" type="button" style="min-height:42px;padding:0 14px;background:var(--ok);color:#fff">تأكيد</button></div>
@@ -369,11 +373,33 @@ select.inp option{background:#0f172a;color:#fff}
         <div style="font-size:15px;font-weight:900;margin-bottom:8px">الأسئلة الشائعة</div>
         <div class="faq-item"><button class="faq-q" type="button"><span>هل محادثاتي محفوظة أو مراقبة؟</span><span>+</span></button><div class="faq-a">لا يتم حفظ المحادثات، وبمجرد إغلاق الجلسة تنتهي الرسائل من الذاكرة.</div></div>
         <div class="faq-item"><button class="faq-q" type="button"><span>كيف أفعل عضوية VIP بدون حساب؟</span><span>+</span></button><div class="faq-a">بعد التواصل مع الدعم وإتمام التحويل، تستلم كود تفعيل تدخله في صفحة VIP ويعمل مباشرة على جهازك طوال مدة الاشتراك.</div></div>
-        <div class="faq-item"><button class="faq-q" type="button"><span>كيف أحصل على VIP مجاني؟</span><span>+</span></button><div class="faq-a">من صفحة VIP انسخ كود الدعوة الخاص بك وشاركه؛ عند استخدامه من 3 أصدقاء جدد تربح أسبوع VIP العادي مجاناً.</div></div>
+        <div class="faq-item"><button class="faq-q" type="button"><span>كيف أحصل على VIP مجاني؟</span><span>+</span></button><div class="faq-a">من صفحة VIP انسخ كود الدعوة الخاص بك وشاركه؛ عند استخدامه من 5 أصدقاء جدد تربح 24 ساعة VIP العادي مجاناً.</div></div>
       </div>
       <div class="card" style="display:flex;gap:8px">
         <button class="btn btn-sm btn-ghost" id="btn-open-privacy-doc" type="button" style="flex:1;min-height:40px">سياسة الخصوصية</button>
         <button class="btn btn-sm btn-ghost" id="btn-open-terms-doc" type="button" style="flex:1;min-height:40px">شروط الاستخدام</button>
+      </div>
+    </div>
+  </section>
+
+
+  <section class="scr" id="scr-banned">
+    <div class="scroll-page">
+      <div class="card ban-box">
+        <div style="font-size:44px;margin-bottom:6px">🚫</div>
+        <h2 style="font-size:20px;font-weight:900;color:#f87171;margin-bottom:6px" id="ban-title">تم تقييد الوصول مؤقتاً</h2>
+        <p style="font-size:12.5px;color:var(--muted);line-height:1.6">تم رصد مخالفة لقواعد مجتمع صدفة. نلتزم بحماية جميع المستخدمين من الإساءة.</p>
+        <div class="ban-id-pill" id="ban-id">BAN-000000</div>
+        <div style="font-size:12.5px;color:var(--text);margin-bottom:4px">السبب: <b id="ban-reason">مخالفة معايير المجتمع</b></div>
+        <div style="font-size:13px;font-weight:800;color:#fbbf24" id="ban-rem">جاري الحساب...</div>
+      </div>
+      <div class="card">
+        <div style="font-size:14.5px;font-weight:900;margin-bottom:6px">فك الحظر الفوري (3$ / 150 جنيه)</div>
+        <p style="font-size:12px;color:var(--muted);line-height:1.65;margin-bottom:10px">لإزالة التقييد فوراً: تواصل مع الدعم الفني وأرسل رقم الحظر أعلاه مع إيصال التحويل، وستحصل على كود فك حظر خاص بجهازك.</p>
+        <div style="display:flex;gap:8px">
+          <input class="inp" id="inp-unban-code" type="text" placeholder="مثال: UNBAN-XXXX-XXXX" style="text-transform:uppercase"/>
+          <button class="btn btn-sm btn-gold" id="btn-unban" type="button" style="min-height:42px;padding:0 16px">فك الحظر</button>
+        </div>
       </div>
     </div>
   </section>
@@ -391,7 +417,9 @@ select.inp option{background:#0f172a;color:#fff}
 2. أرسل صورة الإيصال للدعم الفني، وسنرسل لك كود تفعيل خاص بك فوراً تدخله في صفحة VIP.</div>
 
 <div class="toast" id="toast"></div>
+<div class="modal-bg" id="report-modal"><div class="modal"><div class="modal-h"><span>اختر سبب الإبلاغ</span><button class="btn btn-sm btn-ghost" id="btn-rep-cancel" type="button">&#215;</button></div><div class="modal-b"><button class="btn btn-ghost rep-opt" data-rep="ألفاظ مسيئة" type="button">🤬 ألفاظ مسيئة أو سب</button><button class="btn btn-ghost rep-opt" data-rep="إزعاج أو سبام" type="button">📢 إزعاج أو رسائل مكررة</button><button class="btn btn-ghost rep-opt" data-rep="محتوى غير لائق" type="button">⚠️ محتوى غير لائق أو روابط</button></div></div></div>
 <div class="modal-bg" id="doc-modal"><div class="modal"><div class="modal-h"><span id="doc-title"></span><button class="btn btn-sm btn-ghost" id="btn-doc-close" type="button">&#215;</button></div><div class="modal-b" id="doc-body"></div></div></div>
+
 <script>
 window.onerror = function(msg){
   var u = document.getElementById("ui-online");
@@ -413,8 +441,17 @@ window.onerror = function(msg){
   var Cap = window.Capacitor && window.Capacitor.Plugins ? window.Capacitor.Plugins : null;
   var ws = null, pc = null, dc = null, appState = "idle", realOnline = 0;
   var fakeBase = 175 + Math.floor(Math.random() * 45);
-  var searchStartTs = 0, matchTimer = null, phraseTimer = null, typingTimer = null, reconnTimer = null, ovTimer = null, pendingEvents = [];
+  var searchStartTs = 0, matchTimer = null, phraseTimer = null, typingTimer = null, reconnTimer = null, ovTimer = null, banTimer = null, pendingEvents = [];
 
+  function getFP(){
+    try{
+      var s = [screen.width,screen.height,screen.colorDepth,window.devicePixelRatio||1,navigator.language||"",navigator.hardwareConcurrency||0,Intl.DateTimeFormat().resolvedOptions().timeZone||""].join("|");
+      var h = 2166136261;
+      for(var i=0;i<s.length;i++){ h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); }
+      return "fp_" + (h >>> 0).toString(36);
+    }catch(e){ return "fp_0"; }
+  }
+  var fpId = getFP();
   var deviceId = localStorage.getItem("sodfa_dev_id");
   if(!deviceId){ deviceId = "dev_" + Math.random().toString(36).slice(2) + Date.now().toString(36); localStorage.setItem("sodfa_dev_id", deviceId); }
   var vipCode = localStorage.getItem("sodfa_vip_code") || "", myTier = "free", peerTier = "free", myGender = localStorage.getItem("sodfa_my_gender") || "", myRefCode = "";
@@ -457,8 +494,8 @@ window.onerror = function(msg){
   }
 
   function showPage(id){
-    ["scr-home","scr-search","scr-chat","scr-vip","scr-privacy","scr-settings"].forEach(function(s){ $(s).classList.toggle("active", s === id); });
-    var inFlow = (id === "scr-search" || id === "scr-chat");
+    ["scr-home","scr-search","scr-chat","scr-vip","scr-privacy","scr-settings","scr-banned"].forEach(function(s){ $(s).classList.toggle("active", s === id); });
+    var inFlow = (id === "scr-search" || id === "scr-chat" || id === "scr-banned");
     $("bottom-nav").style.display = inFlow ? "none" : "flex";
     $("main-header").style.display = (id === "scr-chat") ? "none" : "flex";
     Array.prototype.forEach.call(document.querySelectorAll(".nav-item"), function(b){ b.classList.toggle("active", b.getAttribute("data-go") === id); });
@@ -503,7 +540,7 @@ window.onerror = function(msg){
       "• ⭐ VIP العادي (2$/شهر): مطابقة بالهوايات + فقاعات ذهبية لامعة + دخول مهيب.\n" +
       "• 💎 VIP Plus (3$/شهر): اختيار دولة الطرف الآخر + فقاعات ماسية متوهجة.\n" +
       "• 👑 VIP Premium (5$/شهر): اختيار جنس الطرف الآخر + فقاعات ملكية متحركة + دخول ملكي.\n\n" +
-      "💡 يمكنك ربح أسبوع VIP مجاناً عبر دعوة 3 أصدقاء من صفحة VIP!"
+      "💡 يمكنك ربح 24 ساعة VIP مجاناً عبر دعوة 5 أصدقاء من صفحة VIP!"
     );
   }
   function showVipEntrance(tier){
@@ -597,7 +634,7 @@ window.onerror = function(msg){
     if(d.type === "vip_status"){
       if(d.active && d.code){
         vipCode = d.code; localStorage.setItem("sodfa_vip_code", vipCode); syncVipUI(d.tier, d.expiresAt);
-        if(d.rewardUnlocked) toast("مبروك! أكملت 3 دعوات وتم تفعيل VIP العادي أسبوع مجاناً 🎉");
+        if(d.rewardUnlocked) toast("مبروك! أكملت 5 دعوات وتم تفعيل VIP العادي 24 ساعة مجاناً 🎉");
         else if($("inp-vip-code").value) toast("تم تفعيل باقة " + TIER_META[d.tier].label + " بنجاح!");
         $("inp-vip-code").value = "";
       } else {
@@ -607,10 +644,33 @@ window.onerror = function(msg){
       }
       return;
     }
-    if(d.type === "ref_info"){ myRefCode = d.refCode || ""; $("my-ref-code").textContent = myRefCode || "غير متاح"; $("ref-progress").textContent = (d.count || 0) + " / 3"; return; }
+    if(d.type === "ref_info"){ myRefCode = d.refCode || ""; $("my-ref-code").textContent = myRefCode || "غير متاح"; $("ref-progress").textContent = (d.count || 0) + " / 5"; return; }
     if(d.type === "ref_claim_result"){ toast(d.msg || ""); if(d.ok) $("inp-claim-ref").value = ""; return; }
     if(d.type === "waiting"){ $("search-conn-badge").textContent = "حالة البحث: في انتظار شريك"; return; }
-    if(d.type === "banned"){ clearInterval(phraseTimer); appState="idle"; closeP2P(); showPage("scr-home"); toast("تم تقييد الوصول مؤقتاً لمخالفة معايير المجتمع"); return; }
+    if(d.type === "banned"){
+      clearInterval(phraseTimer); clearTimeout(matchTimer); clearInterval(banTimer);
+      appState = "banned"; closeP2P();
+      $("ban-id").textContent = d.banId || "BAN-000000";
+      $("ban-reason").textContent = d.reason || "مخالفة معايير المجتمع";
+      var until = Number(d.until || 0);
+      $("ban-title").textContent = (until === -1) ? "تم حظر الجهاز نهائياً" : "تم تقييد الوصول مؤقتاً";
+      function updBanRem(){
+        if(until === -1){ $("ban-rem").textContent = "المدة: حظر دائم"; clearInterval(banTimer); return; }
+        var left = until - Date.now();
+        if(left <= 0){ $("ban-rem").textContent = "انتهى التقييد — أعد الاتصال الآن"; clearInterval(banTimer); return; }
+        var h = Math.floor(left / 3600000), m = Math.floor((left % 3600000) / 60000), s = Math.floor((left % 60000) / 1000);
+        $("ban-rem").textContent = "المتبقي: " + String(h).padStart(2,"0") + ":" + String(m).padStart(2,"0") + ":" + String(s).padStart(2,"0");
+      }
+      updBanRem();
+      if(until !== -1) banTimer = setInterval(updBanRem, 1000);
+      showPage("scr-banned");
+      return;
+    }
+    if(d.type === "unban_result"){
+      toast(d.msg || "");
+      if(d.ok){ clearInterval(banTimer); appState = "idle"; $("inp-unban-code").value = ""; showPage("scr-home"); }
+      return;
+    }
     if(d.type === "matched"){
       var isCaller = d.role ? (d.role === "caller") : Boolean(d.initiator), peerCountry = d.country || "", pTier = d.partnerTier || "free", commonHobbies = d.commonHobbies || [], fb = Boolean(d.fallbackMatch);
       var wait = Math.max(0, MIN_SEARCH_MS - (Date.now() - searchStartTs)); clearTimeout(matchTimer);
@@ -636,7 +696,7 @@ window.onerror = function(msg){
   function connectWS(sendFind){
     if(ws && ws.readyState === 1){ if(sendFind) sendFindPacket(); return; }
     if(ws){ try{ws.close();}catch(e){} }
-    ws = new WebSocket(WS_BASE);
+    ws = new WebSocket(WS_BASE + "&did=" + encodeURIComponent(deviceId) + "&fp=" + encodeURIComponent(fpId));
     ws.onopen = function(){
       clearTimeout(reconnTimer); renderOnline();
       if(vipCode) ws.send(JSON.stringify({type:"auth_vip",code:vipCode,deviceId:deviceId}));
@@ -679,7 +739,21 @@ window.onerror = function(msg){
   $("btn-end").onclick = function(){ $("end-confirm-bar").classList.toggle("open"); };
   $("btn-end-no").onclick = function(){ $("end-confirm-bar").classList.remove("open"); };
   $("btn-end-yes").onclick = stopToHome;
-  $("btn-report").onclick = function(){ if(ws&&ws.readyState===1) ws.send(JSON.stringify({type:"report"})); toast("تم إرسال البلاغ وحماية جلستك"); beginSearch(); };
+  $("btn-report").onclick = function(){ $("report-modal").classList.add("open"); };
+  $("btn-rep-cancel").onclick = function(){ $("report-modal").classList.remove("open"); };
+  Array.prototype.forEach.call(document.querySelectorAll(".rep-opt"), function(b){
+    b.onclick = function(){
+      $("report-modal").classList.remove("open");
+      if(ws&&ws.readyState===1) ws.send(JSON.stringify({type:"report",reason:b.getAttribute("data-rep")||"بلاغ"}));
+      toast("تم إرسال البلاغ وحماية جلستك"); beginSearch();
+    };
+  });
+  $("btn-unban").onclick = function(){
+    var c = $("inp-unban-code").value.trim().toUpperCase();
+    if(!c){ toast("اكتب كود فك الحظر أولاً"); return; }
+    if(!ws||ws.readyState!==1){ connectWS(false); toast("جاري الاتصال بالخادم، حاول بعد لحظة"); return; }
+    ws.send(JSON.stringify({type:"unban_with_code",code:c,deviceId:deviceId}));
+  };
   $("btn-report-gender").onclick = function(){ if(ws&&ws.readyState===1) ws.send(JSON.stringify({type:"report_gender"})); toast("تم تسجيل بلاغ الجنس المخالف"); beginSearch(); };
   $("btn-block").onclick = function(){ if(ws&&ws.readyState===1) ws.send(JSON.stringify({type:"report"})); toast("تم حظر هذا الشخص في جلستك الحالية"); beginSearch(); };
   $("btn-emoji").onclick = function(){ $("emoji-tray").classList.toggle("open"); };
