@@ -380,6 +380,7 @@ select.inp option{background:#0f172a;color:#fff}
         <div style="font-size:15px;font-weight:900;margin-bottom:6px">الدعم والشكاوى والاقتراحات</div>
         <p style="font-size:12px;color:var(--muted);line-height:1.6;margin-bottom:10px">للاشتراكات، الشكاوى، أو الاقتراحات من مصر أو أي دولة، تواصل معنا مباشرة على واتساب: <b dir="ltr" style="color:var(--cyan)">+201043259575</b></p>
         <a class="btn btn-sm btn-wa" href="https://wa.me/201043259575?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D8%AA%D9%88%D8%A7%D8%B5%D9%84%20%D8%A8%D8%AE%D8%B5%D9%88%D8%B5%20%D8%AA%D8%B7%D8%A8%D9%8A%D9%82%20%D8%B5%D8%AF%D9%81%D8%A9%20(%D8%B4%D9%83%D9%88%D9%89%20%2F%20%D8%A7%D9%82%D8%AA%D8%B1%D8%A7%D8%AD):" target="_blank" rel="noopener noreferrer" style="width:100%;min-height:42px;font-size:13.5px">💬 مراسلة الدعم على واتساب</a>
+        <button class="btn btn-sm btn-ghost" id="btn-share-app" type="button" style="width:100%;min-height:42px;margin-top:8px;font-size:13px">📲 مشاركة تطبيق صدفة مع أصدقائك</button>
       </div>
       <div class="card" style="display:flex;gap:8px">
         <button class="btn btn-sm btn-ghost" id="btn-open-privacy-doc" type="button" style="flex:1;min-height:40px">سياسة الخصوصية</button>
@@ -449,7 +450,7 @@ window.onerror = function(msg){
   var Cap = window.Capacitor && window.Capacitor.Plugins ? window.Capacitor.Plugins : null;
   var ws = null, pc = null, dc = null, appState = "idle", realOnline = 0;
   var fakeBase = 175 + Math.floor(Math.random() * 45);
-  var searchStartTs = 0, matchTimer = null, phraseTimer = null, typingTimer = null, reconnTimer = null, ovTimer = null, banTimer = null, pendingEvents = [];
+  var searchStartTs = 0, chatStartTs = 0, matchTimer = null, phraseTimer = null, typingTimer = null, reconnTimer = null, ovTimer = null, banTimer = null, chatTimer = null, pendingEvents = [];
   var BAD_WORDS = ["كسم","شرموط","متناك","خول","عرص","زبي","نيك","قحب","منيوك"];
   var LINK_RE = /(https?:\/\/|www\.|t\.me\/|wa\.me\/|bit\.ly\/)/i;
   var localPairMsgs = 0, localMsgTimes = [], lastLocalMsg = "", localDupCount = 0;
@@ -467,6 +468,7 @@ window.onerror = function(msg){
   if(!deviceId){ deviceId = "dev_" + Math.random().toString(36).slice(2) + Date.now().toString(36); localStorage.setItem("sodfa_dev_id", deviceId); }
   var vipCode = localStorage.getItem("sodfa_vip_code") || "", myTier = "free", peerTier = "free", myGender = localStorage.getItem("sodfa_my_gender") || "", myRefCode = "";
   var soundOn = localStorage.getItem("sodfa_sound") !== "0", vibeOn = localStorage.getItem("sodfa_vibe") !== "0", darkOn = localStorage.getItem("sodfa_dark") !== "0";
+  function peerBeep(){ beep(peerTier==="premium"?880:peerTier==="plus"?740:peerTier==="vip"?680:640); }
 
   function $(id){ return document.getElementById(id); }
   function formatCountry(code){
@@ -529,6 +531,7 @@ window.onerror = function(msg){
     $("conn-dot").classList.remove("off");
   }
   setInterval(function(){ fakeBase = Math.max(145, Math.min(280, fakeBase + Math.floor(Math.random()*9) - 4)); renderOnline(); }, 4500);
+  setInterval(function(){ if(ws && ws.readyState === 1) try{ ws.send(JSON.stringify({type:"ping"})); }catch(e){} }, 25000);
 
   function nowTime(){ var d = new Date(); return String(d.getHours()).padStart(2,"0") + ":" + String(d.getMinutes()).padStart(2,"0"); }
   function addMsg(cls, text, tier){
@@ -579,7 +582,7 @@ window.onerror = function(msg){
   }
   function setChatEndedUI(){
     appState = "ended";
-    clearTimeout(ovTimer); $("vip-overlay").classList.remove("show");
+    clearTimeout(ovTimer); clearInterval(chatTimer); $("vip-overlay").classList.remove("show");
     $("ui-typing").textContent = "";
     $("chat-conn-txt").textContent = "غادر الطرف الآخر";
     $("chat-conn-dot").classList.add("off");
@@ -593,7 +596,7 @@ window.onerror = function(msg){
   function closeP2P(){ if(dc){ try{dc.close();}catch(e){} dc=null; } if(pc){ try{pc.close();}catch(e){} pc=null; } }
   function bindDC(ch){
     ch.onmessage = function(e){
-      try{ var m = JSON.parse(e.data); if(m.type === "chat" && m.text){ $("ui-typing").textContent=""; localPairMsgs++; addMsg("peer", m.text, peerTier); beep(); vibe(25); notifyPhone("صدفة - رسالة جديدة", m.text); } }catch(err){}
+      try{ var m = JSON.parse(e.data); if(m.type === "chat" && m.text){ $("ui-typing").textContent=""; localPairMsgs++; addMsg("peer", m.text, peerTier); peerBeep(); vibe(25); notifyPhone("صدفة - رسالة جديدة", m.text); } }catch(err){}
     };
   }
   function startP2P(initiator){
@@ -623,7 +626,13 @@ window.onerror = function(msg){
     clearInterval(phraseTimer); $("match-flash").classList.add("show"); setTimeout(function(){ $("match-flash").classList.remove("show"); }, 350);
     appState = "chatting"; localPairMsgs = 0; localMsgTimes = []; lastLocalMsg = ""; localDupCount = 0; peerTier = TIER_META[pTier] ? pTier : "free";
     $("end-confirm-bar").classList.remove("open"); $("emoji-tray").classList.remove("open"); $("ended-bar").classList.remove("open");
-    $("form-chat").style.display = "flex"; $("chat-conn-txt").textContent = "متصل الآن"; $("chat-conn-dot").classList.remove("off");
+    $("form-chat").style.display = "flex"; $("chat-conn-txt").textContent = "متصل الآن • 00:00"; $("chat-conn-dot").classList.remove("off");
+    clearInterval(chatTimer); chatStartTs = Date.now();
+    chatTimer = setInterval(function(){
+      if(appState !== "chatting"){ clearInterval(chatTimer); return; }
+      var sec = Math.floor((Date.now() - chatStartTs) / 1000);
+      $("chat-conn-txt").textContent = "متصل الآن • " + String(Math.floor(sec / 60)).padStart(2,"0") + ":" + String(sec % 60).padStart(2,"0");
+    }, 1000);
     $("msgs").innerHTML = ""; $("ui-typing").textContent = ""; $("vip-overlay").classList.remove("show");
     var ptBadge = $("peer-tier-badge");
     if(peerTier !== "free"){ ptBadge.textContent = TIER_META[peerTier].badge; ptBadge.className = "tier-badge " + TIER_META[peerTier].cls; ptBadge.style.display = "inline-flex"; }
@@ -658,9 +667,10 @@ window.onerror = function(msg){
     if(d.type === "ref_info"){ myRefCode = d.refCode || ""; $("my-ref-code").textContent = myRefCode || "غير متاح"; $("ref-progress").textContent = (d.count || 0) + " / 5"; return; }
     if(d.type === "ref_claim_result"){ toast(d.msg || ""); if(d.ok) $("inp-claim-ref").value = ""; return; }
     if(d.type === "sys_warn"){ toast(d.text || ""); return; }
+    if(d.type === "pong") return;
     if(d.type === "waiting"){ $("search-conn-badge").textContent = "حالة البحث: في انتظار شريك"; return; }
     if(d.type === "banned"){
-      clearInterval(phraseTimer); clearTimeout(matchTimer); clearInterval(banTimer);
+      clearInterval(phraseTimer); clearTimeout(matchTimer); clearInterval(banTimer); clearInterval(chatTimer);
       appState = "banned"; closeP2P();
       var bid = d.banId || "BAN-000000"; $("ban-id").textContent = bid; $("btn-wa-unban").href = "https://wa.me/201043259575?text=" + encodeURIComponent("السلام عليكم، أريد فك الحظر عن جهازي في تطبيق صدفة. رقم الحظر: " + bid);
       $("ban-reason").textContent = d.reason || "مخالفة معايير المجتمع";
@@ -699,10 +709,17 @@ window.onerror = function(msg){
     }
     if(d.type === "signal"){ handleSignal(d.payload); return; }
     if(d.type === "typing"){ $("ui-typing").textContent = d.isTyping ? "يكتب الآن..." : ""; return; }
-    if(d.type === "chat" && d.text){ $("ui-typing").textContent=""; addMsg("peer", d.text, peerTier); beep(); vibe(25); notifyPhone("صدفة - رسالة جديدة", d.text); return; }
-    if(d.type === "sys_warn" && d.text) toast(d.text);
+    if(d.type === "chat" && d.text){ $("ui-typing").textContent=""; localPairMsgs++; addMsg("peer", d.text, peerTier); peerBeep(); vibe(25); notifyPhone("صدفة - رسالة جديدة", d.text); return; }
+  }
+  function saveVipFilters(){
+    try{
+      localStorage.setItem("sodfa_hobbies", $("inp-hobbies").value);
+      localStorage.setItem("sodfa_fcountry", $("sel-country").value);
+      localStorage.setItem("sodfa_fgender", $("sel-gender").value);
+    }catch(e){}
   }
   function sendFindPacket(){
+    saveVipFilters();
     var hobbies = $("inp-hobbies").value.split(/[,،\n]+/).map(function(x){return x.trim();}).filter(Boolean);
     ws.send(JSON.stringify({type:"find",myGender:myGender||"any",hobbies:hobbies,filterCountry:$("sel-country").value||"any",filterGender:$("sel-gender").value||"any"}));
   }
@@ -719,7 +736,7 @@ window.onerror = function(msg){
     ws.onmessage = function(ev){ try{ handleEvent(JSON.parse(ev.data)); }catch(e){} };
     ws.onclose = function(){
       closeP2P();
-      if(appState === "searching" || appState === "matched_waiting" || appState === "chatting"){ clearTimeout(matchTimer); clearInterval(phraseTimer); appState="idle"; showPage("scr-home"); toast("انقطع الاتصال بالشبكة، جاري إعادة المحاولة..."); }
+      if(appState === "searching" || appState === "matched_waiting" || appState === "chatting"){ clearTimeout(matchTimer); clearInterval(phraseTimer); clearInterval(chatTimer); appState="idle"; showPage("scr-home"); toast("انقطع الاتصال بالشبكة، جاري إعادة المحاولة..."); }
       clearTimeout(reconnTimer); reconnTimer = setTimeout(function(){ if(navigator.onLine) connectWS(false); }, 3000);
     };
   }
@@ -731,7 +748,7 @@ window.onerror = function(msg){
     appState = "searching"; searchStartTs = Date.now(); $("search-conn-badge").textContent = "حالة البحث: نشط"; showPage("scr-search"); startPhrases(); connectWS(true);
   }
   function stopToHome(){
-    clearTimeout(matchTimer); clearInterval(phraseTimer); clearTimeout(ovTimer); pendingEvents = []; closeP2P(); appState = "idle";
+    clearTimeout(matchTimer); clearInterval(phraseTimer); clearTimeout(ovTimer); clearInterval(chatTimer); pendingEvents = []; closeP2P(); appState = "idle";
     $("end-confirm-bar").classList.remove("open"); $("vip-overlay").classList.remove("show"); $("ended-bar").classList.remove("open");
     if(ws && ws.readyState === 1) ws.send(JSON.stringify({type:"stop"}));
     showPage("scr-home");
@@ -826,6 +843,20 @@ window.onerror = function(msg){
   $("sw-sound").onclick = function(){ soundOn=!soundOn; localStorage.setItem("sodfa_sound",soundOn?"1":"0"); syncSwitches(); };
   $("sw-vibe").onclick = function(){ vibeOn=!vibeOn; localStorage.setItem("sodfa_vibe",vibeOn?"1":"0"); syncSwitches(); if(vibeOn) vibe(30); };
   $("sw-dark").onclick = function(){ darkOn=!darkOn; localStorage.setItem("sodfa_dark",darkOn?"1":"0"); syncSwitches(); };
+  $("inp-hobbies").oninput = saveVipFilters;
+  $("sel-country").onchange = saveVipFilters;
+  $("sel-gender").onchange = saveVipFilters;
+  try{
+    if(localStorage.getItem("sodfa_hobbies")) $("inp-hobbies").value = localStorage.getItem("sodfa_hobbies");
+    if(localStorage.getItem("sodfa_fcountry")) $("sel-country").value = localStorage.getItem("sodfa_fcountry");
+    if(localStorage.getItem("sodfa_fgender")) $("sel-gender").value = localStorage.getItem("sodfa_fgender");
+  }catch(e){}
+  $("btn-share-app").onclick = function(){
+    var txt = "جرب تطبيق صدفة | SODFA للدردشة العشوائية الفورية بدون تسجيل أو حسابات! " + (myRefCode ? ("استخدم كود الدعوة: " + myRefCode) : "");
+    if(navigator.share) navigator.share({title:"تطبيق صدفة | SODFA",text:txt}).catch(function(){});
+    else if(navigator.clipboard) navigator.clipboard.writeText(txt).then(function(){ toast("تم نسخ رسالة المشاركة!"); });
+    else toast(txt);
+  };
   Array.prototype.forEach.call(document.querySelectorAll(".faq-q"), function(q){ q.onclick = function(){ q.parentElement.classList.toggle("open"); }; });
   $("btn-open-privacy-doc").onclick = function(){ openDoc("سياسة الخصوصية","لا يتطلب تطبيق صدفة إنشاء حساب أو إدخال بيانات شخصية، ولا يقوم بتخزين نصوص المحادثات. تُعالج بيانات الاتصال المؤقتة لحماية الخدمة ومنع الإساءة فقط."); };
   $("btn-open-terms-doc").onclick = function(){ openDoc("شروط الاستخدام","باستخدامك لتطبيق صدفة تقر بأن عمرك 18 عاماً فأكثر، وتلتزم بالاحترام العام وعدم إرسال محتوى مسيء أو روابط خارجية."); };
