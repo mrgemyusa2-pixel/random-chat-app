@@ -516,8 +516,8 @@ select.inp option{background:#0f172a;color:#fff}
     </div>
 
     <div class="game-tray" id="game-tray">
-      <button class="game-pick-btn" data-game="xo" type="button"><span class="game-pick-ic">❌⭕</span><span><span class="game-pick-t">إكس أو (X-O)</span><span class="game-pick-s">تحدي الذكاء السريع</span></span></button>
-       <button class="game-pick-btn" data-game="rps" type="button"><span class="game-pick-ic">✊✋✌️</span><span><span class="game-pick-t">حجر ورقة مقص</span><span class="game-pick-s">الأفضل من 3 جولات</span></span></button>
+       <button class="game-pick-btn" data-game="xo" type="button"><span class="game-pick-ic">❌⭕</span><span><span class="game-pick-t">إكس أو (X-O)</span><span class="game-pick-s">تحدي الذكاء السريع</span></span></button>
+      <button class="game-pick-btn" data-game="rps" type="button"><span class="game-pick-ic">✊✋✌️</span><span><span class="game-pick-t">حجر ورقة مقص</span><span class="game-pick-s">الأفضل من 3 جولات</span></span></button>
     </div>
 
     <div class="game-dock" id="game-dock">
@@ -725,6 +725,63 @@ select.inp option{background:#0f172a;color:#fff}
 <div class="modal-bg" id="doc-modal"><div class="modal"><div class="modal-h"><span id="doc-title"></span><button class="btn btn-sm btn-ghost" id="btn-doc-close" type="button">&#215;</button></div><div class="modal-b" id="doc-body"></div><div id="doc-wa-wrap" style="display:none;padding:0 16px 16px"><a class="btn btn-sm btn-wa" id="doc-wa-btn" href="https://wa.me/201043259575" target="_blank" rel="noopener noreferrer" style="width:100%;min-height:44px;font-size:14px">💬 تواصل واتساب الآن</a></div></div></div>
 <div class="modal-bg" id="game-summary-modal"><div class="modal gsum-box"><div class="gsum-ico" id="gsum-ico">🏆</div><div class="gsum-title" id="gsum-title">النتيجة النهائية</div><div class="gsum-sub" id="gsum-sub"></div><div class="gsum-grid"><div class="gsum-stat win"><b id="gsum-me">0</b><span>فوزك</span></div><div class="gsum-stat"><b id="gsum-draw">0</b><span>تعادل</span></div><div class="gsum-stat lose"><b id="gsum-peer">0</b><span>المجهول</span></div></div><button class="btn btn-mega" id="btn-gsum-ok" type="button" style="min-height:44px;font-size:14.5px">متابعة الدردشة 💬</button></div></div>
 <div class="modal-bg" id="img-viewer-modal"><div class="modal" style="background:rgba(6,7,13,.96)"><div class="modal-h"><span>عرض الصورة</span><button class="btn btn-sm btn-ghost" id="btn-imgv-close" type="button">&#215;</button></div><div class="modal-b" style="padding:12px"><img id="img-viewer-el" class="img-modal-img" alt="صورة"/></div></div></div>
+
+<div class="call-overlay" id="call-overlay">
+  <div class="call-ov-top">
+    <button class="ic-btn" id="btn-call-min" type="button" style="background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.2);color:#fff" title="تصغير">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+    </button>
+    <span style="font-size:12px;font-weight:800;opacity:.85">مكالمة صوتية مشفرة</span>
+    <span style="width:38px"></span>
+  </div>
+  <div class="call-ov-center">
+    <div class="call-av-wrap">
+      <div class="call-ring-anim" id="call-ring-anim1"></div>
+      <div class="call-ring-anim2" id="call-ring-anim2"></div>
+      <div class="call-av-circle">
+        <svg width="42" height="42" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+      </div>
+    </div>
+    <div class="call-ov-name" id="call-ov-name">شخص مجهول</div>
+    <div class="call-ov-status" id="call-ov-status">جاري الاتصال...</div>
+    <div class="call-eq" id="call-eq"><span></span><span></span><span></span><span></span><span></span></div>
+  </div>
+  <div class="call-ov-acts" id="call-acts-ringing" style="display:none">
+    <button class="call-ctl end" id="btn-call-rej" type="button">
+      <span class="call-ctl-ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.68 13.31a16 16 0 0 0 3.41 2.6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.42 19.42 0 0 1-3.33-2.67m-2.67-3.34a19.79 19.79 0 0 1-3.07-8.63A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91"/><line x1="23" y1="1" x2="1" y2="23"/></svg></span>
+      <span>رفض</span>
+    </button>
+    <button class="call-ctl acc" id="btn-call-acc" type="button">
+      <span class="call-ctl-ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg></span>
+      <span>رد</span>
+    </button>
+  </div>
+  <div class="call-ov-acts" id="call-acts-active" style="display:none">
+    <button class="call-ctl" id="btn-call-mute" type="button">
+      <span class="call-ctl-ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/></svg></span>
+      <span id="call-mute-lbl">كتم</span>
+    </button>
+    <button class="call-ctl" id="btn-call-end" type="button" style="color:#fff">
+      <span class="call-ctl-ic" style="background:linear-gradient(135deg,#dc2626,#ef4444);border-color:transparent;width:68px;height:68px;box-shadow:0 8px 24px rgba(239,68,68,.45)"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.68 13.31a16 16 0 0 0 3.41 2.6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.42 19.42 0 0 1-3.33-2.67m-2.67-3.34a19.79 19.79 0 0 1-3.07-8.63A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91"/><line x1="23" y1="1" x2="1" y2="23"/></svg></span>
+      <span>إنهاء</span>
+    </button>
+    <button class="call-ctl" id="btn-call-spk" type="button">
+      <span class="call-ctl-ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg></span>
+      <span id="call-spk-lbl">سماعة الهاتف</span>
+    </button>
+  </div>
+</div>
+
+<div class="modal-bg" id="confirm-modal">
+  <div class="modal" style="max-width:360px">
+    <div class="modal-h"><span id="confirm-title">تأكيد الإجراء</span></div>
+    <div class="modal-b" id="confirm-msg" style="padding:16px 18px 8px"></div>
+    <div style="display:flex;gap:8px;padding:12px 16px 16px">
+      <button class="btn btn-sm btn-ghost" id="btn-confirm-no" type="button" style="flex:1;min-height:42px">إلغاء</button>
+      <button class="btn btn-sm btn-danger" id="btn-confirm-yes" type="button" style="flex:1;min-height:42px">تأكيد</button>
+    </div>
+  </div>
+</div>
 
 <script>
 window.onerror = function(msg){
@@ -1971,63 +2028,5 @@ window.onerror = function(msg){
   initNative(); syncSwitches(); syncGenderUI(); syncVipUI("free", 0); renderOnline(); connectWS(false);
 })();
 </script>
-
-<div class="call-overlay" id="call-overlay">
-  <div class="call-ov-top">
-    <button class="ic-btn" id="btn-call-min" type="button" style="background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.2);color:#fff" title="تصغير">
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
-    </button>
-    <span style="font-size:12px;font-weight:800;opacity:.85">مكالمة صوتية مشفرة</span>
-    <span style="width:38px"></span>
-  </div>
-  <div class="call-ov-center">
-    <div class="call-av-wrap">
-      <div class="call-ring-anim" id="call-ring-anim1"></div>
-      <div class="call-ring-anim2" id="call-ring-anim2"></div>
-      <div class="call-av-circle">
-        <svg width="42" height="42" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
-      </div>
-    </div>
-    <div class="call-ov-name" id="call-ov-name">شخص مجهول</div>
-    <div class="call-ov-status" id="call-ov-status">جاري الاتصال...</div>
-    <div class="call-eq" id="call-eq"><span></span><span></span><span></span><span></span><span></span></div>
-  </div>
-  <div class="call-ov-acts" id="call-acts-ringing" style="display:none">
-    <button class="call-ctl end" id="btn-call-rej" type="button">
-      <span class="call-ctl-ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.68 13.31a16 16 0 0 0 3.41 2.6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.42 19.42 0 0 1-3.33-2.67m-2.67-3.34a19.79 19.79 0 0 1-3.07-8.63A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91"/><line x1="23" y1="1" x2="1" y2="23"/></svg></span>
-      <span>رفض</span>
-    </button>
-    <button class="call-ctl acc" id="btn-call-acc" type="button">
-      <span class="call-ctl-ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg></span>
-      <span>رد</span>
-    </button>
-  </div>
-  <div class="call-ov-acts" id="call-acts-active" style="display:none">
-    <button class="call-ctl" id="btn-call-mute" type="button">
-      <span class="call-ctl-ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/></svg></span>
-      <span id="call-mute-lbl">كتم</span>
-    </button>
-    <button class="call-ctl" id="btn-call-end" type="button" style="color:#fff">
-      <span class="call-ctl-ic" style="background:linear-gradient(135deg,#dc2626,#ef4444);border-color:transparent;width:68px;height:68px;box-shadow:0 8px 24px rgba(239,68,68,.45)"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.68 13.31a16 16 0 0 0 3.41 2.6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.42 19.42 0 0 1-3.33-2.67m-2.67-3.34a19.79 19.79 0 0 1-3.07-8.63A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91"/><line x1="23" y1="1" x2="1" y2="23"/></svg></span>
-      <span>إنهاء</span>
-    </button>
-    <button class="call-ctl" id="btn-call-spk" type="button">
-      <span class="call-ctl-ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg></span>
-      <span id="call-spk-lbl">سماعة الهاتف</span>
-    </button>
-  </div>
-</div>
-
-<div class="modal-bg" id="confirm-modal">
-  <div class="modal" style="max-width:360px">
-    <div class="modal-h"><span id="confirm-title">تأكيد الإجراء</span></div>
-    <div class="modal-b" id="confirm-msg" style="padding:16px 18px 8px"></div>
-    <div style="display:flex;gap:8px;padding:12px 16px 16px">
-      <button class="btn btn-sm btn-ghost" id="btn-confirm-no" type="button" style="flex:1;min-height:42px">إلغاء</button>
-      <button class="btn btn-sm btn-danger" id="btn-confirm-yes" type="button" style="flex:1;min-height:42px">تأكيد</button>
-    </div>
-  </div>
-</div>
-
 </body>
 </html>
