@@ -515,6 +515,11 @@
     </nav>
   </div>
 
+  <!-- عدل نص بيانات التحويل والدعم هنا بأمان (مسموح بالأسطر الجديدة) -->
+  <div id="payment-info-text" style="display:none">للاشتراك وتفعيل الباقة فوراً:
+1. قم بتحويل قيمة الباقة على الحساب البنكي أو إنستاباي المعتمد.
+2. أرسل صورة الإيصال للدعم الفني، وسنرسل لك كود تفعيل خاص بك فوراً تدخله في صفحة VIP.</div>
+
   <div class="toast" id="toast"></div>
 
   <div class="modal-bg" id="doc-modal">
@@ -530,9 +535,6 @@
   <script>
   (function(){
     var WS_BASE = "wss://random-chat.mrgemyusa2.workers.dev/?ak=sodfa_app_2026_cf_shield";
-    // ضع هنا بيانات التحويل البنكي ورابط التواصل للدعم الخاص بك
-    var SUPPORT_PAYMENT_INFO = "للاشتراك وتفعيل الباقة فوراً:\n1. قم بتحويل قيمة الباقة على الحساب البنكي / إنستاباي المعتمد.\n2. أرسل صورة الإيصال للدعم الفني، وسنرسل لك كود تفعيل خاص بك فوراً تدخله في صفحة VIP.";
-
     var MIN_SEARCH_MS = 5000;
     var SEARCH_PHRASES = [
       "نبحث لك عن صدفة جديدة...",
@@ -881,6 +883,4 @@
       }
       if(d.type === "waiting"){
         $("search-conn-badge").textContent = "حالة البحث: في انتظار شريك";
-        return;
-      }
-      if(d
+   
