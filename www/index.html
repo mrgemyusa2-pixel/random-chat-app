@@ -169,6 +169,22 @@ select.inp option{background:#0f172a;color:#fff}
 .ban-id-pill{display:inline-block;padding:6px 14px;border-radius:10px;background:rgba(239,68,68,.18);border:1px dashed rgba(248,113,113,.6);color:#fca5a5;font-weight:900;font-size:15px;letter-spacing:1px;user-select:all;margin:8px 0}
 .rep-opt{width:100%;min-height:42px;margin-bottom:8px;justify-content:flex-start;padding:0 14px;font-size:13px}
 .btn-wa{background:linear-gradient(135deg,#16a34a,#22c55e);color:#fff;text-decoration:none}
+
+.mode-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.btn-vid{width:100%;min-height:54px;font-size:15.5px;color:#fff;background:linear-gradient(135deg,#0ea5e9,#6366f1,#ec4899);box-shadow:0 8px 24px rgba(14,165,233,.32)}
+.vcheck-box{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:20px;text-align:center;gap:14px}
+.vcheck-frame{width:230px;height:290px;border-radius:26px;overflow:hidden;border:2.5px solid var(--cyan);background:#000;position:relative;box-shadow:0 0 32px rgba(56,189,248,.28)}
+.vcheck-frame video{width:100%;height:100%;object-fit:cover;transform:scaleX(-1)}
+.vcheck-pill{font-size:12.5px;font-weight:800;padding:7px 16px;border-radius:999px;background:rgba(245,158,11,.16);color:#fbbf24;border:1px solid rgba(245,158,11,.4)}
+.vcheck-pill.ok{background:rgba(16,185,129,.18);color:#34d399;border-color:rgba(16,185,129,.45)}
+.vid-stage{flex:1;position:relative;background:#030408;overflow:hidden;display:flex;align-items:center;justify-content:center}
+.vid-remote{width:100%;height:100%;object-fit:cover;background:#050711}
+.vid-wait{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;color:var(--muted);font-size:13px;pointer-events:none}
+.vid-local-wrap{position:absolute;bottom:14px;left:14px;width:106px;height:146px;border-radius:16px;overflow:hidden;border:2px solid rgba(255,255,255,.35);background:#000;box-shadow:0 8px 24px rgba(0,0,0,.6);z-index:10}
+.vid-local-wrap video{width:100%;height:100%;object-fit:cover;transform:scaleX(-1)}
+.vid-ctrls{display:flex;align-items:center;justify-content:space-around;gap:8px;padding:12px 14px;background:var(--glass-strong);border-top:1px solid var(--border);flex-shrink:0}
+.vctl{width:46px;height:46px;border-radius:50%;border:1px solid var(--border);background:var(--surface);color:#fff;font-size:18px;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.vctl.off{background:rgba(239,68,68,.28);border-color:rgba(239,68,68,.6);color:#fca5a5}
 </style>
 </head>
 <body>
@@ -192,7 +208,10 @@ select.inp option{background:#0f172a;color:#fff}
           <button class="g-pill" id="btn-me-m" type="button">👨 شاب</button>
           <button class="g-pill" id="btn-me-f" type="button">👩 فتاة</button>
         </div>
-        <button class="btn btn-mega" id="btn-start" type="button"><span>ابدأ صدفتك</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg></button>
+        <div class="mode-grid">
+          <button class="btn btn-mega" id="btn-start" type="button" style="font-size:15.5px"><span>💬 دردشة نصية</span></button>
+          <button class="btn btn-vid" id="btn-start-video" type="button"><span>📹 فيديو مباشر</span></button>
+        </div>
       </div>
 
       <div class="card" id="vip-controls-card" style="display:none;border-color:rgba(245,158,11,.4)">
@@ -301,6 +320,54 @@ select.inp option{background:#0f172a;color:#fff}
     <div class="ended-bar" id="ended-bar">
       <button class="btn btn-mega" id="btn-find-next" type="button" style="flex:1;min-height:46px;font-size:15px">🔍 البحث عن شخص آخر</button>
       <button class="btn btn-sm btn-ghost" id="btn-ended-home" type="button" style="min-height:46px;padding:0 16px">الرئيسية</button>
+    </div>
+  </section>
+
+  
+  <section class="scr" id="scr-vcheck">
+    <div class="vcheck-box">
+      <h2 style="font-size:20px;font-weight:900">التحقق من الكاميرا قبل البحث</h2>
+      <p style="font-size:12.5px;color:var(--muted);max-width:300px;line-height:1.6">يجب أن تكون ظاهراً بوضوح في الكاميرا لبدء البحث عن مكالمة فيديو.</p>
+      <div class="vcheck-frame"><video id="vid-check-preview" autoplay playsinline muted></video></div>
+      <div class="vcheck-pill" id="vcheck-status">جاري تشغيل الكاميرا...</div>
+      <button class="btn btn-sm btn-ghost" id="btn-vcheck-cancel" type="button" style="min-height:42px;padding:0 24px">إلغاء</button>
+    </div>
+  </section>
+
+  <section class="scr" id="scr-video">
+    <div class="chat-top">
+      <div class="peer-meta">
+        <div class="peer-av">📹</div>
+        <div style="min-width:0">
+          <div class="peer-name"><span>شخص مجهول</span><span class="tier-badge" id="vpeer-tier-badge" style="display:none"></span><span class="peer-country" id="vpeer-country" style="display:none"></span></div>
+          <div class="peer-sub"><span class="dot" id="vid-conn-dot" style="width:6px;height:6px"></span><span id="vid-conn-txt">جاري ربط الفيديو...</span></div>
+        </div>
+      </div>
+      <div class="chat-btns">
+        <button class="btn btn-sm btn-ghost" id="btn-v-rep-gender" type="button" style="display:none">جنس مخالف</button>
+        <button class="btn btn-sm btn-ghost" id="btn-v-report" type="button">إبلاغ</button>
+        <button class="btn btn-sm btn-ghost" id="btn-v-block" type="button">حظر</button>
+      </div>
+    </div>
+    <div class="end-confirm" id="vid-end-confirm">
+      <span>هل تريد إنهاء مكالمة الفيديو؟</span>
+      <div style="display:flex;gap:6px"><button class="btn btn-sm btn-danger" id="btn-vend-yes" type="button">تأكيد الإنهاء</button><button class="btn btn-sm btn-ghost" id="btn-vend-no" type="button">تراجع</button></div>
+    </div>
+    <div class="vid-stage">
+      <video class="vid-remote" id="vid-remote" autoplay playsinline></video>
+      <div class="vid-wait" id="vid-wait-msg">⏳ جاري توصيل الصوت والصورة...</div>
+      <div class="vid-local-wrap"><video id="vid-local" autoplay playsinline muted></video></div>
+    </div>
+    <div class="vid-ctrls" id="vid-ctrls">
+      <button class="vctl" id="btn-v-mic" type="button" title="كتم الميكروفون">🎙️</button>
+      <button class="vctl" id="btn-v-cam" type="button" title="إيقاف الكاميرا">📷</button>
+      <button class="vctl" id="btn-v-flip" type="button" title="تبديل الكاميرا">🔄</button>
+      <button class="btn btn-sm btn-warn" id="btn-v-skip" type="button" style="height:44px;padding:0 16px">تخطي ⏭</button>
+      <button class="btn btn-sm btn-danger" id="btn-v-end" type="button" style="height:44px;padding:0 14px">إنهاء</button>
+    </div>
+    <div class="ended-bar" id="vid-ended-bar">
+      <button class="btn btn-vid" id="btn-v-next" type="button" style="flex:1;min-height:46px;font-size:15px">📹 البحث عن مكالمة أخرى</button>
+      <button class="btn btn-sm btn-ghost" id="btn-v-home" type="button" style="min-height:46px;padding:0 16px">الرئيسية</button>
     </div>
   </section>
 
@@ -448,7 +515,8 @@ window.onerror = function(msg){
   };
 
   var Cap = window.Capacitor && window.Capacitor.Plugins ? window.Capacitor.Plugins : null;
-  var ws = null, pc = null, dc = null, appState = "idle", realOnline = 0;
+  var ws = null, pc = null, dc = null, appState = "idle", chatMode = "text", realOnline = 0;
+  var localStream = null, micMuted = false, camOff = false, facingMode = "user", vcheckTimer = null;
   var fakeBase = 175 + Math.floor(Math.random() * 45);
   var searchStartTs = 0, chatStartTs = 0, matchTimer = null, phraseTimer = null, typingTimer = null, reconnTimer = null, ovTimer = null, banTimer = null, chatTimer = null, pendingEvents = [];
   var BAD_WORDS = ["كسم","شرموط","متناك","خول","عرص","زبي","نيك","قحب","منيوك"];
@@ -507,10 +575,10 @@ window.onerror = function(msg){
   }
 
   function showPage(id){
-    ["scr-home","scr-search","scr-chat","scr-vip","scr-privacy","scr-settings","scr-banned"].forEach(function(s){ $(s).classList.toggle("active", s === id); });
-    var inFlow = (id === "scr-search" || id === "scr-chat" || id === "scr-banned");
+    ["scr-home","scr-search","scr-chat","scr-vcheck","scr-video","scr-vip","scr-privacy","scr-settings","scr-banned"].forEach(function(s){ $(s).classList.toggle("active", s === id); });
+    var inFlow = (id === "scr-search" || id === "scr-chat" || id === "scr-vcheck" || id === "scr-video" || id === "scr-banned");
     $("bottom-nav").style.display = inFlow ? "none" : "flex";
-    $("main-header").style.display = (id === "scr-chat") ? "none" : "flex";
+    $("main-header").style.display = (id === "scr-chat" || id === "scr-video") ? "none" : "flex";
     Array.prototype.forEach.call(document.querySelectorAll(".nav-item"), function(b){ b.classList.toggle("active", b.getAttribute("data-go") === id); });
   }
   function toast(msg){ var el = $("toast"); el.textContent = msg; el.style.display = "block"; clearTimeout(el._t); el._t = setTimeout(function(){ el.style.display = "none"; }, 3400); }
@@ -583,6 +651,17 @@ window.onerror = function(msg){
   function setChatEndedUI(){
     appState = "ended";
     clearTimeout(ovTimer); clearInterval(chatTimer); $("vip-overlay").classList.remove("show");
+    if(chatMode === "video"){
+      $("vid-conn-txt").textContent = "غادر الطرف الآخر";
+      $("vid-conn-dot").classList.add("off");
+      $("vid-end-confirm").classList.remove("open");
+      $("vid-ctrls").style.display = "none";
+      $("vid-ended-bar").classList.add("open");
+      $("vid-remote").srcObject = null;
+      $("vid-wait-msg").textContent = "غادر الشخص المجهول المكالمة";
+      $("vid-wait-msg").style.display = "flex";
+      return;
+    }
     $("ui-typing").textContent = "";
     $("chat-conn-txt").textContent = "غادر الطرف الآخر";
     $("chat-conn-dot").classList.add("off");
@@ -599,11 +678,36 @@ window.onerror = function(msg){
       try{ var m = JSON.parse(e.data); if(m.type === "chat" && m.text){ $("ui-typing").textContent=""; localPairMsgs++; addMsg("peer", m.text, peerTier); peerBeep(); vibe(25); notifyPhone("صدفة - رسالة جديدة", m.text); } }catch(err){}
     };
   }
+  function stopLocalMedia(){
+    clearInterval(vcheckTimer);
+    if(localStream){ try{ localStream.getTracks().forEach(function(t){ t.stop(); }); }catch(e){} localStream = null; }
+    if($("vid-check-preview")) $("vid-check-preview").srcObject = null;
+    if($("vid-local")) $("vid-local").srcObject = null;
+    if($("vid-remote")) $("vid-remote").srcObject = null;
+  }
   function startP2P(initiator){
     closeP2P();
     try{
       pc = new RTCPeerConnection({iceServers:[{urls:"stun:stun.l.google.com:19302"},{urls:"stun:stun.cloudflare.com:3478"}]});
       pc.onicecandidate = function(e){ if(e.candidate && ws && ws.readyState === 1) ws.send(JSON.stringify({type:"signal",payload:{candidate:e.candidate}})); };
+      if(chatMode === "video" && localStream){
+        localStream.getTracks().forEach(function(tr){ pc.addTrack(tr, localStream); });
+        pc.ontrack = function(e){
+          var vr = $("vid-remote");
+          if(!vr) return;
+          var st = (e.streams && e.streams[0]) ? e.streams[0] : (vr.srcObject instanceof MediaStream ? vr.srcObject : new MediaStream());
+          if(!(e.streams && e.streams[0]) && e.track) st.addTrack(e.track);
+          if(vr.srcObject !== st) vr.srcObject = st;
+          vr.play().catch(function(){});
+          $("vid-wait-msg").style.display = "none";
+        };
+        pc.oniceconnectionstatechange = function(){
+          if(pc && pc.iceConnectionState === "failed" && appState === "chatting" && chatMode === "video"){
+            $("vid-wait-msg").textContent = "تعذر ربط الفيديو بسبب الشبكة — اضغط تخطي";
+            $("vid-wait-msg").style.display = "flex";
+          }
+        };
+      }
       if(initiator){
         dc = pc.createDataChannel("chat"); bindDC(dc);
         pc.createOffer().then(function(o){return pc.setLocalDescription(o);}).then(function(){ if(ws && ws.readyState===1) ws.send(JSON.stringify({type:"signal",payload:{sdp:pc.localDescription}})); }).catch(function(){});
@@ -625,6 +729,30 @@ window.onerror = function(msg){
   function activateChat(isCaller, peerCountry, pTier, commonHobbies, fallbackMatch){
     clearInterval(phraseTimer); $("match-flash").classList.add("show"); setTimeout(function(){ $("match-flash").classList.remove("show"); }, 350);
     appState = "chatting"; localPairMsgs = 0; localMsgTimes = []; lastLocalMsg = ""; localDupCount = 0; peerTier = TIER_META[pTier] ? pTier : "free";
+    if(chatMode === "video"){
+      $("vid-end-confirm").classList.remove("open"); $("vid-ended-bar").classList.remove("open");
+      $("vid-ctrls").style.display = "flex"; $("vid-conn-txt").textContent = "متصل الآن • 00:00"; $("vid-conn-dot").classList.remove("off");
+      $("vid-wait-msg").textContent = "⏳ جاري توصيل الصوت والصورة..."; $("vid-wait-msg").style.display = "flex";
+      $("vid-remote").srcObject = null; $("vid-local").srcObject = localStream;
+      clearInterval(chatTimer); chatStartTs = Date.now();
+      chatTimer = setInterval(function(){
+        if(appState !== "chatting"){ clearInterval(chatTimer); return; }
+        var sec = Math.floor((Date.now() - chatStartTs) / 1000);
+        $("vid-conn-txt").textContent = "متصل الآن • " + String(Math.floor(sec / 60)).padStart(2,"0") + ":" + String(sec % 60).padStart(2,"0");
+      }, 1000);
+      var vpt = $("vpeer-tier-badge");
+      if(peerTier !== "free"){ vpt.textContent = TIER_META[peerTier].badge; vpt.className = "tier-badge " + TIER_META[peerTier].cls; vpt.style.display = "inline-flex"; } else vpt.style.display = "none";
+      $("btn-v-rep-gender").style.display = (myTier === "premium") ? "inline-flex" : "none";
+      var vc = formatCountry(peerCountry), vb = $("vpeer-country");
+      if(vc){ vb.textContent = vc; vb.style.display = "inline-flex"; } else { vb.textContent = ""; vb.style.display = "none"; }
+      showPage("scr-video");
+      if(fallbackMatch) toast("لم يتوفر شخص مطابق لفلترك، تم توصيلك عشوائياً");
+      if(peerTier !== "free") vipChime(peerTier); else beep();
+      vibe(45); notifyPhone("صدفة", "تم توصيلك بمكالمة فيديو!");
+      startP2P(isCaller);
+      var qv = pendingEvents.slice(); pendingEvents = []; qv.forEach(handleEvent);
+      return;
+    }
     $("end-confirm-bar").classList.remove("open"); $("emoji-tray").classList.remove("open"); $("ended-bar").classList.remove("open");
     $("form-chat").style.display = "flex"; $("chat-conn-txt").textContent = "متصل الآن • 00:00"; $("chat-conn-dot").classList.remove("off");
     clearInterval(chatTimer); chatStartTs = Date.now();
@@ -671,7 +799,7 @@ window.onerror = function(msg){
     if(d.type === "waiting"){ $("search-conn-badge").textContent = "حالة البحث: في انتظار شريك"; return; }
     if(d.type === "banned"){
       clearInterval(phraseTimer); clearTimeout(matchTimer); clearInterval(banTimer); clearInterval(chatTimer);
-      appState = "banned"; closeP2P();
+      appState = "banned"; closeP2P(); stopLocalMedia();
       var bid = d.banId || "BAN-000000"; $("ban-id").textContent = bid; $("btn-wa-unban").href = "https://wa.me/201043259575?text=" + encodeURIComponent("السلام عليكم، أريد فك الحظر عن جهازي في تطبيق صدفة. رقم الحظر: " + bid);
       $("ban-reason").textContent = d.reason || "مخالفة معايير المجتمع";
       var until = Number(d.until || 0);
@@ -721,7 +849,7 @@ window.onerror = function(msg){
   function sendFindPacket(){
     saveVipFilters();
     var hobbies = $("inp-hobbies").value.split(/[,،\n]+/).map(function(x){return x.trim();}).filter(Boolean);
-    ws.send(JSON.stringify({type:"find",myGender:myGender||"any",hobbies:hobbies,filterCountry:$("sel-country").value||"any",filterGender:$("sel-gender").value||"any"}));
+    ws.send(JSON.stringify({type:"find",mode:chatMode,myGender:myGender||"any",hobbies:hobbies,filterCountry:$("sel-country").value||"any",filterGender:$("sel-gender").value||"any"}));
   }
   function connectWS(sendFind){
     if(ws && ws.readyState === 1){ if(sendFind) sendFindPacket(); return; }
@@ -748,10 +876,70 @@ window.onerror = function(msg){
     appState = "searching"; searchStartTs = Date.now(); $("search-conn-badge").textContent = "حالة البحث: نشط"; showPage("scr-search"); startPhrases(); connectWS(true);
   }
   function stopToHome(){
-    clearTimeout(matchTimer); clearInterval(phraseTimer); clearTimeout(ovTimer); clearInterval(chatTimer); pendingEvents = []; closeP2P(); appState = "idle";
-    $("end-confirm-bar").classList.remove("open"); $("vip-overlay").classList.remove("show"); $("ended-bar").classList.remove("open");
+    clearTimeout(matchTimer); clearInterval(phraseTimer); clearTimeout(ovTimer); clearInterval(chatTimer); pendingEvents = []; closeP2P(); stopLocalMedia(); appState = "idle";
+    $("end-confirm-bar").classList.remove("open"); $("vid-end-confirm").classList.remove("open"); $("vip-overlay").classList.remove("show"); $("ended-bar").classList.remove("open"); $("vid-ended-bar").classList.remove("open");
     if(ws && ws.readyState === 1) ws.send(JSON.stringify({type:"stop"}));
     showPage("scr-home");
+  }
+  function startVideoFlow(){
+    if(!navigator.onLine){ toast("لا يوجد اتصال بالإنترنت حالياً"); return; }
+    if(!myGender){ toast("اختر أولاً: شاب أم فتاة"); return; }
+    if(!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia){ toast("جهازك لا يدعم الكاميرا داخل التطبيق"); return; }
+    chatMode = "video"; micMuted = false; camOff = false;
+    $("btn-v-mic").classList.remove("off"); $("btn-v-cam").classList.remove("off");
+    if(appState === "idle") try{ history.pushState({active:true},""); }catch(e){}
+    if((appState === "chatting" || appState === "searching" || appState === "matched_waiting") && ws && ws.readyState === 1){
+      try{ ws.send(JSON.stringify({type:"stop"})); }catch(e){}
+    }
+    clearTimeout(matchTimer); clearInterval(chatTimer); closeP2P();
+    appState = "vcheck"; showPage("scr-vcheck");
+    $("vid-check-preview").style.transform = (facingMode === "user") ? "scaleX(-1)" : "none";
+    $("vid-local").style.transform = (facingMode === "user") ? "scaleX(-1)" : "none";
+    var st = $("vcheck-status"); st.className = "vcheck-pill"; st.textContent = "جاري تشغيل الكاميرا...";
+    var getCam = localStream ? Promise.resolve(localStream) : navigator.mediaDevices.getUserMedia({video:{facingMode:facingMode,width:{ideal:640},height:{ideal:480}},audio:true});
+    getCam.then(function(stream){
+      if(appState !== "vcheck"){ stream.getTracks().forEach(function(t){t.stop();}); return; }
+      localStream = stream;
+      localStream.getAudioTracks().forEach(function(t){ t.enabled = true; });
+      localStream.getVideoTracks().forEach(function(t){ t.enabled = true; });
+      var pv = $("vid-check-preview"); pv.srcObject = localStream;
+      var cvs = document.createElement("canvas"); cvs.width = 120; cvs.height = 90;
+      var ctx = cvs.getContext("2d");
+      var fd = ("FaceDetector" in window) ? new window.FaceDetector({fastMode:true,maxDetectedFaces:1}) : null;
+      var passCount = 0;
+      clearInterval(vcheckTimer);
+      vcheckTimer = setInterval(function(){
+        if(appState !== "vcheck" || !pv.videoWidth) return;
+        ctx.drawImage(pv, 0, 0, 120, 90);
+        var d = ctx.getImageData(0, 0, 120, 90).data;
+        var sum = 0, sq = 0, n = d.length / 4;
+        for(var i=0;i<d.length;i+=4){
+          var lum = 0.299*d[i] + 0.587*d[i+1] + 0.114*d[i+2];
+          sum += lum; sq += lum*lum;
+        }
+        var mean = sum / n;
+        var std = Math.sqrt(Math.max(0, (sq / n) - mean*mean));
+        if(mean < 25 || mean > 245){ passCount = 0; st.className="vcheck-pill"; st.textContent="الكاميرا مغطاة أو الإضاءة ضعيفة جداً"; return; }
+        if(std < 16){ passCount = 0; st.className="vcheck-pill"; st.textContent="وجّه الكاميرا نحوك بوضوح لبدء البحث"; return; }
+        function onDetected(ok){
+          if(appState !== "vcheck") return;
+          if(!ok){ passCount = 0; st.className="vcheck-pill"; st.textContent="أظهر وجهك أمام الكاميرا لبدء البحث"; return; }
+          passCount++;
+          if(passCount >= 2){
+            clearInterval(vcheckTimer);
+            st.className = "vcheck-pill ok"; st.textContent = "تم التحقق من ظهورك ✓ جاري البحث...";
+            setTimeout(function(){ if(appState === "vcheck") beginSearch(); }, 450);
+          } else {
+            st.className = "vcheck-pill ok"; st.textContent = "ثبت الكاميرا لحظة...";
+          }
+        }
+        if(fd){ fd.detect(cvs).then(function(faces){ onDetected(faces && faces.length > 0); }).catch(function(){ onDetected(true); }); }
+        else { onDetected(true); }
+      }, 380);
+    }).catch(function(){
+      toast("يرجى السماح بصلاحية الكاميرا والميكروفون أولاً");
+      stopToHome();
+    });
   }
   function openDoc(t, b, waText){ $("doc-title").textContent = t; $("doc-body").textContent = b; var w=$("doc-wa-wrap"), a=$("doc-wa-btn"); if(waText){ a.href="https://wa.me/201043259575?text="+encodeURIComponent(waText); w.style.display="block"; } else { w.style.display="none"; } $("doc-modal").classList.add("open"); }
 
@@ -759,7 +947,45 @@ window.onerror = function(msg){
   $("btn-me-m").onclick = function(){ myGender="m"; localStorage.setItem("sodfa_my_gender","m"); syncGenderUI(); };
   $("btn-me-f").onclick = function(){ myGender="f"; localStorage.setItem("sodfa_my_gender","f"); syncGenderUI(); };
   Array.prototype.forEach.call(document.querySelectorAll(".nav-item"), function(btn){ btn.onclick = function(){ showPage(btn.getAttribute("data-go")); }; });
-  $("btn-start").onclick = beginSearch;
+  $("btn-start").onclick = function(){ chatMode="text"; stopLocalMedia(); beginSearch(); };
+  $("btn-start-video").onclick = startVideoFlow;
+  $("btn-vcheck-cancel").onclick = stopToHome;
+  $("btn-v-skip").onclick = function(){ vibe(20); startVideoFlow(); };
+  $("btn-v-next").onclick = function(){ vibe(20); startVideoFlow(); };
+  $("btn-v-home").onclick = stopToHome;
+  $("btn-v-end").onclick = function(){ $("vid-end-confirm").classList.toggle("open"); };
+  $("btn-vend-no").onclick = function(){ $("vid-end-confirm").classList.remove("open"); };
+  $("btn-vend-yes").onclick = stopToHome;
+  $("btn-v-report").onclick = function(){ $("report-modal").classList.add("open"); };
+  $("btn-v-block").onclick = function(){ if(ws&&ws.readyState===1) ws.send(JSON.stringify({type:"block_user"})); toast("تم حظر هذا الشخص ولن يظهر لك مجدداً"); startVideoFlow(); };
+  $("btn-v-rep-gender").onclick = function(){ if(ws&&ws.readyState===1) ws.send(JSON.stringify({type:"report_gender"})); toast("تم تسجيل بلاغ الجنس المخالف"); startVideoFlow(); };
+  $("btn-v-mic").onclick = function(){
+    micMuted = !micMuted;
+    if(localStream) localStream.getAudioTracks().forEach(function(t){ t.enabled = !micMuted; });
+    $("btn-v-mic").classList.toggle("off", micMuted);
+  };
+  $("btn-v-cam").onclick = function(){
+    camOff = !camOff;
+    if(localStream) localStream.getVideoTracks().forEach(function(t){ t.enabled = !camOff; });
+    $("btn-v-cam").classList.toggle("off", camOff);
+  };
+  $("btn-v-flip").onclick = function(){
+    facingMode = (facingMode === "user") ? "environment" : "user";
+    if(!navigator.mediaDevices || !localStream) return;
+    navigator.mediaDevices.getUserMedia({video:{facingMode:facingMode,width:{ideal:640},height:{ideal:480}},audio:false}).then(function(ns){
+      var newTrack = ns.getVideoTracks()[0];
+      var oldTrack = localStream.getVideoTracks()[0];
+      if(oldTrack){ localStream.removeTrack(oldTrack); oldTrack.stop(); }
+      localStream.addTrack(newTrack);
+      newTrack.enabled = !camOff;
+      if(pc){
+        var sender = pc.getSenders().find(function(s){ return s.track && s.track.kind === "video"; });
+        if(sender) sender.replaceTrack(newTrack);
+      }
+      $("vid-local").style.transform = (facingMode === "user") ? "scaleX(-1)" : "none";
+      $("vid-local").srcObject = localStream;
+    }).catch(function(){ toast("تعذر تبديل الكاميرا"); });
+  };
   $("home-vip-card").onclick = function(){ showPage("scr-vip"); };
   $("btn-cancel-search").onclick = stopToHome;
   $("btn-vip-ov-ok").onclick = function(){ clearTimeout(ovTimer); $("vip-overlay").classList.remove("show"); };
@@ -775,7 +1001,7 @@ window.onerror = function(msg){
     b.onclick = function(){
       $("report-modal").classList.remove("open");
       if(ws&&ws.readyState===1) ws.send(JSON.stringify({type:"report",reason:b.getAttribute("data-rep")||"بلاغ",msgCount:localPairMsgs}));
-      toast("تم إرسال البلاغ وحماية جلستك"); beginSearch();
+      toast("تم إرسال البلاغ وحماية جلستك"); if(chatMode==="video") startVideoFlow(); else beginSearch();
     };
   });
   $("btn-unban").onclick = function(){
@@ -799,7 +1025,7 @@ window.onerror = function(msg){
   };
   $("btn-share-ref").onclick = function(){
     if(!myRefCode){ toast("جاري تجهيز كود الدعوة..."); return; }
-    var msg="جرب تطبيق صدفة للدردشة العشوائية بدون تسجيل! استخدم كود الدعوة الخاص بي في صفحة VIP: "+myRefCode;
+    var msg="حمل تطبيق صدفة للدردشة العشوائية بدون تسجيل: https://sodfachat.blogspot.com/ \nاستخدم كود الدعوة الخاص بي في صفحة VIP: "+myRefCode;
     if(navigator.share) navigator.share({title:"تطبيق صدفة | SODFA",text:msg}).catch(function(){});
     else if(navigator.clipboard) navigator.clipboard.writeText(msg).then(function(){toast("تم نسخ رسالة الدعوة وكودك: "+myRefCode);});
     else toast("كود دعوتك: "+myRefCode);
@@ -852,7 +1078,7 @@ window.onerror = function(msg){
     if(localStorage.getItem("sodfa_fgender")) $("sel-gender").value = localStorage.getItem("sodfa_fgender");
   }catch(e){}
   $("btn-share-app").onclick = function(){
-    var txt = "جرب تطبيق صدفة | SODFA للدردشة العشوائية الفورية بدون تسجيل أو حسابات! " + (myRefCode ? ("استخدم كود الدعوة: " + myRefCode) : "");
+    var txt = "حمل تطبيق صدفة | SODFA للدردشة العشوائية الفورية بدون تسجيل: https://sodfachat.blogspot.com/ " + (myRefCode ? ("\nكود الدعوة: " + myRefCode) : "");
     if(navigator.share) navigator.share({title:"تطبيق صدفة | SODFA",text:txt}).catch(function(){});
     else if(navigator.clipboard) navigator.clipboard.writeText(txt).then(function(){ toast("تم نسخ رسالة المشاركة!"); });
     else toast(txt);
