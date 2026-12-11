@@ -278,6 +278,81 @@ select.inp option{background:#0f172a;color:#fff}
 .call-bar.ring{background:linear-gradient(135deg,rgba(236,72,153,.24),rgba(124,58,237,.26));border-bottom-color:rgba(244,114,182,.55)}
 .img-modal-img{max-width:100%;max-height:76dvh;border-radius:14px;object-fit:contain;margin:0 auto;display:block}
 
+
+/* === UPGRADED WORLD-CLASS UI === */
+.chat-top{padding:10px 12px;gap:8px;position:relative;z-index:25}
+.peer-meta{flex:1;min-width:0}
+.peer-name{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.chat-ic-acts{display:flex;align-items:center;gap:6px;flex-shrink:0}
+.ic-btn{width:38px;height:38px;border-radius:12px;border:1px solid var(--border);background:var(--surface);color:var(--text);display:inline-flex;align-items:center;justify-content:center;cursor:pointer;transition:transform .12s,background .15s,border-color .15s;padding:0;flex-shrink:0}
+.ic-btn:active{transform:scale(0.93)}
+.ic-btn.gold{background:linear-gradient(135deg,rgba(245,158,11,.22),rgba(236,72,153,.20));border-color:rgba(251,191,36,.5);color:#fbbf24}
+.ic-btn.call-ready{background:linear-gradient(135deg,rgba(16,185,129,.22),rgba(56,189,248,.18));border-color:rgba(16,185,129,.55);color:#34d399}
+.ic-btn.active{background:rgba(56,189,248,.22);border-color:var(--cyan);color:var(--cyan)}
+.chat-menu-pop{position:absolute;top:calc(100% + 6px);left:12px;width:215px;background:var(--glass-strong);backdrop-filter:blur(18px);border:1px solid var(--border);border-radius:16px;padding:6px;box-shadow:0 14px 36px rgba(0,0,0,.48);display:none;flex-direction:column;gap:4px;z-index:60;animation:vipDrop .18s ease-out}
+.chat-menu-pop.open{display:flex}
+.menu-item{display:flex;align-items:center;gap:10px;width:100%;padding:10px 12px;border-radius:11px;border:none;background:transparent;color:var(--text);font-family:inherit;font-size:13px;font-weight:700;cursor:pointer;text-align:start}
+.menu-item:active{background:var(--surface)}
+.menu-item.warn{color:#fbbf24}
+.menu-item.danger{color:#f87171}
+.game-tray{position:relative;border-top:none;border-bottom:1px solid var(--border);z-index:20}
+.vip-unlock-tray{position:relative;border-top:none;border-bottom:1px solid var(--border);z-index:20}
+.attach-tray{display:none;gap:8px;padding:9px 12px;background:var(--glass-strong);border-top:1px solid var(--border);flex-shrink:0;animation:fadeUp .15s ease-out}
+.attach-tray.open{display:flex}
+.attach-pill{flex:1;display:flex;align-items:center;justify-content:center;gap:8px;height:42px;border-radius:13px;background:var(--surface);border:1px solid var(--border);color:var(--text);font-family:inherit;font-size:13px;font-weight:800;cursor:pointer}
+.attach-pill:active{transform:scale(0.97)}
+.composer{gap:7px;padding:9px 10px}
+.composer input{flex:1;min-width:0}
+.btn-send-pro{height:44px;padding:0 14px;border-radius:13px;border:none;background:linear-gradient(135deg,var(--blue),var(--purple));color:#fff;font-family:inherit;font-size:13.5px;font-weight:800;display:inline-flex;align-items:center;gap:6px;cursor:pointer;flex-shrink:0}
+.btn-send-pro:active{transform:scale(0.96)}
+
+/* Compact Dazzling Unlock Card */
+.vip-unlock-card{width:100%;max-width:340px;padding:10px 14px;border-radius:14px;text-align:start;display:flex;align-items:center;gap:10px;animation:vipDrop .35s ease-out;position:relative;overflow:hidden}
+.vip-u-ic{width:34px;height:34px;border-radius:10px;background:rgba(255,255,255,.14);display:flex;align-items:center;justify-content:center;flex-shrink:0;color:#fff}
+.vip-u-txt{min-width:0;flex:1}
+.vip-u-txt .vip-enter-title{font-size:12.5px;margin-bottom:2px}
+.vip-u-txt .vip-enter-sub{font-size:11px;line-height:1.4;opacity:.9}
+.vip-unlock-card.t-lock{background:rgba(148,163,184,.12);border:1px solid rgba(148,163,184,.3)}
+
+/* World-Class Quoted Reply */
+.msg-quote{background:linear-gradient(135deg,rgba(15,23,42,.36),rgba(30,41,59,.24));border-inline-start:3.5px solid var(--cyan);border-right:none;border-radius:10px;padding:6px 10px;margin-bottom:7px;font-size:12px;cursor:pointer;text-align:start;backdrop-filter:blur(6px)}
+.msg.me .msg-quote{background:rgba(0,0,0,.24);border-inline-start-color:#fff}
+.msg-quote-who{font-size:11px;font-weight:900;color:var(--cyan);margin-bottom:2px;display:flex;align-items:center;gap:4px}
+.msg.me .msg-quote-who{color:#e0f2fe}
+.msg-quote-txt{opacity:.9;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:225px;display:block;font-size:11.5px}
+.msg-rep-btn{background:rgba(255,255,255,.08);border:none;color:inherit;opacity:.75;width:24px;height:24px;border-radius:8px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;padding:0}
+.msg-rep-btn:active{opacity:1;transform:scale(0.92)}
+.reply-bar{border-inline-start:3.5px solid var(--cyan);border-right:none;background:linear-gradient(90deg,rgba(56,189,248,.10),var(--glass-strong))}
+
+/* World-Class Call Overlay & Mini Pill */
+.call-mini-pill{display:none;align-items:center;justify-content:space-between;gap:8px;padding:8px 12px;background:linear-gradient(135deg,rgba(16,185,129,.22),rgba(37,99,235,.22));border-bottom:1px solid rgba(16,185,129,.45);flex-shrink:0;z-index:18;cursor:pointer}
+.call-mini-pill.open{display:flex}
+.call-overlay{position:fixed;inset:0;z-index:1100;background:radial-gradient(circle at 50% 25%,rgba(37,99,235,.32),rgba(124,58,237,.22) 45%,#06070d 88%);backdrop-filter:blur(22px);display:none;flex-direction:column;align-items:center;justify-content:space-between;padding:28px 20px 36px;color:#fff;animation:vipOv .25s ease-out}
+.call-overlay.open{display:flex}
+.call-ov-top{width:100%;display:flex;align-items:center;justify-content:space-between}
+.call-ov-center{display:flex;flex-direction:column;align-items:center;text-align:center;gap:14px}
+.call-av-wrap{position:relative;width:116px;height:116px;display:flex;align-items:center;justify-content:center}
+.call-ring-anim{position:absolute;inset:-10px;border-radius:50%;border:2px solid rgba(56,189,248,.45);animation:pulse 1.5s infinite}
+.call-ring-anim2{position:absolute;inset:-24px;border-radius:50%;border:1.5px solid rgba(16,185,129,.3);animation:pulse 1.5s .5s infinite}
+.call-av-circle{width:104px;height:104px;border-radius:50%;background:linear-gradient(135deg,#2563eb,#7c3aed,#ec4899);display:flex;align-items:center;justify-content:center;box-shadow:0 12px 36px rgba(124,58,237,.45);position:relative;z-index:2}
+.call-ov-name{font-size:22px;font-weight:900}
+.call-ov-status{font-size:14px;color:#cbd5e1;font-weight:700;padding:5px 14px;border-radius:999px;background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.14)}
+.call-eq{display:none;align-items:center;gap:4px;height:22px}
+.call-eq.active{display:flex}
+.call-eq span{width:4px;height:8px;border-radius:4px;background:#34d399;animation:eqBar .8s ease-in-out infinite}
+.call-eq span:nth-child(2){animation-delay:.15s;height:16px}
+.call-eq span:nth-child(3){animation-delay:.3s;height:22px}
+.call-eq span:nth-child(4){animation-delay:.45s;height:14px}
+.call-eq span:nth-child(5){animation-delay:.6s;height:10px}
+@keyframes eqBar{0%,100%{transform:scaleY(.45)}50%{transform:scaleY(1)}}
+.call-ov-acts{display:flex;align-items:center;justify-content:center;gap:22px;width:100%}
+.call-ctl{display:flex;flex-direction:column;align-items:center;gap:7px;background:none;border:none;color:#e2e8f0;font-family:inherit;font-size:12px;font-weight:700;cursor:pointer}
+.call-ctl-ic{width:60px;height:60px;border-radius:50%;background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.18);display:flex;align-items:center;justify-content:center;transition:transform .12s,background .15s}
+.call-ctl:active .call-ctl-ic{transform:scale(0.92)}
+.call-ctl.on .call-ctl-ic{background:#38bdf8;color:#06070d;border-color:transparent}
+.call-ctl.acc .call-ctl-ic{background:linear-gradient(135deg,#059669,#10b981);color:#fff;border-color:transparent;width:68px;height:68px;box-shadow:0 8px 24px rgba(16,185,129,.45)}
+.call-ctl.end .call-ctl-ic{background:linear-gradient(135deg,#dc2626,#ef4444);color:#fff;border-color:transparent;width:68px;height:68px;box-shadow:0 8px 24px rgba(239,68,68,.45)}
+
 </style>
 </head>
 <body>
@@ -376,44 +451,85 @@ select.inp option{background:#0f172a;color:#fff}
         <div class="vip-crest" id="vip-ov-ico">👑</div>
         <div id="vip-ov-title" style="font-size:20px;font-weight:900;margin-bottom:6px"></div>
         <div id="vip-ov-sub" style="font-size:13px;color:var(--muted);line-height:1.55;margin-bottom:14px"></div>
-        <button class="btn btn-sm btn-gold" id="btn-vip-ov-ok" type="button" style="width:100%;min-height:40px;font-size:13.5px">متابعة الدردشة ⚡</button>
+        <button class="btn btn-sm btn-gold" id="btn-vip-ov-ok" type="button" style="width:100%;min-height:40px;font-size:13.5px">متابعة الدردشة</button>
       </div>
     </div>
+
     <div class="chat-top">
       <div class="peer-meta">
-        <div class="peer-av"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></div>
+        <div class="peer-av"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></div>
         <div style="min-width:0">
           <div class="peer-name"><span>شخص مجهول</span><span class="tier-badge" id="peer-tier-badge" style="display:none"></span><span class="peer-country" id="peer-country" style="display:none"></span></div>
           <div class="peer-sub"><span class="dot" id="chat-conn-dot" style="width:6px;height:6px"></span><span id="chat-conn-txt">متصل الآن</span></div>
         </div>
       </div>
-      <div class="chat-btns">
-        <button class="btn btn-sm btn-ghost" id="btn-report-gender" type="button" style="display:none">جنس مخالف</button>
-        <button class="btn btn-sm btn-ghost" id="btn-report" type="button">إبلاغ</button>
-        <button class="btn btn-sm btn-ghost" id="btn-block" type="button">حظر</button>
-        <button class="btn btn-sm btn-warn" id="btn-skip" type="button">تخطي</button>
-        <button class="btn btn-sm btn-danger" id="btn-end" type="button">إنهاء</button>
+      <div class="chat-ic-acts">
+        <button class="ic-btn call-ready" id="btn-call-top" type="button" style="display:none" title="مكالمة صوتية">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+        </button>
+        <button class="ic-btn" id="btn-games" type="button" title="ألعاب تفاعلية">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="6" y1="12" x2="10" y2="12"/><line x1="8" y1="10" x2="8" y2="14"/><line x1="15" y1="13" x2="15.01" y2="13"/><line x1="18" y1="11" x2="18.01" y2="11"/><rect x="2" y="6" width="20" height="12" rx="4"/></svg>
+        </button>
+        <button class="ic-btn gold" id="btn-vip-unlock" type="button" style="display:none" title="التحكم بمزايا الجلسة">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+        </button>
+        <button class="ic-btn" id="btn-chat-menu" type="button" title="خيارات المحادثة">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="5" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="12" cy="19" r="1"/></svg>
+        </button>
+      </div>
+      <div class="chat-menu-pop" id="chat-menu-pop">
+        <button class="menu-item warn" id="btn-skip" type="button">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 4 15 12 5 20 5 4"/><line x1="19" y1="5" x2="19" y2="19"/></svg>
+          <span>تخطي لشخص آخر</span>
+        </button>
+        <button class="menu-item danger" id="btn-end" type="button">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+          <span>إنهاء المحادثة</span>
+        </button>
+        <button class="menu-item" id="btn-report-gender" type="button" style="display:none">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+          <span>بلاغ جنس مخالف</span>
+        </button>
+        <button class="menu-item" id="btn-report" type="button">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><line x1="4" y1="22" x2="4" y2="15"/></svg>
+          <span>إبلاغ عن مخالفة</span>
+        </button>
+        <button class="menu-item danger" id="btn-block" type="button">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="4.93" y1="4.93" x2="19.07" y2="19.07"/></svg>
+          <span>حظر هذا الشخص</span>
+        </button>
       </div>
     </div>
-    <div class="end-confirm" id="end-confirm-bar">
-      <span>هل تريد إنهاء المحادثة؟</span>
-      <div style="display:flex;gap:6px"><button class="btn btn-sm btn-danger" id="btn-end-yes" type="button">تأكيد الإنهاء</button><button class="btn btn-sm btn-ghost" id="btn-end-no" type="button">تراجع</button></div>
+
+    <div class="call-mini-pill" id="call-mini-pill">
+      <div style="display:flex;align-items:center;gap:8px">
+        <span class="dot"></span>
+        <span style="font-size:12.5px;font-weight:900" id="call-mini-txt">مكالمة جارية • 00:00</span>
+      </div>
+      <div style="display:flex;gap:6px">
+        <button class="btn btn-sm btn-ghost" id="btn-call-mini-exp" type="button" style="height:30px;padding:0 10px;font-size:11.5px">فتح</button>
+        <button class="btn btn-sm btn-danger" id="btn-call-mini-end" type="button" style="height:30px;padding:0 10px;font-size:11.5px">إنهاء</button>
+      </div>
     </div>
-    <div class="call-bar ring" id="call-ring-bar">
-      <span style="font-size:12.5px;font-weight:900">📞 مكالمة صوتية واردة...</span>
-      <div style="display:flex;gap:6px"><button class="btn btn-sm" id="btn-call-acc" type="button" style="background:var(--ok);color:#fff">✅ رد</button><button class="btn btn-sm btn-danger" id="btn-call-rej" type="button">❌ رفض</button></div>
+
+    <div class="vip-unlock-tray" id="vip-unlock-tray">
+      <button class="vip-u-btn" id="btn-u-img" data-feat="img" type="button"><span>فتح / إغلاق إرسال الصور</span><span class="vip-u-pill" id="pill-u-img">VIP+</span></button>
+      <button class="vip-u-btn" id="btn-u-voice" data-feat="voice" type="button"><span>فتح / إغلاق التسجيلات الصوتية</span><span class="vip-u-pill" id="pill-u-voice">Plus+</span></button>
+      <button class="vip-u-btn" id="btn-u-call" data-feat="call" type="button"><span>فتح / إغلاق المكالمة الصوتية</span><span class="vip-u-pill" id="pill-u-call">Premium</span></button>
     </div>
-    <div class="call-bar" id="call-bar">
-      <span style="font-size:12.5px;font-weight:900" id="call-status-txt">🎙️ جاري الاتصال...</span>
-      <div style="display:flex;gap:6px"><button class="btn btn-sm btn-ghost" id="btn-call-mute" type="button">🎙️ كتم</button><button class="btn btn-sm btn-danger" id="btn-call-end" type="button">📵 إنهاء</button></div>
+
+    <div class="game-tray" id="game-tray">
+       <button class="game-pick-btn" data-game="xo" type="button"><span class="game-pick-ic">❌⭕</span><span><span class="game-pick-t">إكس أو (X-O)</span><span class="game-pick-s">تحدي الذكاء السريع</span></span></button>
+      <button class="game-pick-btn" data-game="rps" type="button"><span class="game-pick-ic">✊✋✌️</span><span><span class="game-pick-t">حجر ورقة مقص</span><span class="game-pick-s">الأفضل من 3 جولات</span></span></button>
     </div>
+
     <div class="game-dock" id="game-dock">
       <div class="game-head">
-        <div class="game-title" id="game-title">🎮 اللعبة</div>
+        <div class="game-title" id="game-title">اللعبة</div>
         <span class="game-score-pill" id="game-score">أنت 0 — 0 المجهول</span>
         <div class="game-head-btns">
           <button class="game-ic-btn" id="btn-game-toggle" type="button" title="تصغير/توسيع">▾</button>
-          <button class="btn-game-end" id="btn-game-close" type="button">🏁 إنهاء وعرض النتائج</button>
+          <button class="btn-game-end" id="btn-game-close" type="button">إنهاء وعرض النتائج</button>
         </div>
       </div>
       <div class="game-body">
@@ -439,40 +555,49 @@ select.inp option{background:#0f172a;color:#fff}
         </div>
       </div>
     </div>
+
     <div class="msgs" id="msgs"></div>
     <div class="typing-bar" id="ui-typing"></div>
-    <div class="emoji-tray" id="emoji-tray"></div>
-    <div class="game-tray" id="game-tray">
-      <button class="game-pick-btn" data-game="xo" type="button"><span class="game-pick-ic">❌⭕</span><span><span class="game-pick-t">إكس أو (X-O)</span><span class="game-pick-s">تحدي الذكاء السريع</span></span></button>
-      <button class="game-pick-btn" data-game="rps" type="button"><span class="game-pick-ic">✊✋✌️</span><span><span class="game-pick-t">حجر ورقة مقص</span><span class="game-pick-s">الأفضل من 3 جولات</span></span></button>
+
+    <div class="attach-tray" id="attach-tray">
+      <button class="attach-pill" id="btn-img" type="button" style="display:none">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+        <span>إرسال صورة</span>
+      </button>
+      <button class="attach-pill" id="btn-mic" type="button" style="display:none">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/><line x1="8" y1="23" x2="16" y2="23"/></svg>
+        <span>رسالة صوتية</span>
+      </button>
     </div>
-    <div class="vip-unlock-tray" id="vip-unlock-tray">
-      <button class="vip-u-btn" id="btn-u-img" data-feat="img" type="button"><span>🖼️ فتح إرسال واستقبال الصور</span><span class="vip-u-pill" id="pill-u-img">VIP+</span></button>
-      <button class="vip-u-btn" id="btn-u-voice" data-feat="voice" type="button"><span>🎤 فتح التسجيلات الصوتية</span><span class="vip-u-pill" id="pill-u-voice">Plus+</span></button>
-      <button class="vip-u-btn" id="btn-u-call" data-feat="call" type="button"><span>📞 فتح المكالمة الصوتية</span><span class="vip-u-pill" id="pill-u-call">Premium</span></button>
-    </div>
+
     <div class="reply-bar" id="reply-bar">
       <div class="reply-bar-info"><div class="reply-bar-who" id="reply-bar-who"></div><div class="reply-bar-txt" id="reply-bar-txt"></div></div>
-      <button class="btn btn-sm btn-ghost" id="btn-reply-cancel" type="button">&#215;</button>
+      <button class="ic-btn" id="btn-reply-cancel" type="button" style="width:30px;height:30px;border-radius:9px">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
     </div>
+
     <div class="rec-bar" id="rec-bar">
       <span style="font-size:13px;font-weight:900"><span class="rec-dot"></span>جاري التسجيل... <span id="rec-time">00:00</span></span>
-      <div style="display:flex;gap:6px"><button class="btn btn-sm btn-ghost" id="btn-rec-cancel" type="button">إلغاء</button><button class="btn btn-sm" id="btn-rec-send" type="button" style="background:var(--ok);color:#fff">إرسال ⬆️</button></div>
+      <div style="display:flex;gap:6px"><button class="btn btn-sm btn-ghost" id="btn-rec-cancel" type="button">إلغاء</button><button class="btn btn-sm" id="btn-rec-send" type="button" style="background:var(--ok);color:#fff">إرسال</button></div>
     </div>
+
     <input type="file" id="inp-img-file" accept="image/*" style="display:none"/>
     <audio id="remote-audio" autoplay playsinline></audio>
+
     <form class="composer" id="form-chat">
-      <button class="btn btn-sm btn-gold" id="btn-vip-unlock" type="button" style="display:none;height:44px;width:40px;padding:0;font-size:17px" title="مزايا VIP">⭐</button>
-      <button class="btn btn-sm btn-ghost" id="btn-img" type="button" style="display:none;height:44px;width:40px;padding:0;font-size:17px" title="إرسال صورة">🖼️</button>
-      <button class="btn btn-sm btn-ghost" id="btn-mic" type="button" style="display:none;height:44px;width:40px;padding:0;font-size:17px" title="تسجيل صوتي">🎤</button>
-      <button class="btn btn-sm btn-ghost" id="btn-call" type="button" style="display:none;height:44px;width:40px;padding:0;font-size:17px" title="مكالمة صوتية">📞</button>
-      <button class="btn btn-sm btn-ghost" id="btn-games" type="button" style="height:44px;width:40px;padding:0;font-size:17px" title="ألعاب">🎮</button>
-      <button class="btn btn-sm btn-ghost" id="btn-emoji" type="button" style="height:44px;width:40px;padding:0;font-size:17px">😊</button>
+      <button class="ic-btn" id="btn-attach" type="button" style="display:none;width:44px;height:44px;border-radius:13px" title="إرسال وسائط">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+      </button>
       <input autocomplete="off" id="inp-msg" maxlength="1000" placeholder="اكتب رسالتك هنا..." type="text"/>
-      <button class="btn btn-sm" id="btn-send" type="submit" style="height:44px;padding:0 15px;background:linear-gradient(135deg,var(--blue),var(--purple));color:#fff;font-size:14px">إرسال</button>
+      <button class="btn-send-pro" id="btn-send" type="submit">
+        <span>إرسال</span>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+      </button>
     </form>
+
     <div class="ended-bar" id="ended-bar">
-      <button class="btn btn-mega" id="btn-find-next" type="button" style="flex:1;min-height:46px;font-size:15px">🔍 البحث عن شخص آخر</button>
+      <button class="btn btn-mega" id="btn-find-next" type="button" style="flex:1;min-height:46px;font-size:15px">البحث عن شخص آخر</button>
       <button class="btn btn-sm btn-ghost" id="btn-ended-home" type="button" style="min-height:46px;padding:0 16px">الرئيسية</button>
     </div>
   </section>
@@ -505,19 +630,19 @@ select.inp option{background:#0f172a;color:#fff}
 
       <div class="card tier-card">
         <div class="tier-head"><div><span class="tier-badge t-vip">⭐ VIP العادي</span><div style="font-size:11.5px;color:var(--muted);margin-top:4px">بداية التميز والمطابقة الذكية</div></div><div class="tier-price">2$ <small>/ شهر</small></div></div>
-        <ul class="perk-list"><li>إضافة هواياتك للمطابقة مع أشخاص بنفس الاهتمام</li><li>فقاعات دردشة ذهبية لامعة + دخول مهيب في الشات</li><li>شارة ذهبية ⭐ VIP وأولوية في طابور البحث</li></ul>
+        <ul class="perk-list"><li>فتح ميزة إرسال واستقبال <b>الصور</b> في المحادثة</li><li>إضافة هواياتك للمطابقة مع أشخاص بنفس الاهتمام</li><li>فقاعات دردشة ذهبية لامعة + دخول مهيب في الشات</li><li>شارة ذهبية ⭐ VIP وأولوية في طابور البحث</li></ul>
         <button class="btn btn-sm btn-ghost" data-buy="VIP العادي (2$/شهر)" type="button" style="width:100%;min-height:40px">اشترك في VIP العادي</button>
       </div>
 
       <div class="card tier-card">
         <div class="tier-head"><div><span class="tier-badge t-plus">💎 VIP Plus</span><div style="font-size:11.5px;color:var(--muted);margin-top:4px">تحكم في البلد + كل مزايا العادي</div></div><div class="tier-price">3$ <small>/ شهر</small></div></div>
-        <ul class="perk-list"><li>كل مزايا VIP العادي (الهوايات والأولوية)</li><li>اختيار دولة الشخص (أولوية لبلدك ثم عشوائي لو غير متاح)</li><li>فقاعات دردشة ماسية متوهجة + دخول ماسي خارق</li></ul>
+        <ul class="perk-list"><li>كل مزايا VIP العادي (بما فيها فتح ميزة الصور)</li><li>فتح ميزة إرسال واستقبال <b>التسجيلات الصوتية</b></li><li>اختيار دولة الشخص (أولوية لبلدك ثم عشوائي لو غير متاح)</li><li>فقاعات دردشة ماسية متوهجة + دخول ماسي خارق</li></ul>
         <button class="btn btn-sm btn-ghost" data-buy="VIP Plus (3$/شهر)" type="button" style="width:100%;min-height:40px">اشترك في VIP Plus</button>
       </div>
 
       <div class="card tier-card featured">
         <div class="tier-head"><div><span class="tier-badge t-premium">👑 VIP Premium</span><div style="font-size:11.5px;color:var(--muted);margin-top:4px">الباقة الكاملة بدون قيود</div></div><div class="tier-price">5$ <small>/ شهر</small></div></div>
-        <ul class="perk-list"><li>كل مزايا VIP Plus (الهوايات + اختيار البلد)</li><li>اختيار جنس الطرف الآخر + أداة الإبلاغ عن الجنس المخالف</li><li>فقاعات ملكية متدرجة ومتوهجة + دخول ملكي استثنائي</li></ul>
+        <ul class="perk-list"><li>كل مزايا VIP Plus (بما فيها الصور والتسجيلات الصوتية)</li><li>فتح ميزة <b>المكالمة الصوتية المباشرة</b> في المحادثة</li><li>اختيار جنس الطرف الآخر + أداة الإبلاغ عن الجنس المخالف</li><li>فقاعات ملكية متدرجة ومتوهجة + دخول ملكي استثنائي</li></ul>
         <button class="btn btn-sm btn-gold" data-buy="VIP Premium (5$/شهر)" type="button" style="width:100%;min-height:42px">اشترك في VIP Premium</button>
       </div>
     </div>
@@ -539,7 +664,7 @@ select.inp option{background:#0f172a;color:#fff}
     <div class="scroll-page">
       <div class="card">
         <div style="font-size:15px;font-weight:900;margin-bottom:6px">الإعدادات</div>
-         <div class="set-row"><div><div class="mini-title">المؤثرات الصوتية</div><div class="mini-desc">صوت خفيف عند الاتصال ووصول الرسائل</div></div><div class="switch on" id="sw-sound" role="switch" aria-checked="true"></div></div>
+        <div class="set-row"><div><div class="mini-title">المؤثرات الصوتية</div><div class="mini-desc">صوت خفيف عند الاتصال ووصول الرسائل</div></div><div class="switch on" id="sw-sound" role="switch" aria-checked="true"></div></div>
         <div class="set-row"><div><div class="mini-title">الاهتزاز اللمسي</div><div class="mini-desc">اهتزاز خفيف عند الأحداث المهمة</div></div><div class="switch on" id="sw-vibe" role="switch" aria-checked="true"></div></div>
         <div class="set-row"><div><div class="mini-title">الوضع الداكن</div><div class="mini-desc">التصميم الليلي الافتراضي المريح للعين</div></div><div class="switch on" id="sw-dark" role="switch" aria-checked="true"></div></div>
       </div>
@@ -613,8 +738,7 @@ window.onerror = function(msg){
   var WS_BASE = "wss://random-chat.mrgemyusa2.workers.dev/?ak=sodfa_app_2026_cf_shield";
   var MIN_SEARCH_MS = 5000;
   var SEARCH_PHRASES = ["نبحث لك عن صدفة جديدة...","جاري فحص المتصلين المتاحين الآن...","لحظات ويتم توصيلك بشخص مجهول..."];
-  var EMOJIS = ["😊","😂","❤️","👍","🔥","✨","😎","🙌","🤔","😢","🎉","💯"];
-  var COUNTRIES = {EG:"مصر",SA:"السعودية",AE:"الإمارات",KW:"الكويت",QA:"قطر",BH:"البحرين",OM:"عُمان",JO:"الأردن",PS:"فلسطين",LB:"لبنان",SY:"سوريا",IQ:"العراق",YE:"اليمن",SD:"السودان",LY:"ليبيا",TN:"تونس",DZ:"الجزائر",MA:"المغرب",MR:"موريتانيا",SO:"الصومال",DJ:"جيبوتي",KM:"جزر القمر",US:"أمريكا",GB:"بريطانيا",DE:"ألمانيا",FR:"فرنسا",TR:"تركيا",CA:"كندا"};
+    var COUNTRIES = {EG:"مصر",SA:"السعودية",AE:"الإمارات",KW:"الكويت",QA:"قطر",BH:"البحرين",OM:"عُمان",JO:"الأردن",PS:"فلسطين",LB:"لبنان",SY:"سوريا",IQ:"العراق",YE:"اليمن",SD:"السودان",LY:"ليبيا",TN:"تونس",DZ:"الجزائر",MA:"المغرب",MR:"موريتانيا",SO:"الصومال",DJ:"جيبوتي",KM:"جزر القمر",US:"أمريكا",GB:"بريطانيا",DE:"ألمانيا",FR:"فرنسا",TR:"تركيا",CA:"كندا"};
   var TIER_META = {
     free:{label:"العضوية المجانية",badge:"",cls:"",ico:"",tag:"",ovTitle:"",ovSub:""},
     vip:{label:"VIP العادي",badge:"⭐ VIP",cls:"t-vip",ico:"⭐",tag:"⭐ عضو VIP",ovTitle:"دخول أسطوري: عضو VIP ⭐",ovSub:"يتمتع بفقاعات ذهبية لامعة وأولوية المطابقة والهوايات"},
@@ -714,38 +838,41 @@ window.onerror = function(msg){
     stopVoiceRec(false);
     endVoiceCall(false);
     $("vip-unlock-tray").classList.remove("open");
+    $("attach-tray").classList.remove("open");
+    $("chat-menu-pop").classList.remove("open");
     syncUnlockTrayUI();
   }
+  function syncUnlockTrayUI(){
+    var canAny = (myTier !== "free");
+    $("btn-vip-unlock").style.display = (canAny && appState === "chatting") ? "inline-flex" : "none";
+    var hasMedia = Boolean(unlockedFeatures.img || unlockedFeatures.voice);
+    $("btn-attach").style.display = (hasMedia && appState === "chatting") ? "inline-flex" : "none";
+    $("btn-img").style.display = unlockedFeatures.img ? "flex" : "none";
+    $("btn-mic").style.display = unlockedFeatures.voice ? "flex" : "none";
+    if(!hasMedia) $("attach-tray").classList.remove("open");
+    $("btn-call-top").style.display = (unlockedFeatures.call && appState === "chatting") ? "inline-flex" : "none";
 
-  function showPage(id){
-    ["scr-home","scr-search","scr-chat","scr-vip","scr-privacy","scr-settings","scr-banned"].forEach(function(s){ $(s).classList.toggle("active", s === id); });
-    var inFlow = (id === "scr-search" || id === "scr-chat" || id === "scr-banned");
-    $("bottom-nav").style.display = inFlow ? "none" : "flex";
-    $("main-header").style.display = (id === "scr-chat") ? "none" : "flex";
-    Array.prototype.forEach.call(document.querySelectorAll(".nav-item"), function(b){ b.classList.toggle("active", b.getAttribute("data-go") === id); });
+    var rank = myTier === "premium" ? 3 : (myTier === "plus" ? 2 : (myTier === "vip" ? 1 : 0));
+    var map = [
+      { id: "btn-u-img", pid: "pill-u-img", feat: "img", req: 1, reqTxt: "VIP+" },
+      { id: "btn-u-voice", pid: "pill-u-voice", feat: "voice", req: 2, reqTxt: "Plus+" },
+      { id: "btn-u-call", pid: "pill-u-call", feat: "call", req: 3, reqTxt: "Premium" }
+    ];
+    map.forEach(function(it){
+      var b = $(it.id), p = $(it.pid);
+      if(!b || !p) return;
+      b.classList.remove("unlocked", "locked");
+      if(unlockedFeatures[it.feat]){
+        b.classList.add("unlocked");
+        p.textContent = (rank >= it.req) ? "مفتوحة • اضغط للإغلاق" : "مفعلة ✓";
+      } else if(rank >= it.req){
+        p.textContent = "اضغط للفتح";
+      } else {
+        b.classList.add("locked");
+        p.textContent = it.reqTxt;
+      }
+    });
   }
-  function toast(msg){ var el = $("toast"); el.textContent = msg; el.style.display = "block"; clearTimeout(el._t); el._t = setTimeout(function(){ el.style.display = "none"; }, 3400); }
-  function vibe(ms){ if(vibeOn) try{ if(navigator.vibrate) navigator.vibrate(ms || 30); }catch(e){} }
-  function beep(freq){
-    if(!soundOn) return;
-    try{ var ctx = new (window.AudioContext || window.webkitAudioContext)(), osc = ctx.createOscillator(), g = ctx.createGain(); osc.type="sine"; osc.frequency.value=freq||640; g.gain.value=0.04; osc.connect(g); g.connect(ctx.destination); osc.start(); osc.stop(ctx.currentTime+0.09); }catch(e){}
-  }
-  function vipChime(tier){
-    if(!soundOn) return;
-    beep(523); setTimeout(function(){ beep(659); }, 95);
-    if(tier === "plus" || tier === "premium") setTimeout(function(){ beep(784); }, 190);
-    if(tier === "premium") setTimeout(function(){ beep(1046); }, 290);
-  }
-  function renderOnline(){
-    if(!navigator.onLine){ $("ui-online").textContent = "غير متصل"; $("conn-dot").classList.add("off"); return; }
-    $("ui-online").textContent = (fakeBase + Math.max(0, realOnline)) + " متصل الآن";
-    $("conn-dot").classList.remove("off");
-  }
-  setInterval(function(){ fakeBase = Math.max(145, Math.min(280, fakeBase + Math.floor(Math.random()*9) - 4)); renderOnline(); }, 4500);
-  setInterval(function(){ if(ws && ws.readyState === 1) try{ ws.send(JSON.stringify({type:"ping"})); }catch(e){} }, 25000);
-
-  function nowTime(){ var d = new Date(); return String(d.getHours()).padStart(2,"0") + ":" + String(d.getMinutes()).padStart(2,"0"); }
-  function genMsgId(){ msgSeq += 1; return "m_" + Date.now().toString(36) + "_" + msgSeq; }
   function setReplyTo(id, previewTxt, sender){
     replyingTo = { id: id || "", text: String(previewTxt || "").slice(0, 100), sender: sender };
     $("reply-bar-who").textContent = "الرد على " + (sender === "me" ? "نفسك" : "الشخص المجهول");
@@ -815,7 +942,7 @@ window.onerror = function(msg){
   function finalizeBubble(row, div, cls, msgId, previewTxt){
     if(cls === "me" || cls === "peer"){
       var ft = document.createElement("div"); ft.className = "msg-foot";
-      var rb = document.createElement("button"); rb.type = "button"; rb.className = "msg-rep-btn"; rb.textContent = "↩️"; rb.title = "رد";
+      var rb = document.createElement("button"); rb.type = "button"; rb.className = "msg-rep-btn"; rb.innerHTML = '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 17 4 12 9 7"/><path d="M20 18v-2a4 4 0 0 0-4-4H4"/></svg>'; rb.title = "رد";
       rb.onclick = function(){ setReplyTo(msgId, previewTxt, cls); };
       var tm = document.createElement("span"); tm.className = "msg-tm"; tm.style.marginTop = "0"; tm.textContent = nowTime();
       ft.appendChild(rb); ft.appendChild(tm);
@@ -845,14 +972,16 @@ window.onerror = function(msg){
   function addMediaVoiceMsg(cls, dataUrl, dur, tier, msgId, replyTo){
     var sh = buildBubbleShell(cls, tier, msgId, replyTo, "🎤 رسالة صوتية");
     var wrap = document.createElement("div"); wrap.className = "voice-msg";
-    var playBtn = document.createElement("button"); playBtn.type = "button"; playBtn.className = "v-play-btn"; playBtn.textContent = "▶";
+    var SVG_PLAY = '<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"/></svg>';
+    var SVG_PAUSE = '<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg>';
+    var playBtn = document.createElement("button"); playBtn.type = "button"; playBtn.className = "v-play-btn"; playBtn.innerHTML = SVG_PLAY;
     var track = document.createElement("div"); track.className = "v-track";
     var fill = document.createElement("div"); fill.className = "v-fill"; track.appendChild(fill);
     var durEl = document.createElement("span"); durEl.className = "v-dur"; durEl.textContent = fmtDur(dur);
     var aud = new Audio(dataUrl);
     playBtn.onclick = function(){
-      if(aud.paused){ aud.play().catch(function(){}); playBtn.textContent = "⏸"; }
-      else { aud.pause(); playBtn.textContent = "▶"; }
+      if(aud.paused){ aud.play().catch(function(){}); playBtn.innerHTML = SVG_PAUSE; }
+      else { aud.pause(); playBtn.innerHTML = SVG_PLAY; }
     };
     aud.ontimeupdate = function(){
       if(aud.duration && isFinite(aud.duration)){
@@ -860,7 +989,7 @@ window.onerror = function(msg){
         durEl.textContent = fmtDur(aud.currentTime);
       }
     };
-    aud.onended = function(){ playBtn.textContent = "▶"; fill.style.width = "0%"; durEl.textContent = fmtDur(dur); };
+    aud.onended = function(){ playBtn.innerHTML = SVG_PLAY; fill.style.width = "0%"; durEl.textContent = fmtDur(dur); };
     wrap.appendChild(playBtn); wrap.appendChild(track); wrap.appendChild(durEl);
     sh.div.appendChild(wrap);
     finalizeBubble(sh.row, sh.div, cls, msgId, "🎤 رسالة صوتية");
@@ -870,9 +999,9 @@ window.onerror = function(msg){
     openDoc("مزايا عضوية " + meta.label,
       "أنت الآن تتحدث مع عضو " + meta.badge + "!\n\n" +
       "ما الذي يحصل عليه أعضاء VIP في صدفة؟\n" +
-      "• ⭐ VIP العادي (2$/شهر): مطابقة بالهوايات + فقاعات ذهبية لامعة + دخول مهيب.\n" +
-      "• 💎 VIP Plus (3$/شهر): اختيار دولة الطرف الآخر + فقاعات ماسية متوهجة.\n" +
-      "• 👑 VIP Premium (5$/شهر): اختيار جنس الطرف الآخر + فقاعات ملكية متحركة + دخول ملكي.\n\n" +
+      "• ⭐ VIP العادي (2$/شهر): فتح ميزة الصور في المحادثة + مطابقة بالهوايات + فقاعات ذهبية.\n" +
+      "• 💎 VIP Plus (3$/شهر): فتح ميزة التسجيلات الصوتية + الصور + اختيار الدولة + فقاعات ماسية.\n" +
+      "• 👑 VIP Premium (5$/شهر): فتح المكالمات الصوتية + الصوتيات + الصور + اختيار الجنس + دخول ملكي.\n\n" +
       "💡 يمكنك ربح 24 ساعة VIP مجاناً عبر دعوة 5 أصدقاء من صفحة VIP!"
     );
   }
@@ -906,9 +1035,9 @@ window.onerror = function(msg){
     $("chat-conn-txt").textContent = "غادر الطرف الآخر";
     $("chat-conn-dot").classList.add("off");
     $("form-chat").style.display = "none";
-    $("emoji-tray").classList.remove("open");
+    
     resetGameUI(); resetSessionFeatures();
-    $("end-confirm-bar").classList.remove("open");
+    
     $("ended-bar").classList.add("open");
     addMsg("sys", "غادر الشخص المجهول المحادثة — اضغط البحث للبدء من جديد");
   }
@@ -954,7 +1083,7 @@ window.onerror = function(msg){
   function activateChat(isCaller, peerCountry, pTier, commonHobbies, fallbackMatch){
     clearInterval(phraseTimer); $("match-flash").classList.add("show"); setTimeout(function(){ $("match-flash").classList.remove("show"); }, 350);
     appState = "chatting"; localPairMsgs = 0; localMsgTimes = []; lastLocalMsg = ""; localDupCount = 0; peerTier = TIER_META[pTier] ? pTier : "free";
-    $("end-confirm-bar").classList.remove("open"); $("emoji-tray").classList.remove("open"); $("ended-bar").classList.remove("open"); resetGameUI(); resetSessionFeatures();
+      $("ended-bar").classList.remove("open"); resetGameUI(); resetSessionFeatures();
     $("form-chat").style.display = "flex"; $("chat-conn-txt").textContent = "متصل الآن • 00:00"; $("chat-conn-dot").classList.remove("off");
     clearInterval(chatTimer); chatStartTs = Date.now();
     chatTimer = setInterval(function(){
@@ -1217,26 +1346,29 @@ window.onerror = function(msg){
 
   function showFeatureUnlockCard(feat, byTier, by){
     var meta = TIER_META[byTier] || TIER_META.vip;
-    var featNames = {
-      img: "إرسال واستقبال الصور 🖼️",
-      voice: "التسجيلات الصوتية 🎤",
-      call: "المكالمة الصوتية المباشرة 📞"
+    var featNames = { img: "إرسال الصور", voice: "التسجيلات الصوتية", call: "المكالمة الصوتية" };
+    var svgs = {
+      img: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>',
+      voice: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/></svg>',
+      call: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>'
     };
     var row = document.createElement("div"); row.className = "msg-row sys";
     var card = document.createElement("div"); card.className = "vip-unlock-card " + meta.cls;
+    var ic = document.createElement("div"); ic.className = "vip-u-ic"; ic.innerHTML = svgs[feat] || "";
+    var bx = document.createElement("div"); bx.className = "vip-u-txt";
     var t1 = document.createElement("div"); t1.className = "vip-enter-title";
-    t1.textContent = (by === "me") ? ("✨ فتحت ميزة " + featNames[feat]) : (meta.ico + " هدية من " + meta.badge + "!");
+    t1.textContent = (by === "me") ? ("تم فتح ميزة " + featNames[feat]) : ("هدية من " + meta.badge + ": " + featNames[feat]);
     var t2 = document.createElement("div"); t2.className = "vip-enter-sub";
-    if(by === "me"){
-      t2.textContent = "تم تفعيل الميزة لك وللطرف الآخر طوال هذه المحادثة فقط.";
-    } else {
-      t2.textContent = "فتح لك الطرف الآخر ميزة " + featNames[feat] + " لأنه عضو " + meta.label + " المميز — استمتعا بها طوال هذه المحادثة!";
-    }
-    card.appendChild(t1); card.appendChild(t2);
+    t2.textContent = (by === "me") ? "مفعلة لك وللطرف الآخر طوال هذه المحادثة." : ("فتح لك الطرف الآخر هذه الميزة بفضل عضوية " + meta.label + ".");
+    bx.appendChild(t1); bx.appendChild(t2);
+    card.appendChild(ic); card.appendChild(bx);
     row.appendChild(card); $("msgs").appendChild(row); scrollMsgsBottom();
-    vipChime(byTier); vibe([45, 35, 70]);
+    vipChime(byTier); vibe([40, 30, 60]);
   }
-
+  function showFeatureLockCard(feat, by){
+    var featNames = { img: "إرسال الصور", voice: "التسجيلات الصوتية", call: "المكالمة الصوتية" };
+    addMsg("sys", (by === "me" ? "أغلقت ميزة " : "أغلق الطرف الآخر ميزة ") + (featNames[feat] || ""));
+  }
   function sendCompressedImage(file){
     if(!file || !unlockedFeatures.img || appState !== "chatting") return;
     var reader = new FileReader();
@@ -1311,18 +1443,80 @@ window.onerror = function(msg){
     else if(recStream){ recStream.getTracks().forEach(function(t){ t.stop(); }); recStream = null; mediaRec = null; }
   }
 
+  var ringTimer = null, callSpeaker = false, callMinimized = false;
+  function playToneStep(freq, dur, vol){
+    try{
+      if(!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      var o = audioCtx.createOscillator(), g = audioCtx.createGain();
+      o.type = "sine"; o.frequency.value = freq;
+      g.gain.setValueAtTime(vol || 0.08, audioCtx.currentTime);
+      g.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + dur);
+      o.connect(g); g.connect(audioCtx.destination);
+      o.start(); o.stop(audioCtx.currentTime + dur);
+    }catch(e){}
+  }
+  function startRingtone(kind){
+    stopRingtone();
+    function playIn(){
+      if(!soundOn || callState !== "ringing") return;
+      playToneStep(659.25, 0.22, 0.10);
+      setTimeout(function(){ if(callState==="ringing") playToneStep(880, 0.28, 0.11); }, 180);
+      setTimeout(function(){ if(callState==="ringing") playToneStep(1046.5, 0.35, 0.10); }, 380);
+      vibe([120, 80, 120]);
+    }
+    function playOut(){
+      if(!soundOn || callState !== "calling") return;
+      playToneStep(440, 0.45, 0.05);
+      setTimeout(function(){ if(callState==="calling") playToneStep(480, 0.45, 0.05); }, 10);
+    }
+    if(kind === "in"){ playIn(); ringTimer = setInterval(playIn, 2100); }
+    else { playOut(); ringTimer = setInterval(playOut, 3000); }
+  }
+  function stopRingtone(){ clearInterval(ringTimer); ringTimer = null; }
+  function applySpeakerMode(on){
+    callSpeaker = Boolean(on);
+    try{
+      if(window.SodfaNative && typeof window.SodfaNative.setSpeakerphone === "function"){
+        window.SodfaNative.setSpeakerphone(callSpeaker);
+      }
+      var ra = $("remote-audio");
+      if(ra && typeof ra.setSinkId === "function" && navigator.mediaDevices && navigator.mediaDevices.enumerateDevices){
+        navigator.mediaDevices.enumerateDevices().then(function(devs){
+          var outs = devs.filter(function(d){ return d.kind === "audiooutput"; });
+          if(outs.length > 1){
+            var target = callSpeaker ? outs.find(function(d){ return /speaker/i.test(d.label); }) || outs[0] : outs.find(function(d){ return /earpiece|headset/i.test(d.label); }) || outs[0];
+            if(target) ra.setSinkId(target.deviceId).catch(function(){});
+          }
+        }).catch(function(){});
+      }
+    }catch(e){}
+    updateCallUI();
+  }
   function updateCallUI(){
-    $("call-ring-bar").classList.toggle("open", callState === "ringing");
-    $("call-bar").classList.toggle("open", callState === "calling" || callState === "active");
-    $("btn-call-mute").textContent = callMuted ? "🔇 إلغاء الكتم" : "🎙️ كتم";
+    var isRinging = (callState === "ringing");
+    var isLive = (callState === "calling" || callState === "active");
+    var showOv = (isRinging || isLive) && !callMinimized;
+    $("call-overlay").classList.toggle("open", showOv);
+    $("call-mini-pill").classList.toggle("open", (isRinging || isLive) && callMinimized);
+    $("call-acts-ringing").style.display = isRinging ? "flex" : "none";
+    $("call-acts-active").style.display = isLive ? "flex" : "none";
+    $("call-eq").classList.toggle("active", callState === "active");
+    $("call-ring-anim1").style.display = (isRinging || callState === "calling") ? "block" : "none";
+    $("call-ring-anim2").style.display = (isRinging || callState === "calling") ? "block" : "none";
+    $("btn-call-mute").classList.toggle("on", callMuted);
+    $("call-mute-lbl").textContent = callMuted ? "إلغاء الكتم" : "كتم";
+    $("btn-call-spk").classList.toggle("on", callSpeaker);
+    $("call-spk-lbl").textContent = callSpeaker ? "السماعة الخارجية" : "سماعة الهاتف";
   }
   function endVoiceCall(notifyPeer){
     clearInterval(callTimerInt);
+    stopRingtone();
     if(notifyPeer && ws && ws.readyState === 1) ws.send(JSON.stringify({ type: "call_ctrl", action: "end" }));
     if(callPc){ try{ callPc.close(); }catch(e){} callPc = null; }
     if(callStream){ callStream.getTracks().forEach(function(t){ t.stop(); }); callStream = null; }
     var ra = $("remote-audio"); if(ra) ra.srcObject = null;
-    callState = "idle"; callMuted = false;
+    callState = "idle"; callMuted = false; callMinimized = false; callSpeaker = false;
+    try{ if(window.SodfaNative && window.SodfaNative.setSpeakerphone) window.SodfaNative.setSpeakerphone(false); }catch(e){}
     updateCallUI();
   }
   function initCallPC(isInitiator){
@@ -1335,12 +1529,15 @@ window.onerror = function(msg){
       var ra = $("remote-audio");
       if(ra && e.streams && e.streams[0]){ ra.srcObject = e.streams[0]; ra.play().catch(function(){}); }
       if(callState !== "active"){
+        stopRingtone();
         callState = "active"; callStartTs = Date.now();
         clearInterval(callTimerInt);
         callTimerInt = setInterval(function(){
           if(callState !== "active"){ clearInterval(callTimerInt); return; }
           var s = Math.floor((Date.now() - callStartTs) / 1000);
-          $("call-status-txt").textContent = "🎙️ مكالمة جارية • " + String(Math.floor(s/60)).padStart(2,"0") + ":" + String(s%60).padStart(2,"0");
+          var tStr = String(Math.floor(s/60)).padStart(2,"0") + ":" + String(s%60).padStart(2,"0");
+          $("call-ov-status").textContent = tStr;
+          $("call-mini-txt").textContent = "مكالمة جارية • " + tStr;
         }, 1000);
         updateCallUI();
       }
@@ -1356,18 +1553,23 @@ window.onerror = function(msg){
     if(!unlockedFeatures.call || appState !== "chatting" || callState !== "idle") return;
     if(!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia){ toast("المكالمات غير مدعومة في هذا الجهاز"); return; }
     navigator.mediaDevices.getUserMedia({ audio: true }).then(function(stream){
-      callStream = stream; callState = "calling"; callMuted = false;
-      $("call-status-txt").textContent = "📞 جاري الرنين على الطرف الآخر...";
-      updateCallUI();
+      callStream = stream; callState = "calling"; callMuted = false; callMinimized = false;
+      $("call-ov-name").textContent = "شخص مجهول";
+      $("call-ov-status").textContent = "جاري الرنين على الطرف الآخر...";
+      $("call-mini-txt").textContent = "جاري الرنين...";
+      applySpeakerMode(false);
+      startRingtone("out");
       if(ws && ws.readyState === 1) ws.send(JSON.stringify({ type: "call_ctrl", action: "ring" }));
     }).catch(function(){ toast("يرجى السماح بصلاحية الميكروفون للمكالمة"); });
   }
   function acceptVoiceCall(){
     if(callState !== "ringing") return;
+    stopRingtone();
     navigator.mediaDevices.getUserMedia({ audio: true }).then(function(stream){
-      callStream = stream; callState = "calling"; callMuted = false;
-      $("call-status-txt").textContent = "🎙️ جاري ربط الصوت...";
-      updateCallUI();
+      callStream = stream; callState = "calling"; callMuted = false; callMinimized = false;
+      $("call-ov-status").textContent = "جاري ربط الصوت...";
+      $("call-mini-txt").textContent = "جاري ربط الصوت...";
+      applySpeakerMode(false);
       initCallPC(false);
       if(ws && ws.readyState === 1) ws.send(JSON.stringify({ type: "call_ctrl", action: "accept" }));
     }).catch(function(){ toast("يرجى السماح بصلاحية الميكروفون"); endVoiceCall(true); });
@@ -1375,11 +1577,16 @@ window.onerror = function(msg){
   function handleCallCtrl(d){
     if(d.action === "ring" && unlockedFeatures.call){
       if(callState !== "idle") return;
-      callState = "ringing"; updateCallUI();
-      vipChime("plus"); vibe([80, 50, 80]);
-      notifyPhone("صدفة", "مكالمة صوتية واردة 📞");
+      callState = "ringing"; callMinimized = false;
+      $("call-ov-name").textContent = "شخص مجهول";
+      $("call-ov-status").textContent = "مكالمة صوتية واردة...";
+      $("call-mini-txt").textContent = "مكالمة واردة...";
+      updateCallUI();
+      startRingtone("in");
+      notifyPhone("مكالمة صوتية واردة", "شخص مجهول يتصل بك الآن في صدفة");
     } else if(d.action === "accept" && callState === "calling"){
-      $("call-status-txt").textContent = "🎙️ جاري ربط الصوت...";
+      stopRingtone();
+      $("call-ov-status").textContent = "جاري ربط الصوت...";
       initCallPC(true);
     } else if(d.action === "reject" || d.action === "end"){
       if(callState !== "idle") toast(d.action === "reject" ? "تم رفض المكالمة" : "انتهت المكالمة الصوتية");
@@ -1464,6 +1671,16 @@ window.onerror = function(msg){
       }
       return;
     }
+    if(d.type === "feature_locked"){
+      if(d.feature === "img" || d.feature === "voice" || d.feature === "call"){
+        unlockedFeatures[d.feature] = false;
+        if(d.feature === "voice") stopVoiceRec(false);
+        if(d.feature === "call") endVoiceCall(false);
+        syncUnlockTrayUI();
+        showFeatureLockCard(d.feature, d.by || "peer");
+      }
+      return;
+    }
     if(d.type === "media_img" && d.data){
       if(!unlockedFeatures.img) return;
       localPairMsgs++; addMediaImgMsg("peer", d.data, peerTier, d.msgId || "", d.replyTo || null); peerBeep(); vibe(25); notifyPhone("صدفة", "أرسل لك صورة 📷"); return;
@@ -1512,11 +1729,11 @@ window.onerror = function(msg){
     if(!myGender){ toast("اختر أولاً: شاب أم فتاة"); return; }
     clearTimeout(matchTimer); pendingEvents = []; closeP2P();
     if(appState === "idle") try{ history.pushState({active:true},""); }catch(e){}
-    appState = "searching"; searchStartTs = Date.now(); $("search-conn-badge").textContent = "حالة البحث: نشط"; showPage("scr-search"); startPhrases(); connectWS(true);
+    appState = "searching"; searchStartTs = Date.now(); setNativeKeepAlive(true); $("search-conn-badge").textContent = "حالة البحث: نشط"; showPage("scr-search"); startPhrases(); connectWS(true);
   }
   function stopToHome(){
-    clearTimeout(matchTimer); clearInterval(phraseTimer); clearTimeout(ovTimer); clearInterval(chatTimer); pendingEvents = []; closeP2P(); appState = "idle";
-    $("end-confirm-bar").classList.remove("open"); $("vip-overlay").classList.remove("show"); $("ended-bar").classList.remove("open"); resetGameUI(); resetSessionFeatures();
+    setNativeKeepAlive(false); clearTimeout(matchTimer); clearInterval(phraseTimer); clearTimeout(ovTimer); clearInterval(chatTimer); pendingEvents = []; closeP2P(); appState = "idle";
+     $("vip-overlay").classList.remove("show"); $("ended-bar").classList.remove("open"); resetGameUI(); resetSessionFeatures();
     if(ws && ws.readyState === 1) ws.send(JSON.stringify({type:"stop"}));
     showPage("scr-home");
   }
@@ -1532,11 +1749,37 @@ window.onerror = function(msg){
   $("btn-vip-ov-ok").onclick = function(){ clearTimeout(ovTimer); $("vip-overlay").classList.remove("show"); };
   $("btn-find-next").onclick = function(){ vibe(20); beginSearch(); };
   $("btn-ended-home").onclick = stopToHome;
-  $("btn-skip").onclick = function(){ vibe(20); beginSearch(); };
-  $("btn-end").onclick = function(){ $("end-confirm-bar").classList.toggle("open"); };
-  $("btn-end-no").onclick = function(){ $("end-confirm-bar").classList.remove("open"); };
-  $("btn-end-yes").onclick = stopToHome;
-  $("btn-report").onclick = function(){ $("report-modal").classList.add("open"); };
+  var pendingConfirmFn = null;
+  function askConfirm(title, msg, yesTxt, fn){
+    $("chat-menu-pop").classList.remove("open");
+    $("confirm-title").textContent = title;
+    $("confirm-msg").textContent = msg;
+    $("btn-confirm-yes").textContent = yesTxt || "تأكيد";
+    pendingConfirmFn = fn;
+    $("confirm-modal").classList.add("open");
+  }
+  $("btn-confirm-no").onclick = function(){ pendingConfirmFn = null; $("confirm-modal").classList.remove("open"); };
+  $("btn-confirm-yes").onclick = function(){
+    $("confirm-modal").classList.remove("open");
+    var fn = pendingConfirmFn; pendingConfirmFn = null;
+    if(typeof fn === "function") fn();
+  };
+  $("btn-chat-menu").onclick = function(e){
+    e.stopPropagation();
+    $("game-tray").classList.remove("open");
+    $("vip-unlock-tray").classList.remove("open");
+    $("chat-menu-pop").classList.toggle("open");
+  };
+  document.addEventListener("click", function(e){
+    if(!$("chat-menu-pop").contains(e.target) && e.target !== $("btn-chat-menu")) $("chat-menu-pop").classList.remove("open");
+  });
+  $("btn-skip").onclick = function(){
+    askConfirm("تخطي المحادثة", "هل تريد تخطي هذا الشخص والبحث عن شخص آخر؟", "تخطي", function(){ vibe(20); beginSearch(); });
+  };
+  $("btn-end").onclick = function(){
+    askConfirm("إنهاء المحادثة", "هل أنت متأكد من إنهاء المحادثة والعودة للرئيسية؟", "إنهاء", stopToHome);
+  };
+  $("btn-report").onclick = function(){ $("chat-menu-pop").classList.remove("open"); $("report-modal").classList.add("open"); };
   $("btn-rep-cancel").onclick = function(){ $("report-modal").classList.remove("open"); };
   Array.prototype.forEach.call(document.querySelectorAll(".rep-opt"), function(b){
     b.onclick = function(){
@@ -1551,32 +1794,60 @@ window.onerror = function(msg){
     if(!ws||ws.readyState!==1){ connectWS(false); toast("جاري الاتصال بالخادم، حاول بعد لحظة"); return; }
     ws.send(JSON.stringify({type:"unban_with_code",code:c,deviceId:deviceId}));
   };
-  $("btn-report-gender").onclick = function(){ if(ws&&ws.readyState===1) ws.send(JSON.stringify({type:"report_gender"})); toast("تم تسجيل بلاغ الجنس المخالف"); beginSearch(); };
+  $("btn-report-gender").onclick = function(){
+    askConfirm("بلاغ جنس مخالف", "هل تريد الإبلاغ عن أن الطرف الآخر يخالف الجنس المحدد والانتقال لشخص آخر؟", "تأكيد البلاغ", function(){
+      if(ws&&ws.readyState===1) ws.send(JSON.stringify({type:"report_gender"}));
+      toast("تم تسجيل بلاغ الجنس المخالف"); beginSearch();
+    });
+  };
   $("btn-ban-retry").onclick = function(){
     if(!ws||ws.readyState!==1){ connectWS(false); toast("جاري الاتصال بالخادم..."); return; }
     ws.send(JSON.stringify({type:"retry_ban_check"}));
   };
-  $("btn-block").onclick = function(){ if(ws&&ws.readyState===1) ws.send(JSON.stringify({type:"block_user"})); toast("تم حظر هذا الشخص ولن يظهر لك مجدداً"); beginSearch(); };
-  $("btn-emoji").onclick = function(){ $("game-tray").classList.remove("open"); $("vip-unlock-tray").classList.remove("open"); $("emoji-tray").classList.toggle("open"); };
-  $("btn-games").onclick = function(){ $("emoji-tray").classList.remove("open"); $("vip-unlock-tray").classList.remove("open"); $("game-tray").classList.toggle("open"); };
-  $("btn-vip-unlock").onclick = function(){ $("emoji-tray").classList.remove("open"); $("game-tray").classList.remove("open"); syncUnlockTrayUI(); $("vip-unlock-tray").classList.toggle("open"); };
+  $("btn-block").onclick = function(){
+    askConfirm("حظر المستخدم", "هل تريد حظر هذا الشخص نهائياً ولن يظهر لك مجدداً؟", "حظر", function(){
+      if(ws&&ws.readyState===1) ws.send(JSON.stringify({type:"block_user"}));
+      toast("تم حظر هذا الشخص ولن يظهر لك مجدداً"); beginSearch();
+    });
+  };
+  $("btn-games").onclick = function(){
+    $("chat-menu-pop").classList.remove("open");
+    $("vip-unlock-tray").classList.remove("open");
+    $("game-tray").classList.toggle("open");
+  };
+  $("btn-vip-unlock").onclick = function(){
+    $("chat-menu-pop").classList.remove("open");
+    $("game-tray").classList.remove("open");
+    syncUnlockTrayUI();
+    $("vip-unlock-tray").classList.toggle("open");
+  };
+  $("btn-attach").onclick = function(){
+    $("attach-tray").classList.toggle("open");
+  };
   Array.prototype.forEach.call(document.querySelectorAll(".vip-u-btn"), function(b){
     b.onclick = function(){
       if(appState !== "chatting" || !ws || ws.readyState !== 1) return;
       var feat = b.getAttribute("data-feat");
-      if(unlockedFeatures[feat]){ toast("هذه الميزة مفتوحة بالفعل في هذه المحادثة"); return; }
-      ws.send(JSON.stringify({type:"unlock_feature",feature:feat}));
+      if(unlockedFeatures[feat]){
+        ws.send(JSON.stringify({type:"lock_feature",feature:feat}));
+      } else {
+        ws.send(JSON.stringify({type:"unlock_feature",feature:feat}));
+      }
       $("vip-unlock-tray").classList.remove("open");
     };
   });
   $("btn-reply-cancel").onclick = clearReplyTo;
-  $("btn-img").onclick = function(){ if(unlockedFeatures.img) $("inp-img-file").click(); };
+  $("btn-img").onclick = function(){ $("attach-tray").classList.remove("open"); if(unlockedFeatures.img) $("inp-img-file").click(); };
   $("inp-img-file").onchange = function(e){ if(e.target.files && e.target.files[0]) sendCompressedImage(e.target.files[0]); e.target.value = ""; };
   $("btn-imgv-close").onclick = function(){ $("img-viewer-modal").classList.remove("open"); };
-  $("btn-mic").onclick = function(){ if(mediaRec) stopVoiceRec(true); else startVoiceRec(); };
+  $("btn-mic").onclick = function(){ $("attach-tray").classList.remove("open"); if(mediaRec) stopVoiceRec(true); else startVoiceRec(); };
   $("btn-rec-cancel").onclick = function(){ stopVoiceRec(false); };
   $("btn-rec-send").onclick = function(){ stopVoiceRec(true); };
-  $("btn-call").onclick = function(){ if(callState === "idle") startVoiceCall(); else endVoiceCall(true); };
+  $("btn-call-top").onclick = function(){ if(callState === "idle") startVoiceCall(); else { callMinimized = false; updateCallUI(); } };
+  $("btn-call-min").onclick = function(){ callMinimized = true; updateCallUI(); };
+  $("btn-call-mini-exp").onclick = function(e){ e.stopPropagation(); callMinimized = false; updateCallUI(); };
+  $("btn-call-mini-end").onclick = function(e){ e.stopPropagation(); endVoiceCall(true); };
+  $("call-mini-pill").onclick = function(){ callMinimized = false; updateCallUI(); };
   $("btn-call-acc").onclick = acceptVoiceCall;
   $("btn-call-rej").onclick = function(){ if(ws&&ws.readyState===1) ws.send(JSON.stringify({type:"call_ctrl",action:"reject"})); endVoiceCall(false); };
   $("btn-call-end").onclick = function(){ endVoiceCall(true); };
@@ -1586,6 +1857,10 @@ window.onerror = function(msg){
     callStream.getAudioTracks().forEach(function(t){ t.enabled = !callMuted; });
     updateCallUI();
   };
+  $("btn-call-spk").onclick = function(){ applySpeakerMode(!callSpeaker); };
+  $("btn-send").addEventListener("pointerdown", function(e){ e.preventDefault(); });
+  $("btn-send").addEventListener("mousedown", function(e){ e.preventDefault(); });
+  setInterval(function(){ if(ws && ws.readyState === 1) ws.send(JSON.stringify({type:"ping"})); }, 15000);
   Array.prototype.forEach.call(document.querySelectorAll(".game-pick-btn"), function(b){
     b.onclick = function(){
       if(appState !== "chatting" || !ws || ws.readyState !== 1) return;
@@ -1653,7 +1928,7 @@ window.onerror = function(msg){
     localMsgTimes.push(now); localPairMsgs++;
     var mid = genMsgId(), rep = replyingTo ? Object.assign({}, replyingTo) : null;
     clearReplyTo();
-    inp.value=""; $("emoji-tray").classList.remove("open"); $("vip-unlock-tray").classList.remove("open");
+    inp.value=""; $("vip-unlock-tray").classList.remove("open"); $("attach-tray").classList.remove("open"); try{ inp.focus({preventScroll:true}); }catch(err){ inp.focus(); } $("attach-tray").classList.remove("open"); try{ inp.focus({preventScroll:true}); }catch(err){ inp.focus(); }
     addMsg("me", text, myTier, mid, rep);
     if(ws&&ws.readyState===1) ws.send(JSON.stringify({type:"typing",isTyping:false}));
     var chatPkt = JSON.stringify({type:"chat",text:text,msgId:mid,replyTo:rep});
@@ -1696,5 +1971,63 @@ window.onerror = function(msg){
   initNative(); syncSwitches(); syncGenderUI(); syncVipUI("free", 0); renderOnline(); connectWS(false);
 })();
 </script>
+
+<div class="call-overlay" id="call-overlay">
+  <div class="call-ov-top">
+    <button class="ic-btn" id="btn-call-min" type="button" style="background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.2);color:#fff" title="تصغير">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+    </button>
+    <span style="font-size:12px;font-weight:800;opacity:.85">مكالمة صوتية مشفرة</span>
+    <span style="width:38px"></span>
+  </div>
+  <div class="call-ov-center">
+    <div class="call-av-wrap">
+      <div class="call-ring-anim" id="call-ring-anim1"></div>
+      <div class="call-ring-anim2" id="call-ring-anim2"></div>
+      <div class="call-av-circle">
+        <svg width="42" height="42" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+      </div>
+    </div>
+    <div class="call-ov-name" id="call-ov-name">شخص مجهول</div>
+    <div class="call-ov-status" id="call-ov-status">جاري الاتصال...</div>
+    <div class="call-eq" id="call-eq"><span></span><span></span><span></span><span></span><span></span></div>
+  </div>
+  <div class="call-ov-acts" id="call-acts-ringing" style="display:none">
+    <button class="call-ctl end" id="btn-call-rej" type="button">
+      <span class="call-ctl-ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.68 13.31a16 16 0 0 0 3.41 2.6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.42 19.42 0 0 1-3.33-2.67m-2.67-3.34a19.79 19.79 0 0 1-3.07-8.63A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91"/><line x1="23" y1="1" x2="1" y2="23"/></svg></span>
+      <span>رفض</span>
+    </button>
+    <button class="call-ctl acc" id="btn-call-acc" type="button">
+      <span class="call-ctl-ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg></span>
+      <span>رد</span>
+    </button>
+  </div>
+  <div class="call-ov-acts" id="call-acts-active" style="display:none">
+    <button class="call-ctl" id="btn-call-mute" type="button">
+      <span class="call-ctl-ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/></svg></span>
+      <span id="call-mute-lbl">كتم</span>
+    </button>
+    <button class="call-ctl" id="btn-call-end" type="button" style="color:#fff">
+      <span class="call-ctl-ic" style="background:linear-gradient(135deg,#dc2626,#ef4444);border-color:transparent;width:68px;height:68px;box-shadow:0 8px 24px rgba(239,68,68,.45)"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.68 13.31a16 16 0 0 0 3.41 2.6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.42 19.42 0 0 1-3.33-2.67m-2.67-3.34a19.79 19.79 0 0 1-3.07-8.63A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91"/><line x1="23" y1="1" x2="1" y2="23"/></svg></span>
+      <span>إنهاء</span>
+    </button>
+    <button class="call-ctl" id="btn-call-spk" type="button">
+      <span class="call-ctl-ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg></span>
+      <span id="call-spk-lbl">سماعة الهاتف</span>
+    </button>
+  </div>
+</div>
+
+<div class="modal-bg" id="confirm-modal">
+  <div class="modal" style="max-width:360px">
+    <div class="modal-h"><span id="confirm-title">تأكيد الإجراء</span></div>
+    <div class="modal-b" id="confirm-msg" style="padding:16px 18px 8px"></div>
+    <div style="display:flex;gap:8px;padding:12px 16px 16px">
+      <button class="btn btn-sm btn-ghost" id="btn-confirm-no" type="button" style="flex:1;min-height:42px">إلغاء</button>
+      <button class="btn btn-sm btn-danger" id="btn-confirm-yes" type="button" style="flex:1;min-height:42px">تأكيد</button>
+    </div>
+  </div>
+</div>
+
 </body>
 </html>
