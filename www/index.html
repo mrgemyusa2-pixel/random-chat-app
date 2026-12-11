@@ -238,6 +238,46 @@ select.inp option{background:#0f172a;color:#fff}
 .gsum-stat.lose b{color:#f472b6}
 .gsum-stat span{font-size:11px;color:var(--muted);font-weight:700}
 
+
+.msg-row{touch-action:pan-y;transition:transform .16s ease-out}
+.msg-row.flash-hi .msg{box-shadow:0 0 0 2px var(--cyan),0 0 22px rgba(56,189,248,.45)}
+.msg-quote{background:rgba(0,0,0,.20);border-right:3px solid var(--cyan);border-radius:10px;padding:5px 9px;margin-bottom:6px;font-size:12px;cursor:pointer;text-align:start}
+.msg-quote-who{font-size:10.5px;font-weight:900;color:var(--cyan);margin-bottom:1px}
+.msg-quote-txt{opacity:.88;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:220px;display:block}
+.msg-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:4px}
+.msg-rep-btn{background:none;border:none;color:inherit;opacity:.65;font-size:12px;cursor:pointer;padding:0 2px;line-height:1}
+.reply-bar{display:none;align-items:center;justify-content:space-between;gap:8px;padding:8px 12px;background:var(--glass-strong);border-top:1px solid var(--border);border-right:3px solid var(--cyan);flex-shrink:0}
+.reply-bar.open{display:flex}
+.reply-bar-info{min-width:0;flex:1}
+.reply-bar-who{font-size:11px;font-weight:900;color:var(--cyan)}
+.reply-bar-txt{font-size:12px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.vip-unlock-tray{display:none;flex-direction:column;gap:7px;padding:10px 12px;background:var(--glass-strong);border-top:1px solid var(--border);flex-shrink:0}
+.vip-unlock-tray.open{display:flex}
+.vip-u-btn{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 12px;border-radius:13px;background:var(--surface);border:1px solid var(--border);color:var(--text);font-family:inherit;font-size:12.5px;font-weight:800;cursor:pointer}
+.vip-u-btn.unlocked{border-color:rgba(16,185,129,.55);background:rgba(16,185,129,.12)}
+.vip-u-btn.locked{opacity:.65}
+.vip-u-pill{font-size:10.5px;font-weight:900;padding:2px 8px;border-radius:999px;background:rgba(56,189,248,.16);color:var(--cyan)}
+.vip-u-btn.unlocked .vip-u-pill{background:rgba(16,185,129,.22);color:#34d399}
+.vip-u-btn.locked .vip-u-pill{background:rgba(148,163,184,.18);color:var(--muted)}
+.vip-unlock-card{width:100%;max-width:340px;padding:14px 16px;border-radius:18px;text-align:center;animation:vipDrop .45s ease-out;position:relative;overflow:hidden}
+.vip-unlock-card.t-vip{background:linear-gradient(145deg,rgba(245,158,11,.22),rgba(180,83,9,.14));border:1.5px solid rgba(251,191,36,.7);box-shadow:0 6px 24px rgba(245,158,11,.25)}
+.vip-unlock-card.t-plus{background:linear-gradient(145deg,rgba(56,189,248,.24),rgba(37,99,235,.20));border:1.5px solid rgba(56,189,248,.75);box-shadow:0 6px 28px rgba(56,189,248,.32)}
+.vip-unlock-card.t-premium{background:linear-gradient(145deg,rgba(236,72,153,.30),rgba(124,58,237,.32),rgba(245,158,11,.20));border:2px solid rgba(244,114,182,.85);box-shadow:0 0 34px rgba(236,72,153,.42)}
+.vip-unlock-card::after{content:"";position:absolute;top:0;left:-100%;width:60%;height:100%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.18),transparent);animation:shimmer 2.8s infinite;pointer-events:none}
+.chat-img{max-width:220px;max-height:260px;border-radius:12px;display:block;margin-top:4px;cursor:pointer;object-fit:cover;border:1px solid rgba(255,255,255,.15)}
+.voice-msg{display:flex;align-items:center;gap:8px;min-width:195px;margin-top:4px;padding:4px 2px}
+.v-play-btn{width:34px;height:34px;border-radius:50%;border:none;background:rgba(255,255,255,.20);color:#fff;font-size:13px;cursor:pointer;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.v-track{flex:1;height:5px;border-radius:999px;background:rgba(255,255,255,.22);overflow:hidden;position:relative}
+.v-fill{height:100%;width:0%;background:#38bdf8;border-radius:999px;transition:width .1s linear}
+.v-dur{font-size:11px;font-weight:800;opacity:.88;min-width:34px;text-align:end}
+.rec-bar{display:none;align-items:center;justify-content:space-between;gap:8px;padding:10px 12px;background:rgba(239,68,68,.16);border-top:1px solid rgba(239,68,68,.4);flex-shrink:0}
+.rec-bar.open{display:flex}
+.rec-dot{width:10px;height:10px;border-radius:50%;background:#ef4444;animation:pulse 1s infinite;display:inline-block;margin-inline-end:6px}
+.call-bar{display:none;align-items:center;justify-content:space-between;gap:8px;padding:9px 12px;background:linear-gradient(135deg,rgba(16,185,129,.22),rgba(37,99,235,.22));border-bottom:1px solid rgba(16,185,129,.45);flex-shrink:0;z-index:12}
+.call-bar.open{display:flex}
+.call-bar.ring{background:linear-gradient(135deg,rgba(236,72,153,.24),rgba(124,58,237,.26));border-bottom-color:rgba(244,114,182,.55)}
+.img-modal-img{max-width:100%;max-height:76dvh;border-radius:14px;object-fit:contain;margin:0 auto;display:block}
+
 </style>
 </head>
 <body>
@@ -359,6 +399,14 @@ select.inp option{background:#0f172a;color:#fff}
       <span>هل تريد إنهاء المحادثة؟</span>
       <div style="display:flex;gap:6px"><button class="btn btn-sm btn-danger" id="btn-end-yes" type="button">تأكيد الإنهاء</button><button class="btn btn-sm btn-ghost" id="btn-end-no" type="button">تراجع</button></div>
     </div>
+    <div class="call-bar ring" id="call-ring-bar">
+      <span style="font-size:12.5px;font-weight:900">📞 مكالمة صوتية واردة...</span>
+      <div style="display:flex;gap:6px"><button class="btn btn-sm" id="btn-call-acc" type="button" style="background:var(--ok);color:#fff">✅ رد</button><button class="btn btn-sm btn-danger" id="btn-call-rej" type="button">❌ رفض</button></div>
+    </div>
+    <div class="call-bar" id="call-bar">
+      <span style="font-size:12.5px;font-weight:900" id="call-status-txt">🎙️ جاري الاتصال...</span>
+      <div style="display:flex;gap:6px"><button class="btn btn-sm btn-ghost" id="btn-call-mute" type="button">🎙️ كتم</button><button class="btn btn-sm btn-danger" id="btn-call-end" type="button">📵 إنهاء</button></div>
+    </div>
     <div class="game-dock" id="game-dock">
       <div class="game-head">
         <div class="game-title" id="game-title">🎮 اللعبة</div>
@@ -398,11 +446,30 @@ select.inp option{background:#0f172a;color:#fff}
       <button class="game-pick-btn" data-game="xo" type="button"><span class="game-pick-ic">❌⭕</span><span><span class="game-pick-t">إكس أو (X-O)</span><span class="game-pick-s">تحدي الذكاء السريع</span></span></button>
       <button class="game-pick-btn" data-game="rps" type="button"><span class="game-pick-ic">✊✋✌️</span><span><span class="game-pick-t">حجر ورقة مقص</span><span class="game-pick-s">الأفضل من 3 جولات</span></span></button>
     </div>
+    <div class="vip-unlock-tray" id="vip-unlock-tray">
+      <button class="vip-u-btn" id="btn-u-img" data-feat="img" type="button"><span>🖼️ فتح إرسال واستقبال الصور</span><span class="vip-u-pill" id="pill-u-img">VIP+</span></button>
+      <button class="vip-u-btn" id="btn-u-voice" data-feat="voice" type="button"><span>🎤 فتح التسجيلات الصوتية</span><span class="vip-u-pill" id="pill-u-voice">Plus+</span></button>
+      <button class="vip-u-btn" id="btn-u-call" data-feat="call" type="button"><span>📞 فتح المكالمة الصوتية</span><span class="vip-u-pill" id="pill-u-call">Premium</span></button>
+    </div>
+    <div class="reply-bar" id="reply-bar">
+      <div class="reply-bar-info"><div class="reply-bar-who" id="reply-bar-who"></div><div class="reply-bar-txt" id="reply-bar-txt"></div></div>
+      <button class="btn btn-sm btn-ghost" id="btn-reply-cancel" type="button">&#215;</button>
+    </div>
+    <div class="rec-bar" id="rec-bar">
+      <span style="font-size:13px;font-weight:900"><span class="rec-dot"></span>جاري التسجيل... <span id="rec-time">00:00</span></span>
+      <div style="display:flex;gap:6px"><button class="btn btn-sm btn-ghost" id="btn-rec-cancel" type="button">إلغاء</button><button class="btn btn-sm" id="btn-rec-send" type="button" style="background:var(--ok);color:#fff">إرسال ⬆️</button></div>
+    </div>
+    <input type="file" id="inp-img-file" accept="image/*" style="display:none"/>
+    <audio id="remote-audio" autoplay playsinline></audio>
     <form class="composer" id="form-chat">
-      <button class="btn btn-sm btn-ghost" id="btn-games" type="button" style="height:44px;width:44px;padding:0;font-size:18px" title="ألعاب">🎮</button>
-      <button class="btn btn-sm btn-ghost" id="btn-emoji" type="button" style="height:44px;width:44px;padding:0;font-size:18px">😊</button>
+      <button class="btn btn-sm btn-gold" id="btn-vip-unlock" type="button" style="display:none;height:44px;width:40px;padding:0;font-size:17px" title="مزايا VIP">⭐</button>
+      <button class="btn btn-sm btn-ghost" id="btn-img" type="button" style="display:none;height:44px;width:40px;padding:0;font-size:17px" title="إرسال صورة">🖼️</button>
+      <button class="btn btn-sm btn-ghost" id="btn-mic" type="button" style="display:none;height:44px;width:40px;padding:0;font-size:17px" title="تسجيل صوتي">🎤</button>
+      <button class="btn btn-sm btn-ghost" id="btn-call" type="button" style="display:none;height:44px;width:40px;padding:0;font-size:17px" title="مكالمة صوتية">📞</button>
+      <button class="btn btn-sm btn-ghost" id="btn-games" type="button" style="height:44px;width:40px;padding:0;font-size:17px" title="ألعاب">🎮</button>
+      <button class="btn btn-sm btn-ghost" id="btn-emoji" type="button" style="height:44px;width:40px;padding:0;font-size:17px">😊</button>
       <input autocomplete="off" id="inp-msg" maxlength="1000" placeholder="اكتب رسالتك هنا..." type="text"/>
-      <button class="btn btn-sm" id="btn-send" type="submit" style="height:44px;padding:0 18px;background:linear-gradient(135deg,var(--blue),var(--purple));color:#fff;font-size:14px">إرسال</button>
+      <button class="btn btn-sm" id="btn-send" type="submit" style="height:44px;padding:0 15px;background:linear-gradient(135deg,var(--blue),var(--purple));color:#fff;font-size:14px">إرسال</button>
     </form>
     <div class="ended-bar" id="ended-bar">
       <button class="btn btn-mega" id="btn-find-next" type="button" style="flex:1;min-height:46px;font-size:15px">🔍 البحث عن شخص آخر</button>
@@ -472,7 +539,7 @@ select.inp option{background:#0f172a;color:#fff}
     <div class="scroll-page">
       <div class="card">
         <div style="font-size:15px;font-weight:900;margin-bottom:6px">الإعدادات</div>
-        <div class="set-row"><div><div class="mini-title">المؤثرات الصوتية</div><div class="mini-desc">صوت خفيف عند الاتصال ووصول الرسائل</div></div><div class="switch on" id="sw-sound" role="switch" aria-checked="true"></div></div>
+         <div class="set-row"><div><div class="mini-title">المؤثرات الصوتية</div><div class="mini-desc">صوت خفيف عند الاتصال ووصول الرسائل</div></div><div class="switch on" id="sw-sound" role="switch" aria-checked="true"></div></div>
         <div class="set-row"><div><div class="mini-title">الاهتزاز اللمسي</div><div class="mini-desc">اهتزاز خفيف عند الأحداث المهمة</div></div><div class="switch on" id="sw-vibe" role="switch" aria-checked="true"></div></div>
         <div class="set-row"><div><div class="mini-title">الوضع الداكن</div><div class="mini-desc">التصميم الليلي الافتراضي المريح للعين</div></div><div class="switch on" id="sw-dark" role="switch" aria-checked="true"></div></div>
       </div>
@@ -523,7 +590,7 @@ select.inp option{background:#0f172a;color:#fff}
     <button class="nav-item active" data-go="scr-home" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg><span>الرئيسية</span></button>
     <button class="nav-item" data-go="scr-vip" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><span>VIP</span></button>
     <button class="nav-item" data-go="scr-privacy" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg><span>الأمان</span></button>
-     <button class="nav-item" data-go="scr-settings" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg><span>الإعدادات</span></button>
+    <button class="nav-item" data-go="scr-settings" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg><span>الإعدادات</span></button>
   </nav>
 </div>
 
@@ -535,6 +602,7 @@ select.inp option{background:#0f172a;color:#fff}
 <div class="modal-bg" id="report-modal"><div class="modal"><div class="modal-h"><span>اختر سبب الإبلاغ</span><button class="btn btn-sm btn-ghost" id="btn-rep-cancel" type="button">&#215;</button></div><div class="modal-b"><button class="btn btn-ghost rep-opt" data-rep="ألفاظ مسيئة" type="button">🤬 ألفاظ مسيئة أو سب</button><button class="btn btn-ghost rep-opt" data-rep="إزعاج أو سبام" type="button">📢 إزعاج أو رسائل مكررة</button><button class="btn btn-ghost rep-opt" data-rep="محتوى غير لائق" type="button">⚠️ محتوى غير لائق أو روابط</button></div></div></div>
 <div class="modal-bg" id="doc-modal"><div class="modal"><div class="modal-h"><span id="doc-title"></span><button class="btn btn-sm btn-ghost" id="btn-doc-close" type="button">&#215;</button></div><div class="modal-b" id="doc-body"></div><div id="doc-wa-wrap" style="display:none;padding:0 16px 16px"><a class="btn btn-sm btn-wa" id="doc-wa-btn" href="https://wa.me/201043259575" target="_blank" rel="noopener noreferrer" style="width:100%;min-height:44px;font-size:14px">💬 تواصل واتساب الآن</a></div></div></div>
 <div class="modal-bg" id="game-summary-modal"><div class="modal gsum-box"><div class="gsum-ico" id="gsum-ico">🏆</div><div class="gsum-title" id="gsum-title">النتيجة النهائية</div><div class="gsum-sub" id="gsum-sub"></div><div class="gsum-grid"><div class="gsum-stat win"><b id="gsum-me">0</b><span>فوزك</span></div><div class="gsum-stat"><b id="gsum-draw">0</b><span>تعادل</span></div><div class="gsum-stat lose"><b id="gsum-peer">0</b><span>المجهول</span></div></div><button class="btn btn-mega" id="btn-gsum-ok" type="button" style="min-height:44px;font-size:14.5px">متابعة الدردشة 💬</button></div></div>
+<div class="modal-bg" id="img-viewer-modal"><div class="modal" style="background:rgba(6,7,13,.96)"><div class="modal-h"><span>عرض الصورة</span><button class="btn btn-sm btn-ghost" id="btn-imgv-close" type="button">&#215;</button></div><div class="modal-b" style="padding:12px"><img id="img-viewer-el" class="img-modal-img" alt="صورة"/></div></div></div>
 
 <script>
 window.onerror = function(msg){
@@ -565,6 +633,9 @@ window.onerror = function(msg){
   var RPS_ICONS = { rock: "✊ حجر", paper: "✋ ورقة", scissors: "✌️ مقص" };
   var RPS_EMOJI = { rock: "✊", paper: "✋", scissors: "✌️" };
   var activeGame = null, activeInviteRow = null, myXoSymbol = "X", rpsLocked = false, turnTimerInt = null, turnEndTs = 0;
+  var unlockedFeatures = { img: false, voice: false, call: false }, replyingTo = null, msgSeq = 0;
+  var mediaRec = null, recChunks = [], recTimerInt = null, recStartTs = 0, recStream = null, recCanceled = false;
+  var callPc = null, callStream = null, callState = "idle", callMuted = false, callTimerInt = null, callStartTs = 0;
 
   function getFP(){
     try{
@@ -615,6 +686,35 @@ window.onerror = function(msg){
     $("vip-ctrl-label").textContent = meta.badge;
     $("ctrl-country-wrap").style.display = (myTier === "plus" || myTier === "premium") ? "block" : "none";
     $("ctrl-gender-wrap").style.display = (myTier === "premium") ? "block" : "none";
+    syncUnlockTrayUI();
+  }
+  function syncUnlockTrayUI(){
+    var rank = myTier === "premium" ? 3 : (myTier === "plus" ? 2 : (myTier === "vip" ? 1 : 0));
+    $("btn-vip-unlock").style.display = (rank >= 1) ? "inline-flex" : "none";
+    $("btn-img").style.display = unlockedFeatures.img ? "inline-flex" : "none";
+    $("btn-mic").style.display = unlockedFeatures.voice ? "inline-flex" : "none";
+    $("btn-call").style.display = unlockedFeatures.call ? "inline-flex" : "none";
+    var map = [
+      { id: "btn-u-img", pill: "pill-u-img", feat: "img", req: 1, reqLbl: "VIP+" },
+      { id: "btn-u-voice", pill: "pill-u-voice", feat: "voice", req: 2, reqLbl: "Plus+" },
+      { id: "btn-u-call", pill: "pill-u-call", feat: "call", req: 3, reqLbl: "Premium" }
+    ];
+    map.forEach(function(item){
+      var b = $(item.id), p = $(item.pill);
+      if(!b || !p) return;
+      b.classList.remove("unlocked", "locked");
+      if(unlockedFeatures[item.feat]){ b.classList.add("unlocked"); p.textContent = "✅ مفتوحة"; }
+      else if(rank >= item.req){ p.textContent = "🔓 افتح للطرفين"; }
+      else { b.classList.add("locked"); p.textContent = "🔒 " + item.reqLbl; }
+    });
+  }
+  function resetSessionFeatures(){
+    unlockedFeatures = { img: false, voice: false, call: false };
+    clearReplyTo();
+    stopVoiceRec(false);
+    endVoiceCall(false);
+    $("vip-unlock-tray").classList.remove("open");
+    syncUnlockTrayUI();
   }
 
   function showPage(id){
@@ -645,9 +745,45 @@ window.onerror = function(msg){
   setInterval(function(){ if(ws && ws.readyState === 1) try{ ws.send(JSON.stringify({type:"ping"})); }catch(e){} }, 25000);
 
   function nowTime(){ var d = new Date(); return String(d.getHours()).padStart(2,"0") + ":" + String(d.getMinutes()).padStart(2,"0"); }
-  function addMsg(cls, text, tier){
+  function genMsgId(){ msgSeq += 1; return "m_" + Date.now().toString(36) + "_" + msgSeq; }
+  function setReplyTo(id, previewTxt, sender){
+    replyingTo = { id: id || "", text: String(previewTxt || "").slice(0, 100), sender: sender };
+    $("reply-bar-who").textContent = "الرد على " + (sender === "me" ? "نفسك" : "الشخص المجهول");
+    $("reply-bar-txt").textContent = replyingTo.text;
+    $("reply-bar").classList.add("open");
+    $("inp-msg").focus();
+  }
+  function clearReplyTo(){ replyingTo = null; $("reply-bar").classList.remove("open"); }
+  function attachSwipeReply(row, msgId, previewTxt, isMe){
+    var sx = 0, sy = 0, dx = 0, tracking = false, fired = false;
+    row.addEventListener("touchstart", function(e){
+      if(!e.touches || e.touches.length !== 1) return;
+      sx = e.touches[0].clientX; sy = e.touches[0].clientY; dx = 0; tracking = true; fired = false;
+      row.style.transition = "none";
+    }, {passive:true});
+    row.addEventListener("touchmove", function(e){
+      if(!tracking || !e.touches || e.touches.length !== 1) return;
+      var cx = e.touches[0].clientX - sx, cy = e.touches[0].clientY - sy;
+      if(!fired && Math.abs(cy) > Math.abs(cx) && Math.abs(cy) > 10){ tracking = false; row.style.transform = ""; return; }
+      if(Math.abs(cx) > 10){
+        dx = Math.max(-64, Math.min(64, cx));
+        row.style.transform = "translateX(" + dx + "px)";
+        if(Math.abs(dx) >= 42 && !fired){ fired = true; vibe(18); }
+      }
+    }, {passive:true});
+    function endSwipe(){
+      row.style.transition = "transform .16s ease-out";
+      row.style.transform = "";
+      if(fired) setReplyTo(msgId, previewTxt, isMe ? "me" : "peer");
+      tracking = false; fired = false; dx = 0;
+    }
+    row.addEventListener("touchend", endSwipe, {passive:true});
+    row.addEventListener("touchcancel", endSwipe, {passive:true});
+  }
+  function buildBubbleShell(cls, tier, msgId, replyTo, previewTxt){
     var row = document.createElement("div");
     row.className = "msg-row " + cls;
+    if(msgId) row.setAttribute("data-mid", msgId);
     var div = document.createElement("div");
     var tCls = (tier && tier !== "free") ? (" tier-" + tier) : "";
     div.className = "msg " + cls + tCls;
@@ -655,10 +791,79 @@ window.onerror = function(msg){
       var tag = document.createElement("div"); tag.className = "msg-tag"; tag.textContent = TIER_META[tier].tag;
       div.appendChild(tag);
     }
-    var body = document.createElement("span"); body.textContent = text; div.appendChild(body);
-    if(cls === "me" || cls === "peer"){ var tm = document.createElement("span"); tm.className = "msg-tm"; tm.textContent = nowTime(); div.appendChild(tm); }
+    if(replyTo && (replyTo.text || replyTo.id)){
+      var q = document.createElement("div"); q.className = "msg-quote";
+      var qw = document.createElement("div"); qw.className = "msg-quote-who";
+      qw.textContent = replyTo.sender === "me" ? "أنت" : "الشخص المجهول";
+      var qt = document.createElement("span"); qt.className = "msg-quote-txt";
+      qt.textContent = replyTo.text || "رسالة";
+      q.appendChild(qw); q.appendChild(qt);
+      if(replyTo.id){
+        q.onclick = function(){
+          var target = document.querySelector('[data-mid="' + replyTo.id.replace(/"/g, "") + '"]');
+          if(target){
+            target.scrollIntoView({behavior:"smooth",block:"center"});
+            target.classList.add("flash-hi");
+            setTimeout(function(){ target.classList.remove("flash-hi"); }, 1200);
+          }
+        };
+      }
+      div.appendChild(q);
+    }
+    return { row: row, div: div };
+  }
+  function finalizeBubble(row, div, cls, msgId, previewTxt){
+    if(cls === "me" || cls === "peer"){
+      var ft = document.createElement("div"); ft.className = "msg-foot";
+      var rb = document.createElement("button"); rb.type = "button"; rb.className = "msg-rep-btn"; rb.textContent = "↩️"; rb.title = "رد";
+      rb.onclick = function(){ setReplyTo(msgId, previewTxt, cls); };
+      var tm = document.createElement("span"); tm.className = "msg-tm"; tm.style.marginTop = "0"; tm.textContent = nowTime();
+      ft.appendChild(rb); ft.appendChild(tm);
+      div.appendChild(ft);
+      attachSwipeReply(row, msgId, previewTxt, cls === "me");
+    }
     row.appendChild(div);
     var box = $("msgs"); box.appendChild(row); box.scrollTop = box.scrollHeight;
+  }
+  function addMsg(cls, text, tier, msgId, replyTo){
+    var sh = buildBubbleShell(cls, tier, msgId, replyTo, text);
+    var body = document.createElement("span"); body.textContent = text;
+    sh.div.appendChild(body);
+    finalizeBubble(sh.row, sh.div, cls, msgId, text);
+  }
+  function addMediaImgMsg(cls, dataUrl, tier, msgId, replyTo){
+    var sh = buildBubbleShell(cls, tier, msgId, replyTo, "📷 صورة");
+    var img = document.createElement("img"); img.className = "chat-img"; img.src = dataUrl; img.alt = "صورة";
+    img.onclick = function(){ $("img-viewer-el").src = dataUrl; $("img-viewer-modal").classList.add("open"); };
+    sh.div.appendChild(img);
+    finalizeBubble(sh.row, sh.div, cls, msgId, "📷 صورة");
+  }
+  function fmtDur(sec){
+    var s = Math.max(0, Math.round(sec || 0));
+    return String(Math.floor(s / 60)) + ":" + String(s % 60).padStart(2, "0");
+  }
+  function addMediaVoiceMsg(cls, dataUrl, dur, tier, msgId, replyTo){
+    var sh = buildBubbleShell(cls, tier, msgId, replyTo, "🎤 رسالة صوتية");
+    var wrap = document.createElement("div"); wrap.className = "voice-msg";
+    var playBtn = document.createElement("button"); playBtn.type = "button"; playBtn.className = "v-play-btn"; playBtn.textContent = "▶";
+    var track = document.createElement("div"); track.className = "v-track";
+    var fill = document.createElement("div"); fill.className = "v-fill"; track.appendChild(fill);
+    var durEl = document.createElement("span"); durEl.className = "v-dur"; durEl.textContent = fmtDur(dur);
+    var aud = new Audio(dataUrl);
+    playBtn.onclick = function(){
+      if(aud.paused){ aud.play().catch(function(){}); playBtn.textContent = "⏸"; }
+      else { aud.pause(); playBtn.textContent = "▶"; }
+    };
+    aud.ontimeupdate = function(){
+      if(aud.duration && isFinite(aud.duration)){
+        fill.style.width = Math.min(100, (aud.currentTime / aud.duration) * 100) + "%";
+        durEl.textContent = fmtDur(aud.currentTime);
+      }
+    };
+    aud.onended = function(){ playBtn.textContent = "▶"; fill.style.width = "0%"; durEl.textContent = fmtDur(dur); };
+    wrap.appendChild(playBtn); wrap.appendChild(track); wrap.appendChild(durEl);
+    sh.div.appendChild(wrap);
+    finalizeBubble(sh.row, sh.div, cls, msgId, "🎤 رسالة صوتية");
   }
   function openVipPitchModal(tier){
     var meta = TIER_META[tier] || TIER_META.vip;
@@ -702,16 +907,25 @@ window.onerror = function(msg){
     $("chat-conn-dot").classList.add("off");
     $("form-chat").style.display = "none";
     $("emoji-tray").classList.remove("open");
-    resetGameUI();
+    resetGameUI(); resetSessionFeatures();
     $("end-confirm-bar").classList.remove("open");
     $("ended-bar").classList.add("open");
     addMsg("sys", "غادر الشخص المجهول المحادثة — اضغط البحث للبدء من جديد");
   }
 
   function closeP2P(){ if(dc){ try{dc.close();}catch(e){} dc=null; } if(pc){ try{pc.close();}catch(e){} pc=null; } }
+  function flipClientReply(r){
+    if(!r || typeof r !== "object") return null;
+    return { id: r.id || "", text: r.text || "", sender: r.sender === "me" ? "peer" : "me" };
+  }
   function bindDC(ch){
     ch.onmessage = function(e){
-      try{ var m = JSON.parse(e.data); if(m.type === "chat" && m.text){ $("ui-typing").textContent=""; localPairMsgs++; addMsg("peer", m.text, peerTier); peerBeep(); vibe(25); notifyPhone("صدفة - رسالة جديدة", m.text); } }catch(err){}
+      try{
+        var m = JSON.parse(e.data);
+        if(m.type === "chat" && m.text){ $("ui-typing").textContent=""; localPairMsgs++; addMsg("peer", m.text, peerTier, m.msgId || "", flipClientReply(m.replyTo)); peerBeep(); vibe(25); notifyPhone("صدفة - رسالة جديدة", m.text); }
+        else if(m.type === "media_img" && m.data && unlockedFeatures.img){ localPairMsgs++; addMediaImgMsg("peer", m.data, peerTier, m.msgId || "", flipClientReply(m.replyTo)); peerBeep(); vibe(25); notifyPhone("صدفة", "أرسل لك صورة 📷"); }
+        else if(m.type === "media_voice" && m.data && unlockedFeatures.voice){ localPairMsgs++; addMediaVoiceMsg("peer", m.data, m.dur || 0, peerTier, m.msgId || "", flipClientReply(m.replyTo)); peerBeep(); vibe(25); notifyPhone("صدفة", "أرسل لك رسالة صوتية 🎤"); }
+      }catch(err){}
     };
   }
   function startP2P(initiator){
@@ -740,7 +954,7 @@ window.onerror = function(msg){
   function activateChat(isCaller, peerCountry, pTier, commonHobbies, fallbackMatch){
     clearInterval(phraseTimer); $("match-flash").classList.add("show"); setTimeout(function(){ $("match-flash").classList.remove("show"); }, 350);
     appState = "chatting"; localPairMsgs = 0; localMsgTimes = []; lastLocalMsg = ""; localDupCount = 0; peerTier = TIER_META[pTier] ? pTier : "free";
-    $("end-confirm-bar").classList.remove("open"); $("emoji-tray").classList.remove("open"); $("ended-bar").classList.remove("open"); resetGameUI();
+    $("end-confirm-bar").classList.remove("open"); $("emoji-tray").classList.remove("open"); $("ended-bar").classList.remove("open"); resetGameUI(); resetSessionFeatures();
     $("form-chat").style.display = "flex"; $("chat-conn-txt").textContent = "متصل الآن • 00:00"; $("chat-conn-dot").classList.remove("off");
     clearInterval(chatTimer); chatStartTs = Date.now();
     chatTimer = setInterval(function(){
@@ -1000,6 +1214,189 @@ window.onerror = function(msg){
     }
   }
 
+
+  function showFeatureUnlockCard(feat, byTier, by){
+    var meta = TIER_META[byTier] || TIER_META.vip;
+    var featNames = {
+      img: "إرسال واستقبال الصور 🖼️",
+      voice: "التسجيلات الصوتية 🎤",
+      call: "المكالمة الصوتية المباشرة 📞"
+    };
+    var row = document.createElement("div"); row.className = "msg-row sys";
+    var card = document.createElement("div"); card.className = "vip-unlock-card " + meta.cls;
+    var t1 = document.createElement("div"); t1.className = "vip-enter-title";
+    t1.textContent = (by === "me") ? ("✨ فتحت ميزة " + featNames[feat]) : (meta.ico + " هدية من " + meta.badge + "!");
+    var t2 = document.createElement("div"); t2.className = "vip-enter-sub";
+    if(by === "me"){
+      t2.textContent = "تم تفعيل الميزة لك وللطرف الآخر طوال هذه المحادثة فقط.";
+    } else {
+      t2.textContent = "فتح لك الطرف الآخر ميزة " + featNames[feat] + " لأنه عضو " + meta.label + " المميز — استمتعا بها طوال هذه المحادثة!";
+    }
+    card.appendChild(t1); card.appendChild(t2);
+    row.appendChild(card); $("msgs").appendChild(row); scrollMsgsBottom();
+    vipChime(byTier); vibe([45, 35, 70]);
+  }
+
+  function sendCompressedImage(file){
+    if(!file || !unlockedFeatures.img || appState !== "chatting") return;
+    var reader = new FileReader();
+    reader.onload = function(ev){
+      var img = new Image();
+      img.onload = function(){
+        var maxSide = 900, w = img.width, h = img.height;
+        if(w > maxSide || h > maxSide){
+          if(w >= h){ h = Math.round(h * maxSide / w); w = maxSide; }
+          else { w = Math.round(w * maxSide / h); h = maxSide; }
+        }
+        var c = document.createElement("canvas"); c.width = w; c.height = h;
+        c.getContext("2d").drawImage(img, 0, 0, w, h);
+        var dataUrl = c.toDataURL("image/jpeg", 0.72);
+        if(dataUrl.length > 260000) dataUrl = c.toDataURL("image/jpeg", 0.50);
+        if(dataUrl.length > 430000){ toast("حجم الصورة كبير جداً، اختر صورة أصغر"); return; }
+        var mid = genMsgId(), rep = replyingTo ? Object.assign({}, replyingTo) : null;
+        clearReplyTo(); localPairMsgs++;
+        addMediaImgMsg("me", dataUrl, myTier, mid, rep);
+        var payload = JSON.stringify({ type: "media_img", data: dataUrl, msgId: mid, replyTo: rep });
+        if(dc && dc.readyState === "open" && payload.length < 180000){ try{ dc.send(payload); return; }catch(e){} }
+        if(ws && ws.readyState === 1) ws.send(payload);
+      };
+      img.src = ev.target.result;
+    };
+    reader.readAsDataURL(file);
+  }
+
+  function startVoiceRec(){
+    if(!unlockedFeatures.voice || appState !== "chatting" || mediaRec) return;
+    if(!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia){ toast("المتصفح لا يدعم التسجيل الصوتي"); return; }
+    navigator.mediaDevices.getUserMedia({ audio: true }).then(function(stream){
+      recStream = stream; recChunks = []; recCanceled = false;
+      var opts = {};
+      if(window.MediaRecorder && MediaRecorder.isTypeSupported && MediaRecorder.isTypeSupported("audio/webm;codecs=opus")) opts.mimeType = "audio/webm;codecs=opus";
+      mediaRec = new MediaRecorder(stream, opts);
+      mediaRec.ondataavailable = function(e){ if(e.data && e.data.size > 0) recChunks.push(e.data); };
+      mediaRec.onstop = function(){
+        var dur = Math.max(1, Math.round((Date.now() - recStartTs) / 1000));
+        if(recStream){ recStream.getTracks().forEach(function(t){ t.stop(); }); recStream = null; }
+        var blob = new Blob(recChunks, { type: (mediaRec && mediaRec.mimeType) || "audio/webm" });
+        mediaRec = null; clearInterval(recTimerInt); $("rec-bar").classList.remove("open");
+        if(recCanceled || blob.size < 400) return;
+        var fr = new FileReader();
+        fr.onload = function(){
+          var dataUrl = fr.result;
+          if(!dataUrl || dataUrl.length > 520000){ toast("التسجيل طويل جداً"); return; }
+          var mid = genMsgId(), rep = replyingTo ? Object.assign({}, replyingTo) : null;
+          clearReplyTo(); localPairMsgs++;
+          addMediaVoiceMsg("me", dataUrl, dur, myTier, mid, rep);
+          var payload = JSON.stringify({ type: "media_voice", data: dataUrl, dur: dur, msgId: mid, replyTo: rep });
+          if(ws && ws.readyState === 1) ws.send(payload);
+        };
+        fr.readAsDataURL(blob);
+      };
+      recStartTs = Date.now();
+      $("rec-time").textContent = "00:00";
+      $("rec-bar").classList.add("open");
+      mediaRec.start();
+      recTimerInt = setInterval(function(){
+        var s = Math.floor((Date.now() - recStartTs) / 1000);
+        $("rec-time").textContent = "00:" + String(s).padStart(2, "0");
+        if(s >= 30) stopVoiceRec(true);
+      }, 300);
+    }).catch(function(){ toast("يرجى السماح بصلاحية الميكروفون للتسجيل"); });
+  }
+  function stopVoiceRec(sendIt){
+    clearInterval(recTimerInt);
+    $("rec-bar").classList.remove("open");
+    recCanceled = !sendIt;
+    if(mediaRec && mediaRec.state !== "inactive"){ try{ mediaRec.stop(); }catch(e){} }
+    else if(recStream){ recStream.getTracks().forEach(function(t){ t.stop(); }); recStream = null; mediaRec = null; }
+  }
+
+  function updateCallUI(){
+    $("call-ring-bar").classList.toggle("open", callState === "ringing");
+    $("call-bar").classList.toggle("open", callState === "calling" || callState === "active");
+    $("btn-call-mute").textContent = callMuted ? "🔇 إلغاء الكتم" : "🎙️ كتم";
+  }
+  function endVoiceCall(notifyPeer){
+    clearInterval(callTimerInt);
+    if(notifyPeer && ws && ws.readyState === 1) ws.send(JSON.stringify({ type: "call_ctrl", action: "end" }));
+    if(callPc){ try{ callPc.close(); }catch(e){} callPc = null; }
+    if(callStream){ callStream.getTracks().forEach(function(t){ t.stop(); }); callStream = null; }
+    var ra = $("remote-audio"); if(ra) ra.srcObject = null;
+    callState = "idle"; callMuted = false;
+    updateCallUI();
+  }
+  function initCallPC(isInitiator){
+    if(callPc){ try{ callPc.close(); }catch(e){} }
+    callPc = new RTCPeerConnection({iceServers:[{urls:"stun:stun.l.google.com:19302"},{urls:"stun:stun.cloudflare.com:3478"}]});
+    callPc.onicecandidate = function(e){
+      if(e.candidate && ws && ws.readyState === 1) ws.send(JSON.stringify({ type: "call_signal", payload: { candidate: e.candidate } }));
+    };
+    callPc.ontrack = function(e){
+      var ra = $("remote-audio");
+      if(ra && e.streams && e.streams[0]){ ra.srcObject = e.streams[0]; ra.play().catch(function(){}); }
+      if(callState !== "active"){
+        callState = "active"; callStartTs = Date.now();
+        clearInterval(callTimerInt);
+        callTimerInt = setInterval(function(){
+          if(callState !== "active"){ clearInterval(callTimerInt); return; }
+          var s = Math.floor((Date.now() - callStartTs) / 1000);
+          $("call-status-txt").textContent = "🎙️ مكالمة جارية • " + String(Math.floor(s/60)).padStart(2,"0") + ":" + String(s%60).padStart(2,"0");
+        }, 1000);
+        updateCallUI();
+      }
+    };
+    if(callStream) callStream.getTracks().forEach(function(t){ callPc.addTrack(t, callStream); });
+    if(isInitiator){
+      callPc.createOffer().then(function(o){ return callPc.setLocalDescription(o); }).then(function(){
+        if(ws && ws.readyState === 1) ws.send(JSON.stringify({ type: "call_signal", payload: { sdp: callPc.localDescription } }));
+      }).catch(function(){});
+    }
+  }
+  function startVoiceCall(){
+    if(!unlockedFeatures.call || appState !== "chatting" || callState !== "idle") return;
+    if(!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia){ toast("المكالمات غير مدعومة في هذا الجهاز"); return; }
+    navigator.mediaDevices.getUserMedia({ audio: true }).then(function(stream){
+      callStream = stream; callState = "calling"; callMuted = false;
+      $("call-status-txt").textContent = "📞 جاري الرنين على الطرف الآخر...";
+      updateCallUI();
+      if(ws && ws.readyState === 1) ws.send(JSON.stringify({ type: "call_ctrl", action: "ring" }));
+    }).catch(function(){ toast("يرجى السماح بصلاحية الميكروفون للمكالمة"); });
+  }
+  function acceptVoiceCall(){
+    if(callState !== "ringing") return;
+    navigator.mediaDevices.getUserMedia({ audio: true }).then(function(stream){
+      callStream = stream; callState = "calling"; callMuted = false;
+      $("call-status-txt").textContent = "🎙️ جاري ربط الصوت...";
+      updateCallUI();
+      initCallPC(false);
+      if(ws && ws.readyState === 1) ws.send(JSON.stringify({ type: "call_ctrl", action: "accept" }));
+    }).catch(function(){ toast("يرجى السماح بصلاحية الميكروفون"); endVoiceCall(true); });
+  }
+  function handleCallCtrl(d){
+    if(d.action === "ring" && unlockedFeatures.call){
+      if(callState !== "idle") return;
+      callState = "ringing"; updateCallUI();
+      vipChime("plus"); vibe([80, 50, 80]);
+      notifyPhone("صدفة", "مكالمة صوتية واردة 📞");
+    } else if(d.action === "accept" && callState === "calling"){
+      $("call-status-txt").textContent = "🎙️ جاري ربط الصوت...";
+      initCallPC(true);
+    } else if(d.action === "reject" || d.action === "end"){
+      if(callState !== "idle") toast(d.action === "reject" ? "تم رفض المكالمة" : "انتهت المكالمة الصوتية");
+      endVoiceCall(false);
+    }
+  }
+  function handleCallSignal(p){
+    if(!callPc || !p) return;
+    if(p.sdp){
+      callPc.setRemoteDescription(new RTCSessionDescription(p.sdp)).then(function(){
+        if(p.sdp.type === "offer") return callPc.createAnswer().then(function(a){ return callPc.setLocalDescription(a); }).then(function(){
+          if(ws && ws.readyState === 1) ws.send(JSON.stringify({ type: "call_signal", payload: { sdp: callPc.localDescription } }));
+        });
+      }).catch(function(){});
+    } else if(p.candidate) callPc.addIceCandidate(new RTCIceCandidate(p.candidate)).catch(function(){});
+  }
+
   function handleEvent(d){
     if(d.type === "online"){ realOnline = Number(d.count) || 0; renderOnline(); return; }
     if(d.type === "vip_status"){
@@ -1059,9 +1456,27 @@ window.onerror = function(msg){
       return;
     }
     if(d.type === "signal"){ handleSignal(d.payload); return; }
+    if(d.type === "feature_unlocked"){
+      if(d.feature === "img" || d.feature === "voice" || d.feature === "call"){
+        unlockedFeatures[d.feature] = true;
+        syncUnlockTrayUI();
+        showFeatureUnlockCard(d.feature, d.byTier || "vip", d.by || "peer");
+      }
+      return;
+    }
+    if(d.type === "media_img" && d.data){
+      if(!unlockedFeatures.img) return;
+      localPairMsgs++; addMediaImgMsg("peer", d.data, peerTier, d.msgId || "", d.replyTo || null); peerBeep(); vibe(25); notifyPhone("صدفة", "أرسل لك صورة 📷"); return;
+    }
+    if(d.type === "media_voice" && d.data){
+      if(!unlockedFeatures.voice) return;
+      localPairMsgs++; addMediaVoiceMsg("peer", d.data, d.dur || 0, peerTier, d.msgId || "", d.replyTo || null); peerBeep(); vibe(25); notifyPhone("صدفة", "أرسل لك رسالة صوتية 🎤"); return;
+    }
+    if(d.type === "call_ctrl"){ handleCallCtrl(d); return; }
+    if(d.type === "call_signal"){ handleCallSignal(d.payload); return; }
     if(d.type === "game"){ handleGameEvent(d); return; }
     if(d.type === "typing"){ $("ui-typing").textContent = d.isTyping ? "يكتب الآن..." : ""; return; }
-    if(d.type === "chat" && d.text){ $("ui-typing").textContent=""; localPairMsgs++; addMsg("peer", d.text, peerTier); peerBeep(); vibe(25); notifyPhone("صدفة - رسالة جديدة", d.text); return; }
+    if(d.type === "chat" && d.text){ $("ui-typing").textContent=""; localPairMsgs++; addMsg("peer", d.text, peerTier, d.msgId || "", d.replyTo || null); peerBeep(); vibe(25); notifyPhone("صدفة - رسالة جديدة", d.text); return; }
   }
   function saveVipFilters(){
     try{
@@ -1101,7 +1516,7 @@ window.onerror = function(msg){
   }
   function stopToHome(){
     clearTimeout(matchTimer); clearInterval(phraseTimer); clearTimeout(ovTimer); clearInterval(chatTimer); pendingEvents = []; closeP2P(); appState = "idle";
-    $("end-confirm-bar").classList.remove("open"); $("vip-overlay").classList.remove("show"); $("ended-bar").classList.remove("open"); resetGameUI();
+    $("end-confirm-bar").classList.remove("open"); $("vip-overlay").classList.remove("show"); $("ended-bar").classList.remove("open"); resetGameUI(); resetSessionFeatures();
     if(ws && ws.readyState === 1) ws.send(JSON.stringify({type:"stop"}));
     showPage("scr-home");
   }
@@ -1142,8 +1557,35 @@ window.onerror = function(msg){
     ws.send(JSON.stringify({type:"retry_ban_check"}));
   };
   $("btn-block").onclick = function(){ if(ws&&ws.readyState===1) ws.send(JSON.stringify({type:"block_user"})); toast("تم حظر هذا الشخص ولن يظهر لك مجدداً"); beginSearch(); };
-  $("btn-emoji").onclick = function(){ $("game-tray").classList.remove("open"); $("emoji-tray").classList.toggle("open"); };
-  $("btn-games").onclick = function(){ $("emoji-tray").classList.remove("open"); $("game-tray").classList.toggle("open"); };
+  $("btn-emoji").onclick = function(){ $("game-tray").classList.remove("open"); $("vip-unlock-tray").classList.remove("open"); $("emoji-tray").classList.toggle("open"); };
+  $("btn-games").onclick = function(){ $("emoji-tray").classList.remove("open"); $("vip-unlock-tray").classList.remove("open"); $("game-tray").classList.toggle("open"); };
+  $("btn-vip-unlock").onclick = function(){ $("emoji-tray").classList.remove("open"); $("game-tray").classList.remove("open"); syncUnlockTrayUI(); $("vip-unlock-tray").classList.toggle("open"); };
+  Array.prototype.forEach.call(document.querySelectorAll(".vip-u-btn"), function(b){
+    b.onclick = function(){
+      if(appState !== "chatting" || !ws || ws.readyState !== 1) return;
+      var feat = b.getAttribute("data-feat");
+      if(unlockedFeatures[feat]){ toast("هذه الميزة مفتوحة بالفعل في هذه المحادثة"); return; }
+      ws.send(JSON.stringify({type:"unlock_feature",feature:feat}));
+      $("vip-unlock-tray").classList.remove("open");
+    };
+  });
+  $("btn-reply-cancel").onclick = clearReplyTo;
+  $("btn-img").onclick = function(){ if(unlockedFeatures.img) $("inp-img-file").click(); };
+  $("inp-img-file").onchange = function(e){ if(e.target.files && e.target.files[0]) sendCompressedImage(e.target.files[0]); e.target.value = ""; };
+  $("btn-imgv-close").onclick = function(){ $("img-viewer-modal").classList.remove("open"); };
+  $("btn-mic").onclick = function(){ if(mediaRec) stopVoiceRec(true); else startVoiceRec(); };
+  $("btn-rec-cancel").onclick = function(){ stopVoiceRec(false); };
+  $("btn-rec-send").onclick = function(){ stopVoiceRec(true); };
+  $("btn-call").onclick = function(){ if(callState === "idle") startVoiceCall(); else endVoiceCall(true); };
+  $("btn-call-acc").onclick = acceptVoiceCall;
+  $("btn-call-rej").onclick = function(){ if(ws&&ws.readyState===1) ws.send(JSON.stringify({type:"call_ctrl",action:"reject"})); endVoiceCall(false); };
+  $("btn-call-end").onclick = function(){ endVoiceCall(true); };
+  $("btn-call-mute").onclick = function(){
+    if(!callStream) return;
+    callMuted = !callMuted;
+    callStream.getAudioTracks().forEach(function(t){ t.enabled = !callMuted; });
+    updateCallUI();
+  };
   Array.prototype.forEach.call(document.querySelectorAll(".game-pick-btn"), function(b){
     b.onclick = function(){
       if(appState !== "chatting" || !ws || ws.readyState !== 1) return;
@@ -1209,10 +1651,14 @@ window.onerror = function(msg){
       return;
     }
     localMsgTimes.push(now); localPairMsgs++;
-    inp.value=""; $("emoji-tray").classList.remove("open"); addMsg("me", text, myTier);
+    var mid = genMsgId(), rep = replyingTo ? Object.assign({}, replyingTo) : null;
+    clearReplyTo();
+    inp.value=""; $("emoji-tray").classList.remove("open"); $("vip-unlock-tray").classList.remove("open");
+    addMsg("me", text, myTier, mid, rep);
     if(ws&&ws.readyState===1) ws.send(JSON.stringify({type:"typing",isTyping:false}));
-    if(dc&&dc.readyState==="open"){ try{ dc.send(JSON.stringify({type:"chat",text:text})); return; }catch(err){} }
-    if(ws&&ws.readyState===1) ws.send(JSON.stringify({type:"chat",text:text}));
+    var chatPkt = JSON.stringify({type:"chat",text:text,msgId:mid,replyTo:rep});
+    if(dc&&dc.readyState==="open"){ try{ dc.send(chatPkt); return; }catch(err){} }
+    if(ws&&ws.readyState===1) ws.send(chatPkt);
   };
   $("inp-msg").oninput = function(){
     if(ws&&ws.readyState===1&&appState==="chatting"){
