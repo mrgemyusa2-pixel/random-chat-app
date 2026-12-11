@@ -168,6 +168,7 @@ select.inp option{background:#0f172a;color:#fff}
 .ban-box{text-align:center;border:1.5px solid rgba(239,68,68,.45);background:linear-gradient(155deg,rgba(239,68,68,.16),rgba(16,19,36,.88))}
 .ban-id-pill{display:inline-block;padding:6px 14px;border-radius:10px;background:rgba(239,68,68,.18);border:1px dashed rgba(248,113,113,.6);color:#fca5a5;font-weight:900;font-size:15px;letter-spacing:1px;user-select:all;margin:8px 0}
 .rep-opt{width:100%;min-height:42px;margin-bottom:8px;justify-content:flex-start;padding:0 14px;font-size:13px}
+.btn-wa{background:linear-gradient(135deg,#16a34a,#22c55e);color:#fff;text-decoration:none}
 </style>
 </head>
 <body>
@@ -375,6 +376,11 @@ select.inp option{background:#0f172a;color:#fff}
         <div class="faq-item"><button class="faq-q" type="button"><span>كيف أفعل عضوية VIP بدون حساب؟</span><span>+</span></button><div class="faq-a">بعد التواصل مع الدعم وإتمام التحويل، تستلم كود تفعيل تدخله في صفحة VIP ويعمل مباشرة على جهازك طوال مدة الاشتراك.</div></div>
         <div class="faq-item"><button class="faq-q" type="button"><span>كيف أحصل على VIP مجاني؟</span><span>+</span></button><div class="faq-a">من صفحة VIP انسخ كود الدعوة الخاص بك وشاركه؛ عند استخدامه من 5 أصدقاء جدد تربح 24 ساعة VIP العادي مجاناً.</div></div>
       </div>
+      <div class="card">
+        <div style="font-size:15px;font-weight:900;margin-bottom:6px">الدعم والشكاوى والاقتراحات</div>
+        <p style="font-size:12px;color:var(--muted);line-height:1.6;margin-bottom:10px">للاشتراكات، الشكاوى، أو الاقتراحات من مصر أو أي دولة، تواصل معنا مباشرة على واتساب: <b dir="ltr" style="color:var(--cyan)">+201043259575</b></p>
+        <a class="btn btn-sm btn-wa" href="https://wa.me/201043259575?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D8%AA%D9%88%D8%A7%D8%B5%D9%84%20%D8%A8%D8%AE%D8%B5%D9%88%D8%B5%20%D8%AA%D8%B7%D8%A8%D9%8A%D9%82%20%D8%B5%D8%AF%D9%81%D8%A9%20(%D8%B4%D9%83%D9%88%D9%89%20%2F%20%D8%A7%D9%82%D8%AA%D8%B1%D8%A7%D8%AD):" target="_blank" rel="noopener noreferrer" style="width:100%;min-height:42px;font-size:13.5px">💬 مراسلة الدعم على واتساب</a>
+      </div>
       <div class="card" style="display:flex;gap:8px">
         <button class="btn btn-sm btn-ghost" id="btn-open-privacy-doc" type="button" style="flex:1;min-height:40px">سياسة الخصوصية</button>
         <button class="btn btn-sm btn-ghost" id="btn-open-terms-doc" type="button" style="flex:1;min-height:40px">شروط الاستخدام</button>
@@ -395,7 +401,8 @@ select.inp option{background:#0f172a;color:#fff}
       </div>
       <div class="card">
         <div style="font-size:14.5px;font-weight:900;margin-bottom:6px">فك الحظر الفوري (3$ / 150 جنيه)</div>
-        <p style="font-size:12px;color:var(--muted);line-height:1.65;margin-bottom:10px">لإزالة التقييد فوراً: تواصل مع الدعم الفني وأرسل رقم الحظر أعلاه مع إيصال التحويل، وستحصل على كود فك حظر خاص بجهازك.</p>
+        <p style="font-size:12px;color:var(--muted);line-height:1.65;margin-bottom:10px">لإزالة التقييد فوراً: تواصل مع الدعم عبر واتساب (<span dir="ltr">+201043259575</span>) وأرسل رقم الحظر أعلاه مع إيصال التحويل لاستلام كود فك الحظر.</p>
+        <a class="btn btn-sm btn-wa" id="btn-wa-unban" href="https://wa.me/201043259575" target="_blank" rel="noopener noreferrer" style="width:100%;min-height:42px;margin-bottom:10px;font-size:13px">💬 تواصل واتساب لفك الحظر</a>
         <div style="display:flex;gap:8px">
           <input class="inp" id="inp-unban-code" type="text" placeholder="مثال: UNBAN-XXXX-XXXX" style="text-transform:uppercase"/>
           <button class="btn btn-sm btn-gold" id="btn-unban" type="button" style="min-height:42px;padding:0 16px">فك الحظر</button>
@@ -412,13 +419,13 @@ select.inp option{background:#0f172a;color:#fff}
   </nav>
 </div>
 
-<div id="payment-info-text" style="display:none">للاشتراك وتفعيل الباقة فوراً:
-1. قم بتحويل قيمة الباقة على الحساب البنكي أو إنستاباي المعتمد.
-2. أرسل صورة الإيصال للدعم الفني، وسنرسل لك كود تفعيل خاص بك فوراً تدخله في صفحة VIP.</div>
+<div id="payment-info-text" style="display:none">للاشتراك وتفعيل الباقة فوراً من مصر أو أي دولة:
+1. اضغط على زر الواتساب بالأسفل للتواصل مع الدعم على الرقم الدولي: +201043259575
+2. ستصلك تفاصيل التحويل المناسبة لبلدك، وبمجرد إرسال الإيصال تستلم كود التفعيل فوراً.</div>
 
 <div class="toast" id="toast"></div>
 <div class="modal-bg" id="report-modal"><div class="modal"><div class="modal-h"><span>اختر سبب الإبلاغ</span><button class="btn btn-sm btn-ghost" id="btn-rep-cancel" type="button">&#215;</button></div><div class="modal-b"><button class="btn btn-ghost rep-opt" data-rep="ألفاظ مسيئة" type="button">🤬 ألفاظ مسيئة أو سب</button><button class="btn btn-ghost rep-opt" data-rep="إزعاج أو سبام" type="button">📢 إزعاج أو رسائل مكررة</button><button class="btn btn-ghost rep-opt" data-rep="محتوى غير لائق" type="button">⚠️ محتوى غير لائق أو روابط</button></div></div></div>
-<div class="modal-bg" id="doc-modal"><div class="modal"><div class="modal-h"><span id="doc-title"></span><button class="btn btn-sm btn-ghost" id="btn-doc-close" type="button">&#215;</button></div><div class="modal-b" id="doc-body"></div></div></div>
+<div class="modal-bg" id="doc-modal"><div class="modal"><div class="modal-h"><span id="doc-title"></span><button class="btn btn-sm btn-ghost" id="btn-doc-close" type="button">&#215;</button></div><div class="modal-b" id="doc-body"></div><div id="doc-wa-wrap" style="display:none;padding:0 16px 16px"><a class="btn btn-sm btn-wa" id="doc-wa-btn" href="https://wa.me/201043259575" target="_blank" rel="noopener noreferrer" style="width:100%;min-height:44px;font-size:14px">💬 تواصل واتساب الآن</a></div></div></div>
 
 <script>
 window.onerror = function(msg){
@@ -650,7 +657,7 @@ window.onerror = function(msg){
     if(d.type === "banned"){
       clearInterval(phraseTimer); clearTimeout(matchTimer); clearInterval(banTimer);
       appState = "banned"; closeP2P();
-      $("ban-id").textContent = d.banId || "BAN-000000";
+      var bid = d.banId || "BAN-000000"; $("ban-id").textContent = bid; $("btn-wa-unban").href = "https://wa.me/201043259575?text=" + encodeURIComponent("السلام عليكم، أريد فك الحظر عن جهازي في تطبيق صدفة. رقم الحظر: " + bid);
       $("ban-reason").textContent = d.reason || "مخالفة معايير المجتمع";
       var until = Number(d.until || 0);
       $("ban-title").textContent = (until === -1) ? "تم حظر الجهاز نهائياً" : "تم تقييد الوصول مؤقتاً";
@@ -723,7 +730,7 @@ window.onerror = function(msg){
     if(ws && ws.readyState === 1) ws.send(JSON.stringify({type:"stop"}));
     showPage("scr-home");
   }
-  function openDoc(t, b){ $("doc-title").textContent = t; $("doc-body").textContent = b; $("doc-modal").classList.add("open"); }
+  function openDoc(t, b, waText){ $("doc-title").textContent = t; $("doc-body").textContent = b; var w=$("doc-wa-wrap"), a=$("doc-wa-btn"); if(waText){ a.href="https://wa.me/201043259575?text="+encodeURIComponent(waText); w.style.display="block"; } else { w.style.display="none"; } $("doc-modal").classList.add("open"); }
 
   EMOJIS.forEach(function(em){ var b=document.createElement("button"); b.type="button"; b.className="emo-btn"; b.textContent=em; b.onclick=function(){var i=$("inp-msg");i.value+=em;i.focus();}; $("emoji-tray").appendChild(b); });
   $("btn-me-m").onclick = function(){ myGender="m"; localStorage.setItem("sodfa_my_gender","m"); syncGenderUI(); };
@@ -776,7 +783,7 @@ window.onerror = function(msg){
     if(!ws||ws.readyState!==1){ toast("غير متصل بالخادم حالياً"); return; }
     ws.send(JSON.stringify({type:"claim_ref",refCode:r,deviceId:deviceId}));
   };
-  Array.prototype.forEach.call(document.querySelectorAll("[data-buy]"), function(b){ b.onclick = function(){ openDoc("الاشتراك في " + b.getAttribute("data-buy"), $("payment-info-text").textContent); }; });
+  Array.prototype.forEach.call(document.querySelectorAll("[data-buy]"), function(b){ b.onclick = function(){ var pkg=b.getAttribute("data-buy"); openDoc("الاشتراك في " + pkg, $("payment-info-text").textContent, "السلام عليكم، أريد الاشتراك في باقة " + pkg + " في تطبيق صدفة"); }; });
   $("form-chat").onsubmit = function(e){
     e.preventDefault(); var inp=$("inp-msg"), text=inp.value.trim(); if(!text||appState!=="chatting") return;
     inp.value=""; $("emoji-tray").classList.remove("open"); addMsg("me", text, myTier);
