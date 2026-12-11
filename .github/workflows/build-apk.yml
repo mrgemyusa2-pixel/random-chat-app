@@ -1,4 +1,4 @@
-name: Build Android APK
+name: Build SODFA APK
 
 on:
   push:
@@ -8,8 +8,9 @@ on:
 jobs:
   build:
     runs-on: ubuntu-latest
+
     steps:
-      - name: Checkout code
+      - name: Checkout repository
         uses: actions/checkout@v4
 
       - name: Setup Node.js
@@ -26,29 +27,24 @@ jobs:
       - name: Install dependencies
         run: npm install
 
-      - name: Add Android and Sync
+      - name: Sync Capacitor Android
         run: |
-          npx cap add android
+          if [ ! -d "android" ]; then
+            npx cap add android
+          fi
           npx cap sync android
 
-      - name: Generate App Icon
+      - name: Build Debug APK
+        working-directory: android
         run: |
-          mkdir -p assets
-          IMG=$(ls *.png *.jpg *.jpeg *.webp 2>/dev/null | head -n 1)
-          if [ -n "$IMG" ]; then
-            cp "$IMG" assets/icon.png
-            npm install -D @capacitor/assets
-            npx @capacitor/assets generate --android --iconBackgroundColor '#1a0b2e'
-          fi
-
-      - name: Build APK
-        run: |
-          cd android
           chmod +x gradlew
           ./gradlew assembleDebug
 
-      - name: Upload APK
+      - name: Rename APK to SODFA
+        run: cp android/app/build/outputs/apk/debug/app-debug.apk android/app/build/outputs/apk/debug/SODFA.apk
+
+      - name: Upload SODFA APK
         uses: actions/upload-artifact@v4
         with:
-          name: random-chat-apk
-          path: android/app/build/outputs/apk/debug/app-debug.apk
+          name: SODFA
+          path: android/app/build/outputs/apk/debug/SODFA.apk
