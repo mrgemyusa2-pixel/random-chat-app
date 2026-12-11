@@ -34,6 +34,26 @@ jobs:
           fi
           npx cap sync android
 
+      - name: Apply App Icon (Any Name)
+        run: |
+          ICON=$(find . -maxdepth 2 -type f \( -iname "*.png" -o -iname "*.jpg" -o -iname "*.jpeg" -o -iname "*.webp" \) ! -path "./node_modules/*" ! -path "./android/*" | head -n 1)
+          if [ -n "$ICON" ]; then
+            echo "Found icon: $ICON"
+            if ! command -v convert >/dev/null 2>&1; then
+              sudo apt-get update && sudo apt-get install -y imagemagick
+            fi
+            rm -rf android/app/src/main/res/mipmap-anydpi-v26
+            for spec in "mipmap-mdpi:48" "mipmap-hdpi:72" "mipmap-xhdpi:96" "mipmap-xxhdpi:144" "mipmap-xxxhdpi:192"; do
+              dir="android/app/src/main/res/${spec%%:*}"
+              sz="${spec##*:}"
+              mkdir -p "$dir"
+              convert "$ICON" -resize "${sz}x${sz}^" -gravity center -extent "${sz}x${sz}" "$dir/ic_launcher.png"
+              cp "$dir/ic_launcher.png" "$dir/ic_launcher_round.png"
+            done
+          else
+            echo "No custom icon found, keeping default."
+          fi
+
       - name: Build Debug APK
         working-directory: android
         run: |
