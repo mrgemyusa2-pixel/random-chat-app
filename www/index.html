@@ -219,6 +219,25 @@ select.inp option{background:#0f172a;color:#fff}
 .game-chat-acts{display:flex;gap:8px;justify-content:center}
 .game-chat-acts .btn{flex:1;min-height:36px}
 
+
+.game-timer-wrap{width:100%;display:flex;align-items:center;gap:8px}
+.game-timer-bar{flex:1;height:5px;border-radius:999px;background:var(--surface);overflow:hidden;border:1px solid var(--border)}
+.game-timer-fill{height:100%;width:100%;background:linear-gradient(90deg,var(--ok),var(--cyan));transition:width .1s linear}
+.game-timer-fill.warn{background:linear-gradient(90deg,#f59e0b,#ef4444)}
+.game-timer-txt{font-size:11.5px;font-weight:900;color:var(--cyan);min-width:34px;text-align:center}
+.game-timer-txt.warn{color:#f87171;animation:pulse .6s infinite}
+.btn-game-end{height:28px;padding:0 10px;border-radius:9px;border:1px solid rgba(239,68,68,.45);background:rgba(239,68,68,.18);color:#fca5a5;font-family:inherit;font-size:11px;font-weight:800;cursor:pointer;display:inline-flex;align-items:center;gap:4px}
+.gsum-box{text-align:center;padding:22px 18px}
+.gsum-ico{width:70px;height:70px;margin:0 auto 10px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:38px;background:linear-gradient(135deg,rgba(56,189,248,.18),rgba(124,58,237,.22));border:2px solid rgba(56,189,248,.45);box-shadow:0 0 28px rgba(56,189,248,.25)}
+.gsum-title{font-size:20px;font-weight:900;margin-bottom:4px}
+.gsum-sub{font-size:12.5px;color:var(--muted);margin-bottom:14px}
+.gsum-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-bottom:16px}
+.gsum-stat{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:10px 6px}
+.gsum-stat b{display:block;font-size:22px;font-weight:900;color:var(--cyan)}
+.gsum-stat.win b{color:var(--ok)}
+.gsum-stat.lose b{color:#f472b6}
+.gsum-stat span{font-size:11px;color:var(--muted);font-weight:700}
+
 </style>
 </head>
 <body>
@@ -346,10 +365,14 @@ select.inp option{background:#0f172a;color:#fff}
         <span class="game-score-pill" id="game-score">أنت 0 — 0 المجهول</span>
         <div class="game-head-btns">
           <button class="game-ic-btn" id="btn-game-toggle" type="button" title="تصغير/توسيع">▾</button>
-          <button class="game-ic-btn" id="btn-game-close" type="button" title="إغلاق اللعبة">&#215;</button>
+          <button class="btn-game-end" id="btn-game-close" type="button">🏁 إنهاء وعرض النتائج</button>
         </div>
       </div>
       <div class="game-body">
+        <div class="game-timer-wrap" id="game-timer-wrap" style="display:none">
+          <span class="game-timer-txt" id="game-timer-txt">10ث</span>
+          <div class="game-timer-bar"><div class="game-timer-fill" id="game-timer-fill"></div></div>
+        </div>
         <div class="game-status" id="game-status"></div>
         <div id="game-xo-area" style="display:none;flex-direction:column;align-items:center;gap:8px">
           <div class="xo-grid" id="xo-grid"></div>
@@ -366,7 +389,6 @@ select.inp option{background:#0f172a;color:#fff}
             <button class="rps-btn" data-pick="scissors" type="button">✌️ مقص</button>
           </div>
         </div>
-        <button class="btn btn-sm btn-gold" id="btn-game-rematch" type="button" style="display:none;min-height:34px;padding:0 16px">🔄 جولة جديدة</button>
       </div>
     </div>
     <div class="msgs" id="msgs"></div>
@@ -501,7 +523,7 @@ select.inp option{background:#0f172a;color:#fff}
     <button class="nav-item active" data-go="scr-home" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg><span>الرئيسية</span></button>
     <button class="nav-item" data-go="scr-vip" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><span>VIP</span></button>
     <button class="nav-item" data-go="scr-privacy" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg><span>الأمان</span></button>
-    <button class="nav-item" data-go="scr-settings" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg><span>الإعدادات</span></button>
+     <button class="nav-item" data-go="scr-settings" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg><span>الإعدادات</span></button>
   </nav>
 </div>
 
@@ -512,6 +534,7 @@ select.inp option{background:#0f172a;color:#fff}
 <div class="toast" id="toast"></div>
 <div class="modal-bg" id="report-modal"><div class="modal"><div class="modal-h"><span>اختر سبب الإبلاغ</span><button class="btn btn-sm btn-ghost" id="btn-rep-cancel" type="button">&#215;</button></div><div class="modal-b"><button class="btn btn-ghost rep-opt" data-rep="ألفاظ مسيئة" type="button">🤬 ألفاظ مسيئة أو سب</button><button class="btn btn-ghost rep-opt" data-rep="إزعاج أو سبام" type="button">📢 إزعاج أو رسائل مكررة</button><button class="btn btn-ghost rep-opt" data-rep="محتوى غير لائق" type="button">⚠️ محتوى غير لائق أو روابط</button></div></div></div>
 <div class="modal-bg" id="doc-modal"><div class="modal"><div class="modal-h"><span id="doc-title"></span><button class="btn btn-sm btn-ghost" id="btn-doc-close" type="button">&#215;</button></div><div class="modal-b" id="doc-body"></div><div id="doc-wa-wrap" style="display:none;padding:0 16px 16px"><a class="btn btn-sm btn-wa" id="doc-wa-btn" href="https://wa.me/201043259575" target="_blank" rel="noopener noreferrer" style="width:100%;min-height:44px;font-size:14px">💬 تواصل واتساب الآن</a></div></div></div>
+<div class="modal-bg" id="game-summary-modal"><div class="modal gsum-box"><div class="gsum-ico" id="gsum-ico">🏆</div><div class="gsum-title" id="gsum-title">النتيجة النهائية</div><div class="gsum-sub" id="gsum-sub"></div><div class="gsum-grid"><div class="gsum-stat win"><b id="gsum-me">0</b><span>فوزك</span></div><div class="gsum-stat"><b id="gsum-draw">0</b><span>تعادل</span></div><div class="gsum-stat lose"><b id="gsum-peer">0</b><span>المجهول</span></div></div><button class="btn btn-mega" id="btn-gsum-ok" type="button" style="min-height:44px;font-size:14.5px">متابعة الدردشة 💬</button></div></div>
 
 <script>
 window.onerror = function(msg){
@@ -541,7 +564,7 @@ window.onerror = function(msg){
   var GAME_NAMES = { xo: "إكس أو (X-O) ❌⭕", rps: "حجر ورقة مقص ✊✋✌️" };
   var RPS_ICONS = { rock: "✊ حجر", paper: "✋ ورقة", scissors: "✌️ مقص" };
   var RPS_EMOJI = { rock: "✊", paper: "✋", scissors: "✌️" };
-  var activeGame = null, activeInviteRow = null, myXoSymbol = "X", rpsLocked = false;
+  var activeGame = null, activeInviteRow = null, myXoSymbol = "X", rpsLocked = false, turnTimerInt = null, turnEndTs = 0;
 
   function getFP(){
     try{
@@ -742,7 +765,32 @@ window.onerror = function(msg){
     var q = pendingEvents.slice(); pendingEvents = []; q.forEach(handleEvent);
   }
 
+  function stopTurnTimer(){
+    clearInterval(turnTimerInt); turnTimerInt = null;
+    $("game-timer-wrap").style.display = "none";
+  }
+  function startTurnTimer(ms){
+    stopTurnTimer();
+    if(!ms || ms <= 0) return;
+    turnEndTs = Date.now() + ms;
+    $("game-timer-wrap").style.display = "flex";
+    function tick(){
+      var rem = Math.max(0, turnEndTs - Date.now());
+      var sec = Math.ceil(rem / 1000);
+      var pct = Math.max(0, Math.min(100, (rem / ms) * 100));
+      var fill = $("game-timer-fill"), txt = $("game-timer-txt");
+      fill.style.width = pct + "%";
+      txt.textContent = sec + "ث";
+      var isWarn = sec <= 3;
+      fill.classList.toggle("warn", isWarn);
+      txt.classList.toggle("warn", isWarn);
+      if(rem <= 0){ clearInterval(turnTimerInt); turnTimerInt = null; }
+    }
+    tick();
+    turnTimerInt = setInterval(tick, 100);
+  }
   function resetGameUI(){
+    stopTurnTimer();
     activeGame = null; rpsLocked = false;
     $("game-tray").classList.remove("open");
     $("game-dock").classList.remove("open");
@@ -750,8 +798,29 @@ window.onerror = function(msg){
     $("btn-game-toggle").textContent = "▾";
     $("game-xo-area").style.display = "none";
     $("game-rps-area").style.display = "none";
-    $("btn-game-rematch").style.display = "none";
     if(activeInviteRow){ resolveInviteCard("انتهت المحادثة"); }
+  }
+  function showGameSummaryModal(gType, roundsPlayed, scores, closedBy){
+    var me = (scores && scores.me) || 0, peer = (scores && scores.peer) || 0, draws = (scores && scores.draws) || 0;
+    $("gsum-me").textContent = me;
+    $("gsum-peer").textContent = peer;
+    $("gsum-draw").textContent = draws;
+    var gName = GAME_NAMES[gType] || "اللعبة";
+    $("gsum-sub").textContent = gName + " • " + roundsPlayed + (roundsPlayed === 1 ? " جولة" : " جولات") + (closedBy === "peer" ? " (أنهى الطرف الآخر اللعبة)" : "");
+    if(me > peer){
+      $("gsum-ico").textContent = "🏆";
+      $("gsum-title").textContent = "مبروك! أنت الفائز 🎉";
+      gameWinChime(); vibe([50,40,80]);
+    } else if(peer > me){
+      $("gsum-ico").textContent = "💫";
+      $("gsum-title").textContent = "انتهت اللعبة — فاز الطرف الآخر";
+      beep(420); vibe(30);
+    } else {
+      $("gsum-ico").textContent = "🤝";
+      $("gsum-title").textContent = "تعادل نهائي رائع!";
+      beep(540); vibe(25);
+    }
+    $("game-summary-modal").classList.add("open");
   }
   function scrollMsgsBottom(){ var bx = $("msgs"); if(bx) bx.scrollTop = bx.scrollHeight; }
   function resolveInviteCard(statusText){
@@ -852,7 +921,12 @@ window.onerror = function(msg){
     }
     if(d.event === "closed"){
       resetGameUI();
-      addMsg("sys", d.by === "me" ? "أغلقت نافذة اللعبة" : "أغلق الطرف الآخر نافذة اللعبة");
+      if(d.roundsPlayed && d.roundsPlayed >= 1 && d.scores){
+        showGameSummaryModal(d.gameType, d.roundsPlayed, d.scores, d.by);
+        addMsg("sys", "انتهت لعبة " + (GAME_NAMES[d.gameType]||"") + " • النتيجة النهائية: أنت " + (d.scores.me||0) + " — " + (d.scores.peer||0) + " المجهول");
+      } else {
+        addMsg("sys", d.by === "me" ? "أغلقت نافذة اللعبة" : "أغلق الطرف الآخر نافذة اللعبة");
+      }
       return;
     }
     if(d.event === "started"){
@@ -862,26 +936,26 @@ window.onerror = function(msg){
       $("game-dock").classList.add("open");
       $("game-dock").classList.remove("collapsed");
       $("btn-game-toggle").textContent = "▾";
-      $("btn-game-rematch").style.display = "none";
       updateGameScore(d.scores);
       if(d.gameType === "xo"){
         myXoSymbol = d.mySymbol || "X";
-        $("game-title").textContent = "❌⭕ إكس أو (أنت " + myXoSymbol + ")";
+        $("game-title").textContent = "❌⭕ إكس أو • جولة " + (d.round||1);
         $("game-xo-area").style.display = "flex";
         $("game-rps-area").style.display = "none";
         $("game-status").textContent = d.isMyTurn ? ("دورك الآن (" + myXoSymbol + ") ✨") : "دور الطرف الآخر... ⏳";
         renderXoBoard(d.board || [], null, d.isMyTurn, false);
       } else if(d.gameType === "rps"){
         rpsLocked = false;
-        $("game-title").textContent = "✊✋✌️ حجر ورقة مقص";
+        $("game-title").textContent = "✊✋✌️ حجر ورقة مقص • جولة " + (d.round||1);
         $("game-xo-area").style.display = "none";
         $("game-rps-area").style.display = "flex";
         $("rps-me-val").textContent = "❓";
         $("rps-peer-val").textContent = "❓";
-        $("game-status").textContent = "الجولة " + (d.round||1) + " (الأفضل من 3) — اختر حركتك!";
+        $("game-status").textContent = "اختر حركتك خلال 10 ثوانٍ ⚡";
         Array.prototype.forEach.call(document.querySelectorAll(".rps-btn"), function(b){ b.classList.remove("picked"); b.disabled = false; });
       }
-      beep(660); vibe(30); scrollMsgsBottom();
+      startTurnTimer(d.turnMs || 10000);
+      beep(660); vibe(25); scrollMsgsBottom();
       return;
     }
     if(d.event === "xo_update"){
@@ -889,23 +963,24 @@ window.onerror = function(msg){
       var over = Boolean(d.winner);
       renderXoBoard(d.board || [], d.winLine, d.isMyTurn, over);
       if(over){
-        $("btn-game-rematch").textContent = "🔄 جولة جديدة";
-        $("btn-game-rematch").style.display = "inline-flex";
+        stopTurnTimer();
+        var toNote = d.timeout ? " (انتهى الوقت! ⏱)" : "";
         if(d.winner === "me"){
-          $("game-status").textContent = "🎉 مبروك! فزت بهذه الجولة!";
+          $("game-status").textContent = "🎉 فزت بالجولة!" + toNote + " — الجولة التالية تلقائياً...";
           gameWinChime(); vibe([40,30,60]);
-          addGameResultCard("win", "🏆 فزت في إكس أو (X-O)!", "الجولة " + (d.round||1), d.scores);
+          addGameResultCard("win", "🏆 فزت بالجولة " + (d.round||1) + " في X-O!" + toNote, "ستبدأ الجولة التالية تلقائياً", d.scores);
         } else if(d.winner === "peer"){
-          $("game-status").textContent = "💫 فاز الطرف الآخر بهذه الجولة";
+          $("game-status").textContent = "💫 فاز الطرف الآخر" + toNote + " — الجولة التالية تلقائياً...";
           beep(420); vibe(25);
-          addGameResultCard("lose", "💫 فاز الطرف الآخر في X-O", "الجولة " + (d.round||1), d.scores);
+          addGameResultCard("lose", "💫 فاز الطرف الآخر بالجولة " + (d.round||1) + toNote, "ستبدأ الجولة التالية تلقائياً", d.scores);
         } else {
-          $("game-status").textContent = "🤝 تعادل! لا غالب ولا مغلوب";
+          $("game-status").textContent = "🤝 تعادل! — الجولة التالية تلقائياً...";
           beep(500); vibe(20);
-          addGameResultCard("draw", "🤝 تعادل في إكس أو (X-O)", "الجولة " + (d.round||1), d.scores);
+          addGameResultCard("draw", "🤝 تعادل في الجولة " + (d.round||1) + " (X-O)", "ستبدأ الجولة التالية تلقائياً", d.scores);
         }
       } else {
         $("game-status").textContent = d.isMyTurn ? ("دورك الآن (" + myXoSymbol + ") ✨") : "دور الطرف الآخر... ⏳";
+        startTurnTimer(d.turnMs || 10000);
       }
       return;
     }
@@ -917,44 +992,29 @@ window.onerror = function(msg){
         Array.prototype.forEach.call(document.querySelectorAll(".rps-btn"), function(b){ b.disabled = true; });
       } else {
         $("rps-peer-val").textContent = "✅";
-        if(!rpsLocked) $("game-status").textContent = "الطرف الآخر اختار! دورك الآن ⚡";
+        if(!rpsLocked) $("game-status").textContent = "الطرف الآخر اختار! أسرع باختيارك ⚡";
       }
       return;
     }
     if(d.event === "rps_reveal"){
+      stopTurnTimer();
       updateGameScore(d.scores);
-      $("rps-me-val").textContent = RPS_EMOJI[d.myPick] || "❓";
-      $("rps-peer-val").textContent = RPS_EMOJI[d.peerPick] || "❓";
+      $("rps-me-val").textContent = d.myPick ? (RPS_EMOJI[d.myPick] || "❓") : "⏱";
+      $("rps-peer-val").textContent = d.peerPick ? (RPS_EMOJI[d.peerPick] || "❓") : "⏱";
       Array.prototype.forEach.call(document.querySelectorAll(".rps-btn"), function(b){ b.disabled = true; });
-      var detail = "أنت " + (RPS_ICONS[d.myPick]||"") + " ضد " + (RPS_ICONS[d.peerPick]||"");
-      if(d.matchWinner){
-        $("btn-game-rematch").textContent = "🔄 مباراة جديدة";
-        $("btn-game-rematch").style.display = "inline-flex";
-        if(d.matchWinner === "me"){
-          $("game-status").textContent = "🏆 بطل المباراة! فزت بالأفضل من 3!";
-          gameWinChime(); vibe([50,40,80]);
-          addGameResultCard("win", "🏆 فزت بمباراة حجر ورقة مقص!", detail, d.scores);
-        } else {
-          $("game-status").textContent = "💫 انتهت المباراة — فاز الطرف الآخر";
-          beep(420); vibe(30);
-          addGameResultCard("lose", "💫 فاز الطرف الآخر بالمباراة!", detail, d.scores);
-        }
+      var detail = d.timeout ? "انتهى وقت الجولة (10 ثوانٍ) ⏱" : ("أنت " + (RPS_ICONS[d.myPick]||"") + " ضد " + (RPS_ICONS[d.peerPick]||""));
+      if(d.roundWinner === "me"){
+        $("game-status").textContent = "🎉 فزت بالجولة! — الجولة التالية تلقائياً...";
+        gameWinChime(); vibe(40);
+        addGameResultCard("win", "🎉 فزت بالجولة " + (d.round||1) + "!", detail, d.scores);
+      } else if(d.roundWinner === "peer"){
+        $("game-status").textContent = "😅 فاز الطرف الآخر بالجولة — الجولة التالية تلقائياً...";
+        beep(420); vibe(25);
+        addGameResultCard("lose", "😅 فاز الطرف الآخر بالجولة " + (d.round||1), detail, d.scores);
       } else {
-        $("btn-game-rematch").textContent = "➡️ الجولة التالية";
-        $("btn-game-rematch").style.display = "inline-flex";
-        if(d.roundWinner === "me"){
-          $("game-status").textContent = "🎉 فزت بالجولة! (" + detail + ")";
-          gameWinChime(); vibe(40);
-          addGameResultCard("win", "🎉 فزت بالجولة " + (d.round||1) + "!", detail, d.scores);
-        } else if(d.roundWinner === "peer"){
-          $("game-status").textContent = "😅 خسرْت الجولة (" + detail + ")";
-          beep(420); vibe(25);
-          addGameResultCard("lose", "😅 فاز الطرف الآخر بالجولة " + (d.round||1), detail, d.scores);
-        } else {
-          $("game-status").textContent = "🤝 تعادل! (" + detail + ")";
-          beep(500); vibe(20);
-          addGameResultCard("draw", "🤝 تعادل في الجولة " + (d.round||1), detail, d.scores);
-        }
+        $("game-status").textContent = "🤝 تعادل! — الجولة التالية تلقائياً...";
+        beep(500); vibe(20);
+        addGameResultCard("draw", "🤝 تعادل في الجولة " + (d.round||1), detail, d.scores);
       }
     }
   }
@@ -1120,9 +1180,7 @@ window.onerror = function(msg){
     if(ws && ws.readyState === 1) ws.send(JSON.stringify({type:"game",action:"close"}));
     else resetGameUI();
   };
-  $("btn-game-rematch").onclick = function(){
-    if(ws && ws.readyState === 1) ws.send(JSON.stringify({type:"game",action:"rematch"}));
-  };
+  $("btn-gsum-ok").onclick = function(){ $("game-summary-modal").classList.remove("open"); };
   Array.prototype.forEach.call(document.querySelectorAll(".rps-btn"), function(b){
     b.onclick = function(){
       if(rpsLocked || activeGame !== "rps" || !ws || ws.readyState !== 1) return;
