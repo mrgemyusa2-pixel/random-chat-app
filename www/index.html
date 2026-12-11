@@ -859,18 +859,6 @@ window.onerror = function(msg){
     row.appendChild(card); $("msgs").appendChild(row); scrollMsgsBottom();
     activeInviteRow = row;
   }
-  function addGameResultCard(kind, titleTxt, subTxt, scores){
-    var row = document.createElement("div"); row.className = "msg-row sys";
-    var card = document.createElement("div");
-    card.className = "game-chat-card " + (kind==="win"?"res-win":kind==="lose"?"res-lose":"res-draw");
-    var t = document.createElement("div"); t.className = "game-chat-title"; t.textContent = titleTxt;
-    var s = document.createElement("div"); s.className = "game-chat-sub"; s.textContent = subTxt;
-    var sc = document.createElement("div");
-    sc.style.cssText = "font-size:12px;font-weight:900;color:var(--text)";
-    sc.textContent = "النتيجة: أنت " + (scores.me||0) + " — " + (scores.peer||0) + " المجهول" + (scores.draws ? (" (تعادل " + scores.draws + ")") : "");
-    card.appendChild(t); card.appendChild(s); card.appendChild(sc);
-    row.appendChild(card); $("msgs").appendChild(row); scrollMsgsBottom();
-  }
   function updateGameScore(scores){
     if(!scores) return;
     $("game-score").textContent = "أنت " + (scores.me||0) + " — " + (scores.peer||0) + " المجهول";
@@ -923,7 +911,6 @@ window.onerror = function(msg){
       resetGameUI();
       if(d.roundsPlayed && d.roundsPlayed >= 1 && d.scores){
         showGameSummaryModal(d.gameType, d.roundsPlayed, d.scores, d.by);
-        addMsg("sys", "انتهت لعبة " + (GAME_NAMES[d.gameType]||"") + " • النتيجة النهائية: أنت " + (d.scores.me||0) + " — " + (d.scores.peer||0) + " المجهول");
       } else {
         addMsg("sys", d.by === "me" ? "أغلقت نافذة اللعبة" : "أغلق الطرف الآخر نافذة اللعبة");
       }
@@ -968,15 +955,12 @@ window.onerror = function(msg){
         if(d.winner === "me"){
           $("game-status").textContent = "🎉 فزت بالجولة!" + toNote + " — الجولة التالية تلقائياً...";
           gameWinChime(); vibe([40,30,60]);
-          addGameResultCard("win", "🏆 فزت بالجولة " + (d.round||1) + " في X-O!" + toNote, "ستبدأ الجولة التالية تلقائياً", d.scores);
         } else if(d.winner === "peer"){
           $("game-status").textContent = "💫 فاز الطرف الآخر" + toNote + " — الجولة التالية تلقائياً...";
           beep(420); vibe(25);
-          addGameResultCard("lose", "💫 فاز الطرف الآخر بالجولة " + (d.round||1) + toNote, "ستبدأ الجولة التالية تلقائياً", d.scores);
         } else {
           $("game-status").textContent = "🤝 تعادل! — الجولة التالية تلقائياً...";
           beep(500); vibe(20);
-          addGameResultCard("draw", "🤝 تعادل في الجولة " + (d.round||1) + " (X-O)", "ستبدأ الجولة التالية تلقائياً", d.scores);
         }
       } else {
         $("game-status").textContent = d.isMyTurn ? ("دورك الآن (" + myXoSymbol + ") ✨") : "دور الطرف الآخر... ⏳";
@@ -1006,15 +990,12 @@ window.onerror = function(msg){
       if(d.roundWinner === "me"){
         $("game-status").textContent = "🎉 فزت بالجولة! — الجولة التالية تلقائياً...";
         gameWinChime(); vibe(40);
-        addGameResultCard("win", "🎉 فزت بالجولة " + (d.round||1) + "!", detail, d.scores);
       } else if(d.roundWinner === "peer"){
         $("game-status").textContent = "😅 فاز الطرف الآخر بالجولة — الجولة التالية تلقائياً...";
         beep(420); vibe(25);
-        addGameResultCard("lose", "😅 فاز الطرف الآخر بالجولة " + (d.round||1), detail, d.scores);
       } else {
         $("game-status").textContent = "🤝 تعادل! — الجولة التالية تلقائياً...";
         beep(500); vibe(20);
-        addGameResultCard("draw", "🤝 تعادل في الجولة " + (d.round||1), detail, d.scores);
       }
     }
   }
