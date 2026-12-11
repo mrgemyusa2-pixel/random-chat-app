@@ -20,7 +20,7 @@ html,body{height:100%;background:var(--bg);color:var(--text);font-family:system-
 .online-pill{display:inline-flex;align-items:center;gap:6px;padding:6px 11px;border-radius:999px;background:var(--surface);border:1px solid var(--border);font-size:11px;font-weight:700}
 .dot{width:8px;height:8px;border-radius:50%;background:var(--ok);box-shadow:0 0 10px var(--ok);animation:pulse 2s infinite}
 .dot.off{background:var(--danger);box-shadow:0 0 10px var(--danger);animation:none}
-.scr{display:none;flex:1;flex-direction:column;overflow:hidden;animation:fadeUp .24s ease-out}
+.scr{display:none;flex:1;flex-direction:column;overflow:hidden;animation:fadeUp .24s ease-out;position:relative}
 .scr.active{display:flex}
 .scroll-page{flex:1;overflow-y:auto;padding:16px 16px 24px;display:flex;flex-direction:column;gap:13px}
 .card{background:var(--glass);backdrop-filter:blur(14px);border:1px solid var(--border);border-radius:20px;padding:16px}
@@ -91,8 +91,27 @@ select.inp option{background:#0f172a;color:#fff}
 .msg{max-width:82%;padding:11px 14px;border-radius:18px;font-size:14.5px;line-height:1.5;word-wrap:break-word;white-space:pre-wrap;animation:msgIn .18s ease-out}
 .msg.me{align-self:flex-end;background:var(--me-bg);color:var(--me-text);border-bottom-right-radius:5px}
 .msg.peer{align-self:flex-start;background:var(--peer-bg);color:var(--peer-text);border:1px solid var(--border);border-bottom-left-radius:5px}
-.msg-tm{display:block;font-size:10px;opacity:.65;margin-top:4px;text-align:end}
+.msg.me.tier-vip{background:linear-gradient(135deg,#b45309,#f59e0b);box-shadow:0 4px 16px rgba(245,158,11,.28)}
+.msg.peer.tier-vip{background:rgba(245,158,11,.14);border:1px solid rgba(245,158,11,.55);box-shadow:0 4px 14px rgba(245,158,11,.15)}
+.msg.me.tier-plus{background:linear-gradient(135deg,#0284c7,#38bdf8);box-shadow:0 4px 18px rgba(56,189,248,.32)}
+.msg.peer.tier-plus{background:rgba(56,189,248,.14);border:1px solid rgba(56,189,248,.55);box-shadow:0 4px 16px rgba(56,189,248,.18)}
+.msg.me.tier-premium{background:linear-gradient(135deg,#db2777,#7c3aed,#f59e0b);box-shadow:0 6px 22px rgba(236,72,153,.38)}
+.msg.peer.tier-premium{background:linear-gradient(135deg,rgba(236,72,153,.20),rgba(124,58,237,.22));border:1.5px solid rgba(244,114,182,.65);box-shadow:0 5px 20px rgba(236,72,153,.22)}
+.msg-tm{display:block;font-size:10px;opacity:.7;margin-top:4px;text-align:end}
 .msg.sys{align-self:center;background:var(--surface);color:var(--muted);font-size:11.5px;padding:6px 13px;border-radius:999px;border:1px solid var(--border);text-align:center}
+.vip-enter-card{align-self:center;width:100%;max-width:340px;padding:12px 14px;border-radius:16px;text-align:center;animation:vipDrop .45s ease-out;display:flex;flex-direction:column;gap:6px;align-items:center}
+.vip-enter-card.t-vip{background:linear-gradient(145deg,rgba(245,158,11,.18),rgba(180,83,9,.12));border:1px solid rgba(245,158,11,.5)}
+.vip-enter-card.t-plus{background:linear-gradient(145deg,rgba(56,189,248,.18),rgba(37,99,235,.14));border:1px solid rgba(56,189,248,.5)}
+.vip-enter-card.t-premium{background:linear-gradient(145deg,rgba(236,72,153,.24),rgba(124,58,237,.24));border:1.5px solid rgba(244,114,182,.65);box-shadow:0 0 24px rgba(236,72,153,.22)}
+.vip-enter-title{font-size:13.5px;font-weight:900}
+.vip-enter-sub{font-size:11.5px;color:var(--muted);line-height:1.5}
+.vip-overlay{position:absolute;inset:0;z-index:50;display:none;align-items:center;justify-content:center;padding:20px;background:rgba(6,7,13,.82);backdrop-filter:blur(8px);pointer-events:none}
+.vip-overlay.show{display:flex;animation:vipOv .25s ease-out}
+.vip-ov-box{border-radius:24px;padding:24px 20px;text-align:center;max-width:320px;width:100%;animation:vipPop .45s cubic-bezier(.16,1,.3,1)}
+.vip-ov-box.t-vip{background:linear-gradient(155deg,#2a1f0a,#0f1324);border:1.5px solid #f59e0b;box-shadow:0 0 38px rgba(245,158,11,.35)}
+.vip-ov-box.t-plus{background:linear-gradient(155deg,#082438,#0f1324);border:1.5px solid #38bdf8;box-shadow:0 0 42px rgba(56,189,248,.4)}
+.vip-ov-box.t-premium{background:linear-gradient(155deg,#2e0b29,#170d33);border:2px solid #ec4899;box-shadow:0 0 50px rgba(236,72,153,.5)}
+.vip-ov-ico{font-size:44px;margin-bottom:8px;display:block}
 .typing-bar{padding:4px 16px;font-size:12px;color:var(--cyan);min-height:22px;font-weight:700;flex-shrink:0}
 .emoji-tray{display:none;flex-wrap:wrap;gap:6px;padding:8px 12px;background:var(--glass-strong);border-top:1px solid var(--border);flex-shrink:0}
 .emoji-tray.open{display:flex}
@@ -121,6 +140,9 @@ select.inp option{background:#0f172a;color:#fff}
 @keyframes spinRev{to{transform:rotate(-360deg)}}
 @keyframes fadeUp{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 @keyframes msgIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@keyframes vipDrop{from{opacity:0;transform:scale(.92) translateY(-8px)}to{opacity:1;transform:none}}
+@keyframes vipOv{from{opacity:0}to{opacity:1}}
+@keyframes vipPop{from{opacity:0;transform:scale(.75)}to{opacity:1;transform:scale(1)}}
 @keyframes shimmer{100%{transform:translateX(100%)}}
 </style>
 </head>
@@ -158,7 +180,7 @@ select.inp option{background:#0f172a;color:#fff}
           <input class="inp" id="inp-hobbies" type="text" placeholder="اكتب هواياتك للمطابقة..." maxlength="120"/>
         </div>
         <div id="ctrl-country-wrap" style="display:none;margin-bottom:10px">
-          <label style="display:block;font-size:11.5px;color:var(--muted);margin-bottom:5px">اختيار بلد الطرف الآخر</label>
+          <label style="display:block;font-size:11.5px;color:var(--muted);margin-bottom:5px">اختيار بلد الطرف الآخر (أولوية ثم عشوائي)</label>
           <select class="inp" id="sel-country">
             <option value="any">كل الدول (عشوائي)</option>
             <option value="EG">🇪🇬 مصر</option><option value="SA">🇸🇦 السعودية</option><option value="AE">🇦🇪 الإمارات</option>
@@ -169,7 +191,7 @@ select.inp option{background:#0f172a;color:#fff}
           </select>
         </div>
         <div id="ctrl-gender-wrap" style="display:none">
-          <label style="display:block;font-size:11.5px;color:var(--muted);margin-bottom:5px">اختيار جنس الطرف الآخر</label>
+          <label style="display:block;font-size:11.5px;color:var(--muted);margin-bottom:5px">اختيار جنس الطرف الآخر (أولوية ثم عشوائي)</label>
           <select class="inp" id="sel-gender">
             <option value="any">الكل (عشوائي)</option><option value="f">👩 فتاة فقط</option><option value="m">👨 شاب فقط</option>
           </select>
@@ -213,6 +235,13 @@ select.inp option{background:#0f172a;color:#fff}
   </section>
 
   <section class="scr" id="scr-chat">
+    <div class="vip-overlay" id="vip-overlay">
+      <div class="vip-ov-box" id="vip-ov-box">
+        <span class="vip-ov-ico" id="vip-ov-ico">👑</span>
+        <div id="vip-ov-title" style="font-size:18px;font-weight:900;margin-bottom:6px"></div>
+        <div id="vip-ov-sub" style="font-size:13px;color:var(--muted);line-height:1.5"></div>
+      </div>
+    </div>
     <div class="chat-top">
       <div class="peer-meta">
         <div class="peer-av"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></div>
@@ -271,19 +300,19 @@ select.inp option{background:#0f172a;color:#fff}
 
       <div class="card tier-card">
         <div class="tier-head"><div><span class="tier-badge t-vip">⭐ VIP العادي</span><div style="font-size:11.5px;color:var(--muted);margin-top:4px">بداية التميز والمطابقة الذكية</div></div><div class="tier-price">2$ <small>/ شهر</small></div></div>
-        <ul class="perk-list"><li>إضافة هواياتك للمطابقة مع أشخاص بنفس الاهتمام</li><li>شارة ذهبية ⭐ VIP تظهر للطرف الآخر</li><li>أولوية في طابور البحث</li></ul>
+        <ul class="perk-list"><li>إضافة هواياتك للمطابقة مع أشخاص بنفس الاهتمام</li><li>فقاعات دردشة ذهبية مميزة + دخول مهيب في الشات</li><li>شارة ذهبية ⭐ VIP وأولوية في طابور البحث</li></ul>
         <button class="btn btn-sm btn-ghost" data-buy="VIP العادي (2$/شهر)" type="button" style="width:100%;min-height:40px">اشترك في VIP العادي</button>
       </div>
 
       <div class="card tier-card">
         <div class="tier-head"><div><span class="tier-badge t-plus">💎 VIP Plus</span><div style="font-size:11.5px;color:var(--muted);margin-top:4px">تحكم في البلد + كل مزايا العادي</div></div><div class="tier-price">3$ <small>/ شهر</small></div></div>
-        <ul class="perk-list"><li>كل مزايا VIP العادي (الهوايات والأولوية)</li><li>اختيار دولة الشخص الذي تريد التحدث معه</li><li>شارة ماسية 💎 VIP+ مميزة في المحادثة</li></ul>
+        <ul class="perk-list"><li>كل مزايا VIP العادي (الهوايات والأولوية)</li><li>اختيار دولة الشخص (أولوية لبلدك ثم عشوائي لو غير متاح)</li><li>فقاعات دردشة ماسية متوهجة + دخول مهيب في الشات</li></ul>
         <button class="btn btn-sm btn-ghost" data-buy="VIP Plus (3$/شهر)" type="button" style="width:100%;min-height:40px">اشترك في VIP Plus</button>
       </div>
 
       <div class="card tier-card featured">
         <div class="tier-head"><div><span class="tier-badge t-premium">👑 VIP Premium</span><div style="font-size:11.5px;color:var(--muted);margin-top:4px">الباقة الكاملة بدون قيود</div></div><div class="tier-price">5$ <small>/ شهر</small></div></div>
-        <ul class="perk-list"><li>كل مزايا VIP Plus (الهوايات + اختيار البلد)</li><li>اختيار جنس الطرف الآخر (شاب / فتاة)</li><li>أداة الإبلاغ عن الحسابات المخالفة للجنس</li><li>شارة ملكية متوهجة 👑 Premium في الشات</li></ul>
+        <ul class="perk-list"><li>كل مزايا VIP Plus (الهوايات + اختيار البلد)</li><li>اختيار جنس الطرف الآخر + أداة الإبلاغ عن الجنس المخالف</li><li>فقاعات دردشة ملكية متدرجة + دخول ملكي مبهر في الشات</li></ul>
         <button class="btn btn-sm btn-gold" data-buy="VIP Premium (5$/شهر)" type="button" style="width:100%;min-height:42px">اشترك في VIP Premium</button>
       </div>
     </div>
@@ -347,16 +376,21 @@ window.onerror = function(msg){
   var SEARCH_PHRASES = ["نبحث لك عن صدفة جديدة...","جاري فحص المتصلين المتاحين الآن...","لحظات ويتم توصيلك بشخص مجهول..."];
   var EMOJIS = ["😊","😂","❤️","👍","🔥","✨","😎","🙌","🤔","😢","🎉","💯"];
   var COUNTRIES = {EG:"مصر",SA:"السعودية",AE:"الإمارات",KW:"الكويت",QA:"قطر",BH:"البحرين",OM:"عُمان",JO:"الأردن",PS:"فلسطين",LB:"لبنان",SY:"سوريا",IQ:"العراق",YE:"اليمن",SD:"السودان",LY:"ليبيا",TN:"تونس",DZ:"الجزائر",MA:"المغرب",MR:"موريتانيا",SO:"الصومال",DJ:"جيبوتي",KM:"جزر القمر",US:"أمريكا",GB:"بريطانيا",DE:"ألمانيا",FR:"فرنسا",TR:"تركيا",CA:"كندا"};
-  var TIER_META = {free:{label:"العضوية المجانية",badge:"",cls:""},vip:{label:"VIP العادي",badge:"⭐ VIP",cls:"t-vip"},plus:{label:"VIP Plus",badge:"💎 VIP+",cls:"t-plus"},premium:{label:"VIP Premium",badge:"👑 Premium",cls:"t-premium"}};
+  var TIER_META = {
+    free:{label:"العضوية المجانية",badge:"",cls:"",ico:"",ovTitle:"",ovSub:""},
+    vip:{label:"VIP العادي",badge:"⭐ VIP",cls:"t-vip",ico:"⭐",ovTitle:"دخول عضو VIP ⭐",ovSub:"يتمتع بفقاعات ذهبية مميزة وأولوية المطابقة والهوايات"},
+    plus:{label:"VIP Plus",badge:"💎 VIP+",cls:"t-plus",ico:"💎",ovTitle:"دخول مميز: عضو VIP Plus 💎",ovSub:"يتمتع بفقاعات ماسية واختيار الدولة والهوايات"},
+    premium:{label:"VIP Premium",badge:"👑 Premium",cls:"t-premium",ico:"👑",ovTitle:"دخول ملكي: VIP Premium 👑",ovSub:"أعلى باقة في صدفة — تحكم كامل بالجنس والدولة وفقاعات ملكية"}
+  };
 
   var Cap = window.Capacitor && window.Capacitor.Plugins ? window.Capacitor.Plugins : null;
   var ws = null, pc = null, dc = null, appState = "idle", realOnline = 0;
   var fakeBase = 175 + Math.floor(Math.random() * 45);
-  var searchStartTs = 0, matchTimer = null, phraseTimer = null, typingTimer = null, reconnTimer = null, pendingEvents = [];
+  var searchStartTs = 0, matchTimer = null, phraseTimer = null, typingTimer = null, reconnTimer = null, ovTimer = null, pendingEvents = [];
 
   var deviceId = localStorage.getItem("sodfa_dev_id");
   if(!deviceId){ deviceId = "dev_" + Math.random().toString(36).slice(2) + Date.now().toString(36); localStorage.setItem("sodfa_dev_id", deviceId); }
-  var vipCode = localStorage.getItem("sodfa_vip_code") || "", myTier = "free", myGender = localStorage.getItem("sodfa_my_gender") || "", myRefCode = "";
+  var vipCode = localStorage.getItem("sodfa_vip_code") || "", myTier = "free", peerTier = "free", myGender = localStorage.getItem("sodfa_my_gender") || "", myRefCode = "";
   var soundOn = localStorage.getItem("sodfa_sound") !== "0", vibeOn = localStorage.getItem("sodfa_vibe") !== "0", darkOn = localStorage.getItem("sodfa_dark") !== "0";
 
   function $(id){ return document.getElementById(id); }
@@ -404,9 +438,15 @@ window.onerror = function(msg){
   }
   function toast(msg){ var el = $("toast"); el.textContent = msg; el.style.display = "block"; clearTimeout(el._t); el._t = setTimeout(function(){ el.style.display = "none"; }, 3400); }
   function vibe(ms){ if(vibeOn) try{ if(navigator.vibrate) navigator.vibrate(ms || 30); }catch(e){} }
-  function beep(){
+  function beep(freq){
     if(!soundOn) return;
-    try{ var ctx = new (window.AudioContext || window.webkitAudioContext)(), osc = ctx.createOscillator(), g = ctx.createGain(); osc.type="sine"; osc.frequency.value=640; g.gain.value=0.04; osc.connect(g); g.connect(ctx.destination); osc.start(); osc.stop(ctx.currentTime+0.08); }catch(e){}
+    try{ var ctx = new (window.AudioContext || window.webkitAudioContext)(), osc = ctx.createOscillator(), g = ctx.createGain(); osc.type="sine"; osc.frequency.value=freq||640; g.gain.value=0.04; osc.connect(g); g.connect(ctx.destination); osc.start(); osc.stop(ctx.currentTime+0.09); }catch(e){}
+  }
+  function vipChime(tier){
+    if(!soundOn) return;
+    beep(523); setTimeout(function(){ beep(659); }, 95);
+    if(tier === "plus" || tier === "premium") setTimeout(function(){ beep(784); }, 190);
+    if(tier === "premium") setTimeout(function(){ beep(1046); }, 290);
   }
   function renderOnline(){
     if(!navigator.onLine){ $("ui-online").textContent = "غير متصل"; $("conn-dot").classList.add("off"); return; }
@@ -416,15 +456,51 @@ window.onerror = function(msg){
   setInterval(function(){ fakeBase = Math.max(145, Math.min(280, fakeBase + Math.floor(Math.random()*9) - 4)); renderOnline(); }, 4500);
 
   function nowTime(){ var d = new Date(); return String(d.getHours()).padStart(2,"0") + ":" + String(d.getMinutes()).padStart(2,"0"); }
-  function addMsg(cls, text){
-    var div = document.createElement("div"); div.className = "msg " + cls; div.textContent = text;
+  function addMsg(cls, text, tier){
+    var div = document.createElement("div");
+    var tCls = (tier && tier !== "free") ? (" tier-" + tier) : "";
+    div.className = "msg " + cls + tCls;
+    div.textContent = text;
     if(cls === "me" || cls === "peer"){ var tm = document.createElement("span"); tm.className = "msg-tm"; tm.textContent = nowTime(); div.appendChild(tm); }
     var box = $("msgs"); box.appendChild(div); box.scrollTop = box.scrollHeight;
   }
+  function openVipPitchModal(tier){
+    var meta = TIER_META[tier] || TIER_META.vip;
+    openDoc("مزايا عضوية " + meta.label,
+      "أنت الآن تتحدث مع عضو " + meta.badge + "!\n\n" +
+      "ما الذي يحصل عليه أعضاء VIP في صدفة؟\n" +
+      "• ⭐ VIP العادي (2$/شهر): مطابقة بالهوايات + فقاعات ذهبية + دخول مهيب.\n" +
+      "• 💎 VIP Plus (3$/شهر): اختيار دولة الطرف الآخر + فقاعات ماسية.\n" +
+      "• 👑 VIP Premium (5$/شهر): اختيار جنس الطرف الآخر + فقاعات ملكية.\n\n" +
+      "💡 يمكنك ربح أسبوع VIP مجاناً عبر دعوة 3 أصدقاء من صفحة VIP!"
+    );
+  }
+  function showVipEntrance(tier){
+    var meta = TIER_META[tier];
+    if(!meta || tier === "free") return;
+    $("vip-ov-box").className = "vip-ov-box " + meta.cls;
+    $("vip-ov-ico").textContent = meta.ico;
+    $("vip-ov-title").textContent = meta.ovTitle;
+    $("vip-ov-sub").textContent = meta.ovSub;
+    $("vip-overlay").classList.add("show");
+    clearTimeout(ovTimer);
+    ovTimer = setTimeout(function(){ $("vip-overlay").classList.remove("show"); }, 2300);
+
+    var card = document.createElement("div");
+    card.className = "vip-enter-card " + meta.cls;
+    var t1 = document.createElement("div"); t1.className = "vip-enter-title"; t1.textContent = meta.ovTitle;
+    var t2 = document.createElement("div"); t2.className = "vip-enter-sub"; t2.textContent = meta.ovSub;
+    var btn = document.createElement("button"); btn.type = "button"; btn.className = "btn btn-sm btn-gold"; btn.textContent = "اكتشف مزايا VIP ✨";
+    btn.onclick = function(){ openVipPitchModal(tier); };
+    card.appendChild(t1); card.appendChild(t2); card.appendChild(btn);
+    $("msgs").appendChild(card);
+    vipChime(tier); vibe(70);
+  }
+
   function closeP2P(){ if(dc){ try{dc.close();}catch(e){} dc=null; } if(pc){ try{pc.close();}catch(e){} pc=null; } }
   function bindDC(ch){
     ch.onmessage = function(e){
-      try{ var m = JSON.parse(e.data); if(m.type === "chat" && m.text){ $("ui-typing").textContent=""; addMsg("peer", m.text); beep(); vibe(25); notifyPhone("صدفة - رسالة جديدة", m.text); } }catch(err){}
+      try{ var m = JSON.parse(e.data); if(m.type === "chat" && m.text){ $("ui-typing").textContent=""; addMsg("peer", m.text, peerTier); beep(); vibe(25); notifyPhone("صدفة - رسالة جديدة", m.text); } }catch(err){}
     };
   }
   function startP2P(initiator){
@@ -450,18 +526,23 @@ window.onerror = function(msg){
     clearInterval(phraseTimer); var idx = 0; $("search-phrase").textContent = SEARCH_PHRASES[0];
     phraseTimer = setInterval(function(){ idx = (idx + 1) % SEARCH_PHRASES.length; $("search-phrase").textContent = SEARCH_PHRASES[idx]; }, 2400);
   }
-  function activateChat(isCaller, peerCountry, partnerTier, commonHobbies){
+  function activateChat(isCaller, peerCountry, pTier, commonHobbies, fallbackMatch){
     clearInterval(phraseTimer); $("match-flash").classList.add("show"); setTimeout(function(){ $("match-flash").classList.remove("show"); }, 350);
-    appState = "chatting"; $("end-confirm-bar").classList.remove("open"); $("emoji-tray").classList.remove("open"); $("msgs").innerHTML = ""; $("ui-typing").textContent = "";
+    appState = "chatting"; peerTier = TIER_META[pTier] ? pTier : "free";
+    $("end-confirm-bar").classList.remove("open"); $("emoji-tray").classList.remove("open"); $("msgs").innerHTML = ""; $("ui-typing").textContent = ""; $("vip-overlay").classList.remove("show");
     var ptBadge = $("peer-tier-badge");
-    if(partnerTier && partnerTier !== "free" && TIER_META[partnerTier]){ ptBadge.textContent = TIER_META[partnerTier].badge; ptBadge.className = "tier-badge " + TIER_META[partnerTier].cls; ptBadge.style.display = "inline-flex"; }
+    if(peerTier !== "free"){ ptBadge.textContent = TIER_META[peerTier].badge; ptBadge.className = "tier-badge " + TIER_META[peerTier].cls; ptBadge.style.display = "inline-flex"; }
     else ptBadge.style.display = "none";
     $("btn-report-gender").style.display = (myTier === "premium") ? "inline-flex" : "none";
     var cLabel = formatCountry(peerCountry), badge = $("peer-country");
     if(cLabel){ badge.textContent = cLabel; badge.style.display = "inline-flex"; } else { badge.textContent = ""; badge.style.display = "none"; }
     var intro = cLabel ? ("تم توصيلك بشخص مجهول من " + cLabel) : "تم توصيلك بشخص مجهول";
     if(Array.isArray(commonHobbies) && commonHobbies.length > 0) intro += " • هوايات مشتركة: " + commonHobbies.join("، ");
-    addMsg("sys", intro); showPage("scr-chat"); beep(); vibe(45); notifyPhone("صدفة", intro); startP2P(isCaller);
+    addMsg("sys", intro);
+    if(fallbackMatch) addMsg("sys", "لم يتوفر شخص مطابق لفلترك حالياً، تم توصيلك عشوائياً لعدم الانتظار");
+    showPage("scr-chat");
+    if(peerTier !== "free") showVipEntrance(peerTier); else { beep(); vibe(45); }
+    notifyPhone("صدفة", intro); startP2P(isCaller);
     var q = pendingEvents.slice(); pendingEvents = []; q.forEach(handleEvent);
   }
   function handleEvent(d){
@@ -484,10 +565,10 @@ window.onerror = function(msg){
     if(d.type === "waiting"){ $("search-conn-badge").textContent = "حالة البحث: في انتظار شريك"; return; }
     if(d.type === "banned"){ clearInterval(phraseTimer); appState="idle"; closeP2P(); showPage("scr-home"); toast("تم تقييد الوصول مؤقتاً لمخالفة معايير المجتمع"); return; }
     if(d.type === "matched"){
-      var isCaller = d.role ? (d.role === "caller") : Boolean(d.initiator), peerCountry = d.country || "", partnerTier = d.partnerTier || "free", commonHobbies = d.commonHobbies || [];
+      var isCaller = d.role ? (d.role === "caller") : Boolean(d.initiator), peerCountry = d.country || "", pTier = d.partnerTier || "free", commonHobbies = d.commonHobbies || [], fb = Boolean(d.fallbackMatch);
       var wait = Math.max(0, MIN_SEARCH_MS - (Date.now() - searchStartTs)); clearTimeout(matchTimer);
-      if(wait === 0) activateChat(isCaller, peerCountry, partnerTier, commonHobbies);
-      else { appState = "matched_waiting"; matchTimer = setTimeout(function(){ if(appState === "matched_waiting") activateChat(isCaller, peerCountry, partnerTier, commonHobbies); }, wait); }
+      if(wait === 0) activateChat(isCaller, peerCountry, pTier, commonHobbies, fb);
+      else { appState = "matched_waiting"; matchTimer = setTimeout(function(){ if(appState === "matched_waiting") activateChat(isCaller, peerCountry, pTier, commonHobbies, fb); }, wait); }
       return;
     }
     if(appState === "matched_waiting"){ pendingEvents.push(d); return; }
@@ -496,7 +577,7 @@ window.onerror = function(msg){
     }
     if(d.type === "signal"){ handleSignal(d.payload); return; }
     if(d.type === "typing"){ $("ui-typing").textContent = d.isTyping ? "يكتب الآن..." : ""; return; }
-    if(d.type === "chat" && d.text){ $("ui-typing").textContent=""; addMsg("peer", d.text); beep(); vibe(25); notifyPhone("صدفة - رسالة جديدة", d.text); return; }
+    if(d.type === "chat" && d.text){ $("ui-typing").textContent=""; addMsg("peer", d.text, peerTier); beep(); vibe(25); notifyPhone("صدفة - رسالة جديدة", d.text); return; }
     if(d.type === "sys_warn" && d.text) toast(d.text);
   }
   function sendFindPacket(){
@@ -528,8 +609,8 @@ window.onerror = function(msg){
     appState = "searching"; searchStartTs = Date.now(); $("search-conn-badge").textContent = "حالة البحث: نشط"; showPage("scr-search"); startPhrases(); connectWS(true);
   }
   function stopToHome(){
-    clearTimeout(matchTimer); clearInterval(phraseTimer); pendingEvents = []; closeP2P(); appState = "idle";
-    $("end-confirm-bar").classList.remove("open");
+    clearTimeout(matchTimer); clearInterval(phraseTimer); clearTimeout(ovTimer); pendingEvents = []; closeP2P(); appState = "idle";
+    $("end-confirm-bar").classList.remove("open"); $("vip-overlay").classList.remove("show");
     if(ws && ws.readyState === 1) ws.send(JSON.stringify({type:"stop"}));
     showPage("scr-home");
   }
@@ -572,7 +653,7 @@ window.onerror = function(msg){
   Array.prototype.forEach.call(document.querySelectorAll("[data-buy]"), function(b){ b.onclick = function(){ openDoc("الاشتراك في " + b.getAttribute("data-buy"), $("payment-info-text").textContent); }; });
   $("form-chat").onsubmit = function(e){
     e.preventDefault(); var inp=$("inp-msg"), text=inp.value.trim(); if(!text||appState!=="chatting") return;
-    inp.value=""; $("emoji-tray").classList.remove("open"); addMsg("me", text);
+    inp.value=""; $("emoji-tray").classList.remove("open"); addMsg("me", text, myTier);
     if(ws&&ws.readyState===1) ws.send(JSON.stringify({type:"typing",isTyping:false}));
     if(dc&&dc.readyState==="open"){ try{ dc.send(JSON.stringify({type:"chat",text:text})); return; }catch(err){} }
     if(ws&&ws.readyState===1) ws.send(JSON.stringify({type:"chat",text:text}));
