@@ -398,6 +398,7 @@ select.inp option{background:#0f172a;color:#fff}
         <div class="ban-id-pill" id="ban-id">BAN-000000</div>
         <div style="font-size:12.5px;color:var(--text);margin-bottom:4px">السبب: <b id="ban-reason">مخالفة معايير المجتمع</b></div>
         <div style="font-size:13px;font-weight:800;color:#fbbf24" id="ban-rem">جاري الحساب...</div>
+        <button class="btn btn-sm btn-primary" id="btn-ban-retry" type="button" style="display:none;margin-top:10px;width:100%;min-height:40px">🔄 انتهت المدة — اضغط للعودة الآن</button>
       </div>
       <div class="card">
         <div style="font-size:14.5px;font-weight:900;margin-bottom:6px">فك الحظر الفوري (3$ / 150 جنيه)</div>
@@ -449,6 +450,9 @@ window.onerror = function(msg){
   var ws = null, pc = null, dc = null, appState = "idle", realOnline = 0;
   var fakeBase = 175 + Math.floor(Math.random() * 45);
   var searchStartTs = 0, matchTimer = null, phraseTimer = null, typingTimer = null, reconnTimer = null, ovTimer = null, banTimer = null, pendingEvents = [];
+  var BAD_WORDS = ["كسم","شرموط","متناك","خول","عرص","زبي","نيك","قحب","منيوك"];
+  var LINK_RE = /(https?:\/\/|www\.|t\.me\/|wa\.me\/|bit\.ly\/)/i;
+  var localPairMsgs = 0, localMsgTimes = [], lastLocalMsg = "", localDupCount = 0;
 
   function getFP(){
     try{
@@ -589,7 +593,7 @@ window.onerror = function(msg){
   function closeP2P(){ if(dc){ try{dc.close();}catch(e){} dc=null; } if(pc){ try{pc.close();}catch(e){} pc=null; } }
   function bindDC(ch){
     ch.onmessage = function(e){
-      try{ var m = JSON.parse(e.data); if(m.type === "chat" && m.text){ $("ui-typing").textContent=""; addMsg("peer", m.text, peerTier); beep(); vibe(25); notifyPhone("صدفة - رسالة جديدة", m.text); } }catch(err){}
+      try{ var m = JSON.parse(e.data); if(m.type === "chat" && m.text){ $("ui-typing").textContent=""; localPairMsgs++; addMsg("peer", m.text, peerTier); beep(); vibe(25); notifyPhone("صدفة - رسالة جديدة", m.text); } }catch(err){}
     };
   }
   function startP2P(initiator){
@@ -617,7 +621,7 @@ window.onerror = function(msg){
   }
   function activateChat(isCaller, peerCountry, pTier, commonHobbies, fallbackMatch){
     clearInterval(phraseTimer); $("match-flash").classList.add("show"); setTimeout(function(){ $("match-flash").classList.remove("show"); }, 350);
-    appState = "chatting"; peerTier = TIER_META[pTier] ? pTier : "free";
+    appState = "chatting"; localPairMsgs = 0; localMsgTimes = []; lastLocalMsg = ""; localDupCount = 0; peerTier = TIER_META[pTier] ? pTier : "free";
     $("end-confirm-bar").classList.remove("open"); $("emoji-tray").classList.remove("open"); $("ended-bar").classList.remove("open");
     $("form-chat").style.display = "flex"; $("chat-conn-txt").textContent = "متصل الآن"; $("chat-conn-dot").classList.remove("off");
     $("msgs").innerHTML = ""; $("ui-typing").textContent = ""; $("vip-overlay").classList.remove("show");
@@ -653,6 +657,7 @@ window.onerror = function(msg){
     }
     if(d.type === "ref_info"){ myRefCode = d.refCode || ""; $("my-ref-code").textContent = myRefCode || "غير متاح"; $("ref-progress").textContent = (d.count || 0) + " / 5"; return; }
     if(d.type === "ref_claim_result"){ toast(d.msg || ""); if(d.ok) $("inp-claim-ref").value = ""; return; }
+    if(d.type === "sys_warn"){ toast(d.text || ""); return; }
     if(d.type === "waiting"){ $("search-conn-badge").textContent = "حالة البحث: في انتظار شريك"; return; }
     if(d.type === "banned"){
       clearInterval(phraseTimer); clearTimeout(matchTimer); clearInterval(banTimer);
@@ -661,10 +666,11 @@ window.onerror = function(msg){
       $("ban-reason").textContent = d.reason || "مخالفة معايير المجتمع";
       var until = Number(d.until || 0);
       $("ban-title").textContent = (until === -1) ? "تم حظر الجهاز نهائياً" : "تم تقييد الوصول مؤقتاً";
+      $("btn-ban-retry").style.display = "none";
       function updBanRem(){
         if(until === -1){ $("ban-rem").textContent = "المدة: حظر دائم"; clearInterval(banTimer); return; }
         var left = until - Date.now();
-        if(left <= 0){ $("ban-rem").textContent = "انتهى التقييد — أعد الاتصال الآن"; clearInterval(banTimer); return; }
+        if(left <= 0){ $("ban-rem").textContent = "انتهى التقييد — يمكنك العودة الآن"; $("btn-ban-retry").style.display = "inline-flex"; clearInterval(banTimer); return; }
         var h = Math.floor(left / 3600000), m = Math.floor((left % 3600000) / 60000), s = Math.floor((left % 60000) / 1000);
         $("ban-rem").textContent = "المتبقي: " + String(h).padStart(2,"0") + ":" + String(m).padStart(2,"0") + ":" + String(s).padStart(2,"0");
       }
@@ -751,7 +757,7 @@ window.onerror = function(msg){
   Array.prototype.forEach.call(document.querySelectorAll(".rep-opt"), function(b){
     b.onclick = function(){
       $("report-modal").classList.remove("open");
-      if(ws&&ws.readyState===1) ws.send(JSON.stringify({type:"report",reason:b.getAttribute("data-rep")||"بلاغ"}));
+      if(ws&&ws.readyState===1) ws.send(JSON.stringify({type:"report",reason:b.getAttribute("data-rep")||"بلاغ",msgCount:localPairMsgs}));
       toast("تم إرسال البلاغ وحماية جلستك"); beginSearch();
     };
   });
@@ -762,7 +768,11 @@ window.onerror = function(msg){
     ws.send(JSON.stringify({type:"unban_with_code",code:c,deviceId:deviceId}));
   };
   $("btn-report-gender").onclick = function(){ if(ws&&ws.readyState===1) ws.send(JSON.stringify({type:"report_gender"})); toast("تم تسجيل بلاغ الجنس المخالف"); beginSearch(); };
-  $("btn-block").onclick = function(){ if(ws&&ws.readyState===1) ws.send(JSON.stringify({type:"report"})); toast("تم حظر هذا الشخص في جلستك الحالية"); beginSearch(); };
+  $("btn-ban-retry").onclick = function(){
+    if(!ws||ws.readyState!==1){ connectWS(false); toast("جاري الاتصال بالخادم..."); return; }
+    ws.send(JSON.stringify({type:"retry_ban_check"}));
+  };
+  $("btn-block").onclick = function(){ if(ws&&ws.readyState===1) ws.send(JSON.stringify({type:"block_user"})); toast("تم حظر هذا الشخص ولن يظهر لك مجدداً"); beginSearch(); };
   $("btn-emoji").onclick = function(){ $("emoji-tray").classList.toggle("open"); };
   $("btn-activate-vip").onclick = function(){
     var c=$("inp-vip-code").value.trim().toUpperCase();
@@ -786,6 +796,22 @@ window.onerror = function(msg){
   Array.prototype.forEach.call(document.querySelectorAll("[data-buy]"), function(b){ b.onclick = function(){ var pkg=b.getAttribute("data-buy"); openDoc("الاشتراك في " + pkg, $("payment-info-text").textContent, "السلام عليكم، أريد الاشتراك في باقة " + pkg + " في تطبيق صدفة"); }; });
   $("form-chat").onsubmit = function(e){
     e.preventDefault(); var inp=$("inp-msg"), text=inp.value.trim(); if(!text||appState!=="chatting") return;
+    var now=Date.now(); localMsgTimes=localMsgTimes.filter(function(t){return now-t<3000;});
+    if(localMsgTimes.length>=6){ toast("تمهل قليلاً في الإرسال."); return; }
+    var norm=text.toLowerCase();
+    if(norm===lastLocalMsg){ localDupCount++; } else { lastLocalMsg=norm; localDupCount=1; }
+    if(localDupCount>=2){ toast("يرجى عدم تكرار نفس الرسالة."); return; }
+    if(LINK_RE.test(text)){
+      toast("غير مسموح بإرسال الروابط للحماية.");
+      if(ws&&ws.readyState===1) ws.send(JSON.stringify({type:"client_violation",kind:"link"}));
+      return;
+    }
+    if(BAD_WORDS.some(function(w){return norm.indexOf(w)!==-1;})){
+      toast("يرجى الالتزام بالاحترام العام.");
+      if(ws&&ws.readyState===1) ws.send(JSON.stringify({type:"client_violation",kind:"profanity"}));
+      return;
+    }
+    localMsgTimes.push(now); localPairMsgs++;
     inp.value=""; $("emoji-tray").classList.remove("open"); addMsg("me", text, myTier);
     if(ws&&ws.readyState===1) ws.send(JSON.stringify({type:"typing",isTyping:false}));
     if(dc&&dc.readyState==="open"){ try{ dc.send(JSON.stringify({type:"chat",text:text})); return; }catch(err){} }
