@@ -150,6 +150,7 @@ select.inp option{background:#0f172a;color:#fff}
 .faq-a{display:none;font-size:12.5px;color:var(--muted);line-height:1.65;padding-top:6px}
 .faq-item.open .faq-a{display:block}
 .toast{position:fixed;bottom:82px;left:50%;transform:translateX(-50%);background:rgba(15,23,42,.95);color:#fff;padding:10px 18px;border-radius:14px;font-size:12.5px;font-weight:700;border:1px solid rgba(255,255,255,.15);z-index:999;display:none;max-width:90%;text-align:center}
+.toast.show{display:block}
 .modal-bg{position:fixed;inset:0;background:rgba(0,0,0,.72);backdrop-filter:blur(6px);display:none;align-items:center;justify-content:center;padding:16px;z-index:1000}
 .modal-bg.open{display:flex}
 .modal{background:var(--glass-strong);border:1px solid var(--border);border-radius:20px;max-width:460px;width:100%;max-height:82dvh;display:flex;flex-direction:column;overflow:hidden}
@@ -865,7 +866,10 @@ window.onerror = function(msg){
   function initNative(){ applyFullscreen(); try{ if(Cap && Cap.LocalNotifications) Cap.LocalNotifications.requestPermissions(); }catch(e){} }
   function notifyPhone(t, b){
     if(!document.hidden) return;
-    try{ if(Cap && Cap.LocalNotifications) Cap.LocalNotifications.schedule({notifications:[{id:Math.floor(Math.random()*999999)+1,title:t,body:b}]}); }catch(e){}
+    try{
+      if(window.SodfaNative && typeof window.SodfaNative.showNotification === "function"){ window.SodfaNative.showNotification(String(t||"صدفة"), String(b||"")); return; }
+      if(Cap && Cap.LocalNotifications) Cap.LocalNotifications.schedule({notifications:[{id:Math.floor(Math.random()*999999)+1,title:t,body:b}]});
+    }catch(e){}
   }
   function applyTheme(){ document.documentElement.classList.toggle("dark", darkOn); $("sw-dark").classList.toggle("on", darkOn); }
   function syncSwitches(){ $("sw-sound").classList.toggle("on", soundOn); $("sw-vibe").classList.toggle("on", vibeOn); applyTheme(); }
@@ -1536,16 +1540,17 @@ window.onerror = function(msg){
     try{
       if(window.SodfaNative && typeof window.SodfaNative.setSpeakerphone === "function"){
         window.SodfaNative.setSpeakerphone(callSpeaker);
-      }
-      var ra = $("remote-audio");
-      if(ra && typeof ra.setSinkId === "function" && navigator.mediaDevices && navigator.mediaDevices.enumerateDevices){
-        navigator.mediaDevices.enumerateDevices().then(function(devs){
-          var outs = devs.filter(function(d){ return d.kind === "audiooutput"; });
-          if(outs.length > 1){
-            var target = callSpeaker ? outs.find(function(d){ return /speaker/i.test(d.label); }) || outs[0] : outs.find(function(d){ return /earpiece|headset/i.test(d.label); }) || outs[0];
-            if(target) ra.setSinkId(target.deviceId).catch(function(){});
-          }
-        }).catch(function(){});
+      } else {
+        var ra = $("remote-audio");
+        if(ra && typeof ra.setSinkId === "function" && navigator.mediaDevices && navigator.mediaDevices.enumerateDevices){
+          navigator.mediaDevices.enumerateDevices().then(function(devs){
+            var outs = devs.filter(function(d){ return d.kind === "audiooutput"; });
+            if(outs.length > 1){
+              var target = callSpeaker ? outs.find(function(d){ return /speaker/i.test(d.label); }) || outs[0] : outs.find(function(d){ return /earpiece|headset/i.test(d.label); }) || outs[0];
+              if(target) ra.setSinkId(target.deviceId).catch(function(){});
+            }
+          }).catch(function(){});
+        }
       }
     }catch(e){}
     updateCallUI();
@@ -1574,7 +1579,13 @@ window.onerror = function(msg){
     if(callStream){ callStream.getTracks().forEach(function(t){ t.stop(); }); callStream = null; }
     var ra = $("remote-audio"); if(ra) ra.srcObject = null;
     callState = "idle"; callMuted = false; callMinimized = false; callSpeaker = false;
-    try{ if(window.SodfaNative && window.SodfaNative.setSpeakerphone) window.SodfaNative.setSpeakerphone(false); }catch(e){}
+    try{
+      if(window.SodfaNative){
+        if(window.SodfaNative.setCallKeepAlive) window.SodfaNative.setCallKeepAlive(false);
+        if(window.SodfaNative.resetAudioMode) window.SodfaNative.resetAudioMode();
+        else if(window.SodfaNative.setSpeakerphone) window.SodfaNative.setSpeakerphone(false);
+      }
+    }catch(e){}
     updateCallUI();
   }
   function initCallPC(isInitiator){
@@ -1597,7 +1608,7 @@ window.onerror = function(msg){
           $("call-ov-status").textContent = tStr;
           $("call-mini-txt").textContent = "مكالمة جارية • " + tStr;
         }, 1000);
-        updateCallUI();
+        applySpeakerMode(callSpeaker);
       }
     };
     if(callStream) callStream.getTracks().forEach(function(t){ callPc.addTrack(t, callStream); });
@@ -1615,6 +1626,7 @@ window.onerror = function(msg){
       $("call-ov-name").textContent = "شخص مجهول";
       $("call-ov-status").textContent = "جاري الرنين على الطرف الآخر...";
       $("call-mini-txt").textContent = "جاري الرنين...";
+      try{ if(window.SodfaNative && window.SodfaNative.setCallKeepAlive) window.SodfaNative.setCallKeepAlive(true); }catch(e){}
       applySpeakerMode(false);
       startRingtone("out");
       if(ws && ws.readyState === 1) ws.send(JSON.stringify({ type: "call_ctrl", action: "ring" }));
@@ -1627,6 +1639,7 @@ window.onerror = function(msg){
       callStream = stream; callState = "calling"; callMuted = false; callMinimized = false;
       $("call-ov-status").textContent = "جاري ربط الصوت...";
       $("call-mini-txt").textContent = "جاري ربط الصوت...";
+      try{ if(window.SodfaNative && window.SodfaNative.setCallKeepAlive) window.SodfaNative.setCallKeepAlive(true); }catch(e){}
       applySpeakerMode(false);
       initCallPC(false);
       if(ws && ws.readyState === 1) ws.send(JSON.stringify({ type: "call_ctrl", action: "accept" }));
