@@ -50,13 +50,14 @@ jobs:
               "android.permission.WAKE_LOCK",
               "android.permission.FOREGROUND_SERVICE",
               "android.permission.FOREGROUND_SERVICE_DATA_SYNC",
+              "android.permission.FOREGROUND_SERVICE_MICROPHONE",
           ]
           for p in perms:
               tag = f'<uses-permission android:name="{p}" />'
               if p not in m:
                   m = m.replace("</manifest>", f"    {tag}\n</manifest>")
 
-          svc_tag = '<service android:name=".SodfaKeepAliveService" android:enabled="true" android:exported="false" android:foregroundServiceType="dataSync" />'
+          svc_tag = '<service android:name=".SodfaKeepAliveService" android:enabled="true" android:exported="false" android:foregroundServiceType="dataSync|microphone" />'
           if "SodfaKeepAliveService" not in m:
               m = m.replace("</application>", f"        {svc_tag}\n    </application>")
 
@@ -77,9 +78,12 @@ jobs:
           import android.app.NotificationChannel;
           import android.app.NotificationManager;
           import android.app.PendingIntent;
+          import android.Manifest;
           import android.app.Service;
           import android.content.Context;
           import android.content.Intent;
+          import android.content.pm.PackageManager;
+          import android.content.pm.ServiceInfo;
           import android.os.Build;
           import android.os.IBinder;
           import android.os.PowerManager;
@@ -103,6 +107,8 @@ jobs:
               @Override
               public int onStartCommand(Intent intent, int flags, int startId) {{
                   createChannel();
+                  boolean mic = intent != null && intent.getBooleanExtra("mic", false);
+                  boolean hasMicPerm = Build.VERSION.SDK_INT < 23 || checkSelfPermission(Manifest.permission.RECORD_AUDIO) == PackageManager.PERMISSION_GRANTED;
                   Intent openIntent = new Intent(this, MainActivity.class);
                   openIntent.setFlags(Intent.FLAG_ACTIVITY_SINGLE_TOP | Intent.FLAG_ACTIVITY_CLEAR_TOP);
                   int pFlags = Build.VERSION.SDK_INT >= 23 ? PendingIntent.FLAG_IMMUTABLE | PendingIntent.FLAG_UPDATE_CURRENT : PendingIntent.FLAG_UPDATE_CURRENT;
@@ -112,11 +118,19 @@ jobs:
                       ? new Notification.Builder(this, CH_ID)
                       : new Notification.Builder(this);
                   nb.setContentTitle("صدفة | SODFA")
-                    .setContentText("التطبيق متصل ويعمل في الخلفية")
+                    .setContentText((mic && hasMicPerm) ? "مكالمة صوتية نشطة في الخلفية" : "التطبيق متصل ويعمل في الخلفية")
                     .setSmallIcon(android.R.drawable.stat_notify_chat)
                     .setContentIntent(pi)
                     .setOngoing(true);
-                  startForeground(1001, nb.build());
+                  if (Build.VERSION.SDK_INT >= 29) {{
+                      int fgsType = ServiceInfo.FOREGROUND_SERVICE_TYPE_DATA_SYNC;
+                      if (mic && hasMicPerm && Build.VERSION.SDK_INT >= 30) {{
+                          fgsType |= ServiceInfo.FOREGROUND_SERVICE_TYPE_MICROPHONE;
+                      }}
+                      startForeground(1001, nb.build(), fgsType);
+                  }} else {{
+                      startForeground(1001, nb.build());
+                  }}
                   return START_STICKY;
               }}
 
@@ -153,6 +167,7 @@ jobs:
           import android.content.Context;
           import android.content.Intent;
           import android.content.pm.PackageManager;
+          import android.media.AudioDeviceInfo;
           import android.media.AudioManager;
           import android.os.Build;
           import android.os.Bundle;
@@ -164,6 +179,8 @@ jobs:
           public class MainActivity extends BridgeActivity {{
               private static final String ALERT_CH = "sodfa_alerts_channel";
               private int notifSeq = 2000;
+              private volatile boolean keepAliveActive = false;
+              private volatile boolean callKeepAlive = false;
 
               @Override
               public void onCreate(Bundle savedInstanceState) {{
@@ -171,6 +188,7 @@ jobs:
                   createAlertChannel();
                   requestNeededPermissions();
                   if (getBridge() != null && getBridge().getWebView() != null) {{
+                      getBridge().getWebView().getSettings().setMediaPlaybackRequiresUserGesture(false);
                       getBridge().getWebView().addJavascriptInterface(new SodfaBridge(), "SodfaNative");
                   }}
               }}
@@ -179,7 +197,8 @@ jobs:
               public void onPause() {{
                   super.onPause();
                   try {{
-                      if (getBridge() != null && getBridge().getWebView() != null) {{
+                      if ((keepAliveActive || callKeepAlive) && getBridge() != null && getBridge().getWebView() != null) {{
+                          getBridge().getWebView().onResume();
                           getBridge().getWebView().resumeTimers();
                       }}
                   }} catch (Exception ignored) {{}}
@@ -216,7 +235,45 @@ jobs:
                               AudioManager am = (AudioManager) getSystemService(Context.AUDIO_SERVICE);
                               if (am != null) {{
                                   am.setMode(AudioManager.MODE_IN_COMMUNICATION);
+                                  if (Build.VERSION.SDK_INT >= 31) {{
+                                      AudioDeviceInfo target = null;
+                                      for (AudioDeviceInfo dev : am.getAvailableCommunicationDevices()) {{
+                                          int t = dev.getType();
+                                          if (on && t == AudioDeviceInfo.TYPE_BUILTIN_SPEAKER) {{
+                                              target = dev;
+                                              break;
+                                          }}
+                                          if (!on && (t == AudioDeviceInfo.TYPE_WIRED_HEADSET || t == AudioDeviceInfo.TYPE_WIRED_HEADPHONES || t == AudioDeviceInfo.TYPE_BLUETOOTH_SCO)) {{
+                                              target = dev;
+                                              break;
+                                          }}
+                                          if (!on && t == AudioDeviceInfo.TYPE_BUILTIN_EARPIECE && target == null) {{
+                                              target = dev;
+                                          }}
+                                      }}
+                                      if (target != null) {{
+                                          am.setCommunicationDevice(target);
+                                      }} else {{
+                                          am.clearCommunicationDevice();
+                                      }}
+                                  }}
                                   am.setSpeakerphoneOn(on);
+                              }}
+                          }} catch (Exception ignored) {{}}
+                      }});
+                  }}
+
+                  @JavascriptInterface
+                  public void resetAudioMode() {{
+                      runOnUiThread(() -> {{
+                          try {{
+                              AudioManager am = (AudioManager) getSystemService(Context.AUDIO_SERVICE);
+                              if (am != null) {{
+                                  if (Build.VERSION.SDK_INT >= 31) {{
+                                      am.clearCommunicationDevice();
+                                  }}
+                                  am.setSpeakerphoneOn(false);
+                                  am.setMode(AudioManager.MODE_NORMAL);
                               }}
                           }} catch (Exception ignored) {{}}
                       }});
@@ -243,17 +300,29 @@ jobs:
                       }} catch (Exception ignored) {{}}
                   }}
 
-                  @JavascriptInterface
-                  public void setKeepAlive(boolean active) {{
+                  private void syncKeepAliveService() {{
                       try {{
                           Intent svc = new Intent(MainActivity.this, SodfaKeepAliveService.class);
-                          if (active) {{
+                          if (keepAliveActive || callKeepAlive) {{
+                              svc.putExtra("mic", callKeepAlive);
                               if (Build.VERSION.SDK_INT >= 26) startForegroundService(svc);
                               else startService(svc);
                           }} else {{
                               stopService(svc);
                           }}
                       }} catch (Exception ignored) {{}}
+                  }}
+
+                  @JavascriptInterface
+                  public void setKeepAlive(boolean active) {{
+                      keepAliveActive = active;
+                      syncKeepAliveService();
+                  }}
+
+                  @JavascriptInterface
+                  public void setCallKeepAlive(boolean inCall) {{
+                      callKeepAlive = inCall;
+                      syncKeepAliveService();
                   }}
               }}
           }}
